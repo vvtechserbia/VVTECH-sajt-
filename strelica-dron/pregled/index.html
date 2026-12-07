@@ -279,30 +279,79 @@
 <!-- ======================= KOMPONENTE ======================= -->
 <section id="sec-komponente" class="wrap" hidden>
   <h2>Komponente</h2>
-  <p id="bomNote" class="sub">Ograničeno na <b>KupujemProdajem, elektromodul.rs, elektroleum.rs i
-    malina314.com</b>, kako je traženo. Provereno 7. 12. 2026. Puna lista je u
+  <p id="bomNote" class="sub"><b>Sve se kupuje u Srbiji.</b> Provereno 7. 12. 2026. — nabrojano je
+    i šta je provereno pa nije prošlo. Puna lista sa linkovima je u
     <code>strelica-dron/README.md</code>.</p>
 
-  <h3>Stanje četiri izvora koja si tražio</h3>
+  <h3>Može li baš sve da se kupi u Srbiji?</h3>
+  <p>Kratak odgovor: <b>da — ali FPV pogon ne postoji ni na jednom srpskom veb-šopu sa objavljenom
+    cenom.</b> Postoji u Srbiji, u prodavnici u Novom Sadu i na KupujemProdajem, samo se ne naručuje
+    klikom. Sve ostalo ima srpski veb-šop sa cenom u dinarima.</p>
   <div class="scroll"><table>
-    <thead><tr><th>Izvor</th><th>Stanje</th><th>Šta pokriva</th></tr></thead>
+    <thead><tr><th>Grupa</th><th>Može u Srbiji?</th><th>Gde</th></tr></thead>
     <tbody>
-      <tr><td class="n">elektromodul.rs</td><td><b>radi, provereno</b></td><td>konektori, u.FL/IPEX kablovi i antene, GNSS moduli, servo, bakarna traka, umetci M4+, buck</td></tr>
-      <tr><td class="n">malina314.com</td><td><b>radi, provereno</b></td><td>Waveshare / Raspberry Pi — GNSS moduli (L76K, LC76G, LC29H)</td></tr>
-      <tr><td class="n">KupujemProdajem</td><td>radi za oglase; pretraga je JavaScript</td><td><b>jedini izvor FPV pogona u Srbiji</b> — motori, ESC, FC, VTX, kamera, ELRS, elise, LiPo</td></tr>
-      <tr><td class="n">elektroleum.rs</td><td><b>HTTP 403 — Cloudflare</b></td><td>nije mogao da se proveri odavde; <b>otvori ga ručno iz pregledača</b> — asortiman je sličan elektromodul-u</td></tr>
-      <tr><td class="n">elektromodil.rs</td><td>ne postoji (DNS ne odgovara)</td><td>—</td></tr>
+      <tr><td>Konektori (XT60, ugradni XT60, JST-XH 7-pin)</td><td class="n"><b>da, veb-šop</b></td><td>elektromodul.rs, mikroprinc.com</td></tr>
+      <tr><td>u.FL/IPEX kablovi i PCB antene 2,4 GHz</td><td class="n"><b>da, veb-šop</b></td><td>elektromodul.rs</td></tr>
+      <tr><td>GNSS modul (Neo-M8N / Waveshare L76K)</td><td class="n"><b>da, veb-šop</b></td><td>elektromodul.rs, malina314.com</td></tr>
+      <tr><td>Keramička GNSS antena 28×28, u.FL</td><td class="n"><b>da</b></td><td>KupujemProdajem (provereni oglas)</td></tr>
+      <tr><td>Servo MG90S / SG90</td><td class="n"><b>da, veb-šop</b></td><td>elektromodul.rs</td></tr>
+      <tr><td>Bakarna traka, buck 5 V, kondenzator</td><td class="n"><b>da, veb-šop</b></td><td>elektromodul.rs, mikroprinc.com</td></tr>
+      <tr><td><b>Mesingani umetci M3</b></td><td class="n"><b>da, veb-šop</b></td><td>elektromodul.rs (100 kom / 1.300 din), aldorshop.rs</td></tr>
+      <tr><td>ASA siva 1,75 mm, 1 kg</td><td class="n"><b>da, veb-šop</b></td><td>aldorshop.rs, KP</td></tr>
+      <tr><td>Vijci, profil 2020, T-matice</td><td class="n"><b>da</b></td><td>šrafovska roba, KP</td></tr>
+      <tr><td><b>Motori 2207, 4-u-1 ESC, FC, VTX, kamera, ELRS, elise, LiPo 6S</b></td><td class="n"><b>da — ali ne klikom</b></td><td><b>Dron Centar, Novi Sad</b> (telefonom) ili KupujemProdajem</td></tr>
+      <tr><td>Žica 14 AWG (2,5 mm²) za glavni vod</td><td class="n"><b>da</b></td><td>KP (silikonska) ili 2,5 mm² licnasti iz elektro-radnje</td></tr>
     </tbody>
   </table></div>
-  <div class="note"><b>Pošteno o cenama.</b> Cene sa elektromodul-a i malina314 su pročitane sa sajta
-    7. 12. 2026. i stoje u tabeli. Za KP su dati <b>linkovi pretrage i opsezi</b>, ne cene — oglasi se
-    menjaju iz dana u dan i cena od pre nedelju dana bila bi laž. Sa elektroleum-a nije uzeta
-    nijedna cena jer sajt nije odgovorio.</div>
 
-  <h3>Umetci: M3 ili M4?</h3>
-  <p>Model koristi <b>M3</b> (<code>INS_D = 4.0</code>). Elektromodul ima samo M4 i više, pa M3 umetke
-    traži na KP. Ako ih ne nađeš, u <code>strelica.py</code> promeni <code>INS_D</code> na 5,6 i
-    <code>INS_L</code> na 7,0 — sve rupe prate same. Motori ipak traže M3, ali ti vijci dolaze sa motorima.</p>
+  <h3>FPV pogon — Dron Centar, Novi Sad</h3>
+  <div class="note"><b>Dron Centar</b> · Venizelosova 11, Novi Sad · +381 65 994 24 02 ·
+    <a href="https://droncentar.rs/fpv.html">droncentar.rs/fpv.html</a><br>
+    Jedina prodavnica u Srbiji za koju je <b>potvrđeno</b> da prodaje pojedinačne FPV komponente, a ne
+    samo gotove dronove. Njihova FPV stranica izričito navodi <i>Frame, Motori, ESC, Flight
+    controller, Kamera, Video sistem (VTX), Antene, Baterije (LiPo)</i> i rade „custom build” po
+    dogovoru. <b>Veb-šop (prodajadronova.com) je još „u izradi”</b>, pa se poručuje telefonom ili u radnji.</div>
+  <p>Kad ih zoveš, traži tačno ovo:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Stavka</th><th>Traženo</th><th>Zašto baš to</th></tr></thead>
+    <tbody>
+      <tr><td>Motor</td><td class="n"><b>2207, 1950–2150 KV, 6S</b>, nosač 16×16 M3</td><td>manji KV ne daje obrtaje; A2212 ne ulazi u obzir</td></tr>
+      <tr><td>ESC</td><td class="n"><b>4-u-1, 45–60 A, 30,5×30,5</b>, BLHeli_32/AM32, <b>bidirekcioni DShot</b></td><td>bez bidirekcionog DShot-a nema RPM filtra, a on je obavezan</td></tr>
+      <tr><td>FC</td><td class="n"><b>F405 / F722, 30,5×30,5</b>, ≥ 3 slobodna UART-a</td><td>GNSS + ELRS + VTX</td></tr>
+      <tr><td>Elise</td><td class="n"><b>5×4,8×3</b> i <b>5×6,5×3</b></td><td>korak je ono što diže krajnju brzinu</td></tr>
+      <tr><td>VTX</td><td class="n">5,8 GHz, 20×20, <b>podesiv do 25 mW</b>, u.FL</td><td>RATEL dozvoljava 25 mW EIRP</td></tr>
+      <tr><td>Kamera</td><td class="n">analogna micro 19×19</td><td>ležište u nosu je po toj meri</td></tr>
+      <tr><td>Prijemnik</td><td class="n"><b>ELRS 2,4 GHz sa dva u.FL</b></td><td>dve PCB antene u trupu („true diversity”)</td></tr>
+      <tr><td>Baterija</td><td class="n"><b>6S 1300 mAh, 100 C ili više</b></td><td>za 300 km/h treba ~94 A</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Šta je još provereno — i zašto nije prošlo</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Izvor</th><th>Nalaz</th></tr></thead>
+    <tbody>
+      <tr><td class="n">elektromodul.rs</td><td>radi. Ima <b>i M3 umetke</b> — 100 kom / 1.300 din, M3×4,6×5,7, „na lageru u Srbiji”. <i>(Ranije sam napisao da imaju samo M4 — to je bilo netačno.)</i> Nema FPV pogon ni žicu velikog preseka.</td></tr>
+      <tr><td class="n">malina314.com</td><td>radi — Waveshare GNSS moduli (L76K 1.690 din, LC76G, LC29H).</td></tr>
+      <tr><td class="n">mikroprinc.com</td><td>radi — konektori, kondenzatori, alat, žica do 1,5 mm². Nije FPV prodavnica.</td></tr>
+      <tr><td class="n">aldorshop.rs (NS)</td><td>3D štampa: 3DJAKE M3×5,7 umetci, Spectrum ASA 275 tamno siva 1 kg. Sajt mi je vratio <b>HTTP 429</b>, pa cene nisu potvrđene iz prve ruke.</td></tr>
+      <tr><td class="n">rcavioni.com</td><td>radi, ali je zaliha <b>stara generacija</b>: SimonK ESC 30 A, HobbyKing motori za avione, LiPo 3S/4S, elise 9–12″. <b>Nema 6S, 2207 ni DShot.</b></td></tr>
+      <tr><td class="n">rcsrbija.rs</td><td>radi, ali je <b>DJI dealer</b> — gotovi dronovi, ne komponente za sklapanje.</td></tr>
+      <tr><td class="n">elektroleum.rs</td><td><b>HTTP 403, Cloudflare</b> — nije mogao da se proveri odavde. Vredi ručno.</td></tr>
+      <tr><td class="n">eponuda.com, Kupindo, Limundo</td><td>isti Cloudflare zid; nisu provereni automatski.</td></tr>
+      <tr><td class="n">fpv.rs</td><td>domen je parkiran i <b>na prodaju</b>, nije prodavnica.</td></tr>
+      <tr><td class="n">prodajadronova.com</td><td>veb-šop Dron Centra, <b>„u izradi”</b>.</td></tr>
+      <tr><td class="n">elektromodil.rs</td><td>ne postoji (DNS ne odgovara).</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Zašto ne postoji „sve sa jednog srpskog sajta”.</b> U Srbiji nema
+    specijalizovane FPV veb-prodavnice. Elektronske komponente, 3D štampa i konektori su odlično
+    pokriveni; moderan 5″ pogon na 6S nije, jer je to tržište malo i ide preko oglasa i jedne-dve
+    radnje. To je stanje stvari, ne propust u projektu.</div>
+
+  <h3>Umetci — tačno ono što model traži</h3>
+  <p>Rupa u modelu je <b>⌀4,0 mm, dubine 6,0 mm</b>. Umetak <b>M3×4,6×5,7</b> sa elektromodul-a se u
+    nju utiskuje lemilicom, a dužina 5,7 staje u 6,0. Treba ih <b>31</b>, pa je set od 100 dovoljan i
+    za rezervu i za promašaje.</p>
 
   <h3>Pogon — i zašto ne A2212</h3>
   <div class="note red"><b>A2212 / 2450 KV nije dobar izbor za ovaj dron.</b>
@@ -845,10 +894,10 @@ const PARTS=[
  ["rampa_kapa_profila","3","ASA","25 %","ravno","—"]
 ];
 const BOM=[
- ["pogon","Motor 2207 1950–2150 KV (6S)","KP, 2.500–4.500 din/kom — <a href='https://www.kupujemprodajem.com/pretraga?keywords=2207%20motor'>pretraga 2207</a>","4","128 g"],
+ ["pogon","Motor 2207 1950–2150 KV (6S)","<b>Dron Centar NS</b> (telefonom) ili KP 2.500–4.500 din/kom — <a href='https://www.kupujemprodajem.com/pretraga?keywords=2207%20motor'>pretraga 2207</a>","4","128 g"],
  ["pogon","Elisa 5×4,8 (let) i 5×6,5 (sprint)","KP, 400–900 din/set — <a href='https://www.kupujemprodajem.com/pretraga?keywords=elise%205%20inca%20fpv'>elise 5″</a>","8+8","17 g"],
- ["pogon","4-u-1 ESC 45–50 A, 30,5×30,5, AM32/BLHeli_32","KP, 5.000–9.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=4in1%20esc%20fpv'>4in1 ESC</a>","1","—"],
- ["upravljanje","Kontroler leta F405/F722, 30,5×30,5","KP, 4.000–8.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=flight%20controller%20f405'>FC F405</a>","1","24 g"],
+ ["pogon","4-u-1 ESC 45–50 A, 30,5×30,5, AM32/BLHeli_32","<b>Dron Centar NS</b> ili KP 5.000–9.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=4in1%20esc%20fpv'>4in1 ESC</a>","1","—"],
+ ["upravljanje","Kontroler leta F405/F722, 30,5×30,5","<b>Dron Centar NS</b> ili KP 4.000–8.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=flight%20controller%20f405'>FC F405</a>","1","24 g"],
  ["upravljanje","ELRS 2,4 GHz prijemnik, „true diversity” (2× u.FL)","KP, 1.500–3.500 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=elrs%20prijemnik'>ELRS</a>","1","1,5 g"],
  ["upravljanje","Servo MG90S metalni 9 g (elevoni)","<b>elektromodul 600 din/kom</b> — <a href='https://elektromodul.rs/mg90s-metalni-servo-za-samoizgradnju/'>MG90S</a>","2","26 g"],
  ["upravljanje","Potisne šipke 1,2 mm + klevis","KP, 300–700 din","1 set","—"],
@@ -860,21 +909,21 @@ const BOM=[
  ["FPV","VTX 5,8 GHz 20×20, do 25 mW (RATEL)","KP, 2.500–5.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=vtx%205.8%20fpv'>VTX 5.8</a>","1","6 g"],
  ["FPV","<b>Antena 5,8 GHz — namotana od žice</b>","žica 0,5 mm² (0,8 mm) na štampanom kalupu + u.FL pigtail RG178 <b>300 din</b> (elektromodul)","1","5 g"],
  ["FPV","Flat PCB antena 2,4 GHz 4 dBi sa IPEX (ELRS diverziti)","<b>elektromodul 130 din/kom</b> — <a href='https://elektromodul.rs/2-4ghz-4dbi-wifi-interna-antena-pcb-ipx-ipex/'>PCB 4 dBi</a>","2","3 g"],
- ["napajanje","Baterija 6S 1300 mAh, <b>100 C ili više</b>","KP, 6.000–11.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=lipo%206s%201300'>6S 1300</a>","2","210 g"],
+ ["napajanje","Baterija 6S 1300 mAh, <b>100 C ili više</b>","<b>Dron Centar NS</b> ili KP 6.000–11.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=lipo%206s%201300'>6S 1300</a>","2","210 g"],
  ["napajanje","Kondenzator 1000 µF / 35 V low-ESR","na ulazu ESC-a","1","4 g"],
  ["napajanje","<b>Ugradni XT60</b> (Amass XT60H + XT60E)","<b>elektromodul 350 din</b> — <a href='https://elektromodul.rs/amass-xt60hxt60e-originalni-konektor-ugradni/'>XT60E</a>","1","8 g"],
  ["napajanje","XT60 par muški/ženski","<b>elektromodul 140 din</b> — <a href='https://elektromodul.rs/xt-60-musko-zenski-konektor-cena-srbija/'>XT60 par</a>","2","—"],
  ["napajanje","JST XH2.54 <b>7-pin</b> sa kablom (balans 6S)","<b>elektromodul 73 din</b> — <a href='https://elektromodul.rs/7-pin-muski-konektor-jst-xh2-54-cena-srbija/'>XH 7-pin</a>","1","3 g"],
  ["napajanje","Buck 5 V (servo i kamera)","<b>elektromodul 160 din</b> — <a href='https://elektromodul.rs/aj38-mini-dc-dc-buck-step-down-5v-30v-na-5-v/'>AJ38</a>","1","—"],
- ["napajanje","Žica silikonska 20 AWG i 14 AWG","KP, 300–900 din","1+1","22 g"],
- ["okov","M3 mesingani umetci 4,0×6 (50–100 kom)","KP, 600–1.200 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=mesingani%20umetci%20m3'>umetci M3</a>","31","—"],
+ ["napajanje","Žica silikonska 20 AWG i 14 AWG","KP (silikonska) ili 2,5 mm² licnasti iz elektro-radnje, 300–900 din","1+1","22 g"],
+ ["okov","M3 mesingani umetci 4,0×6 (50–100 kom)","<b>elektromodul 1.300 din / 100 kom</b> (M3×4,6×5,7, na lageru) — <a href='https://elektromodul.rs/set-od-100-m3-mesinganih-umetnutih-navojnih-matica-za-3d-stampanje/'>umetci M3</a>","31","—"],
  ["okov","Vijci M3 8/10/12/16 + M2,5×8 + M2×8","KP komplet, 800–1.500 din","≈45","22 g"],
  ["okov","Alat za utiskivanje umetaka (ili vrhovi za lemilicu)","<b>elektromodul 1.400 / 800 din</b>","1","—"],
  ["rampa","Profil 2020, 800 mm + T-matice M6","KP, 1.200–2.500 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=aluminijumski%20profil%202020'>profil 2020</a>","1","—"],
  ["rampa","DIN šina TS35 (alternativa)","elektro-veleprodaje; isti klizači","1 m","—"],
  ["rampa","M8×60 + nylock, M6×60 + krilna","osa zgloba i blokada ugla","1+1","—"],
  ["zemlja","Balans punjač 6S + daljinski ELRS","KP; punjač 3.000–9.000, daljinski 6.000–12.000 din","1+1","—"],
- ["materijal","<b>ASA siva, Nature3D, 1 kg</b>","KP, 2.500–3.500 din — treba ~0,9 kg za ceo dron i rampu","1–2","—"],
+ ["materijal","<b>ASA siva, Nature3D, 1 kg</b>","aldorshop.rs (Spectrum ASA 275 tamno siva) ili KP 2.500–3.500 din — treba ~0,9 kg","1–2","—"],
 ];
 const fill=(id,rows,cls)=>{document.getElementById(id).innerHTML=rows.map(r=>
   "<tr>"+r.map((c,i)=>"<td"+(i>=cls?" class='n'":"")+">"+c+"</td>").join("")+"</tr>").join("");};

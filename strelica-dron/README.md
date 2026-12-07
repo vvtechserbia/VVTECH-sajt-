@@ -168,25 +168,83 @@ prostoriji ili sa filterom.
 
 ---
 
-## Kupovina — BOM iz četiri izvora (provereno 7. 12. 2026.)
+## Kupovina — sve iz Srbije (provereno 7. 12. 2026.)
 
-Ograničeno na **KupujemProdajem, elektromodul.rs, elektroleum.rs,
-malina314.com**, kako je traženo. Prvo šta je nađeno i provereno, pa onda šta
-nije — bez zaobilaženja.
+Tražio si da **sve komponente mogu da se kupe u Srbiji**. Prvo šta je nađeno i
+provereno, pa onda šta nije — bez zaobilaženja.
 
-### Stanje izvora
+### Može li baš sve da se kupi u Srbiji? — provereno 7. 12. 2026.
 
-| izvor | stanje | šta pokriva |
+Kratak odgovor: **da, ali FPV pogon ne postoji ni na jednom srpskom veb-šopu sa
+objavljenom cenom.** Postoji u Srbiji — u prodavnici u Novom Sadu i na
+KupujemProdajem — samo se ne naručuje klikom. Sve ostalo ima srpski veb-šop sa
+cenom u dinarima.
+
+| grupa | može u Srbiji? | gde |
 |---|---|---|
-| **elektromodul.rs** | radi, provereno | konektori, u.FL/IPEX kablovi i antene, GNSS moduli, servo, bakarna traka, umetci M4+, buck |
-| **malina314.com** | radi, provereno | Waveshare/Raspberry Pi — GNSS moduli (L76K, LC76G, LC29H) |
-| **elektroleum.rs** | **HTTP 403 — Cloudflare** | nije mogao da se proveri odavde; mora ručno u pregledaču |
-| **KupujemProdajem** | radi za oglase, pretraga je JS-om | **jedini izvor FPV pogona** u Srbiji — motori, ESC, FC, VTX, kamera, ELRS, elise, LiPo |
-| elektromodil.rs | **ne postoji** (DNS ne odgovara) | — |
+| Konektori (XT60, ugradni XT60, JST-XH 7-pin) | **da, veb-šop** | elektromodul.rs, mikroprinc.com |
+| u.FL/IPEX kablovi i PCB antene 2,4 GHz | **da, veb-šop** | elektromodul.rs |
+| GNSS modul (Neo-M8N / Waveshare L76K) | **da, veb-šop** | elektromodul.rs, malina314.com |
+| Keramička GNSS antena 28×28, u.FL | **da** | KupujemProdajem (provereni oglas) |
+| Servo MG90S / SG90 | **da, veb-šop** | elektromodul.rs |
+| Bakarna traka, buck 5 V, kondenzator | **da, veb-šop** | elektromodul.rs, mikroprinc.com |
+| **Mesingani umetci M3** | **da, veb-šop** | elektromodul.rs, aldorshop.rs |
+| Alat za utiskivanje umetaka | **da, veb-šop** | elektromodul.rs |
+| ASA siva 1,75 mm, 1 kg | **da, veb-šop** | aldorshop.rs (Spectrum ASA 275 tamno siva), KP |
+| Vijci M2 / M2,5 / M3, profil 2020, T-matice | **da** | šrafovska roba, KP |
+| **Motori 2207, 4-u-1 ESC, FC, VTX, kamera, ELRS, elise 5″, LiPo 6S** | **da — ali ne klikom** | **Dron Centar, Novi Sad** (telefonom / na licu mesta) ili KupujemProdajem |
+| Žica 14 AWG (2,5 mm²) za glavni vod | **da** | KP (silikonska), ili 2,5 mm² licnasti iz elektro-radnje |
 
-> elektroleum.rs odgovara sa Cloudflare zaštitom na automatske zahteve, pa cene
-> odande **nisu provereno** stavljene u tabelu. Ima smisla proveriti ga ručno za
-> konektore i žicu — asortiman je sličan elektromodul-u.
+### FPV pogon: Dron Centar, Novi Sad
+
+Jedina prodavnica u Srbiji za koju je **potvrđeno** da prodaje pojedinačne FPV
+komponente, a ne samo gotove dronove:
+
+> **Dron Centar** · Venizelosova 11, Novi Sad · +381 65 994 24 02 · info@droncentar.rs
+> · [droncentar.rs/fpv.html](https://droncentar.rs/fpv.html)
+
+Njihova FPV stranica izričito navodi kategorije koje nam trebaju — *Frame,
+Motori, ESC, Flight controller, Kamera, Video sistem (VTX), Antene, Baterije
+(LiPo)* — i rade „custom build" po dogovoru. **Njihov veb-šop
+(prodajadronova.com) je još „u izradi"**, pa se poručuje telefonom ili u radnji.
+
+Kad ih zoveš, traži tačno ovo:
+
+| stavka | traženo | zašto baš to |
+|---|---|---|
+| Motor | **2207, 1950–2150 KV, 6S**, nosač 16×16 M3 | manji KV ne daje obrtaje, 2306 je slabiji, A2212 ne ulazi u obzir |
+| ESC | **4-u-1, 45–60 A, 30,5×30,5**, BLHeli_32 ili AM32, **bidirekcioni DShot** | bez bidirekcionog DShot-a nema RPM filtra, a on je obavezan |
+| FC | **F405 ili F722, 30,5×30,5**, bar 3 slobodna UART-a | GNSS + ELRS + VTX |
+| Elise | **5×4,8×3** za let i **5×6,5×3** za sprint | korak je ono što diže krajnju brzinu |
+| VTX | 5,8 GHz, 20×20, **podesiv do 25 mW**, u.FL izlaz | RATEL dozvoljava 25 mW EIRP |
+| Kamera | analogna micro 19×19 | ležište u nosu je po toj meri |
+| Prijemnik | **ELRS 2,4 GHz sa dva u.FL** („true diversity") | dve PCB antene u trupu |
+| Baterija | **6S 1300 mAh, 100 C ili više** | za 300 km/h treba ~94 A |
+
+Ako nešto od toga nemaju, drugi izvor je KupujemProdajem (linkovi pretrage su
+niže).
+
+### Šta je još provereno — i zašto nije prošlo
+
+| izvor | nalaz |
+|---|---|
+| **elektromodul.rs** | radi. Ima **i M3 umetke** — 100 kom za 1.300 din, M3×4,6×5,7, „na lageru u Srbiji". *(Ranije sam napisao da imaju samo M4 — to je bilo netačno.)* Nema ništa od FPV pogona ni silikonsku žicu velikog preseka. |
+| **malina314.com** | radi — Waveshare GNSS moduli (L76K 1.690 din, LC76G, LC29H). |
+| **mikroprinc.com** | radi — konektori, kondenzatori, alat, žica do 1,5 mm². Nije FPV prodavnica. |
+| **aldorshop.rs** (Novi Sad) | 3D štampa: 3DJAKE M3×5,7 umetci (50 kom ~562 din) i Spectrum ASA 275 tamno siva 1 kg. Sajt mi je odavde vratio **HTTP 429** (ograničenje broja zahteva), pa cene nisu potvrđene iz prve ruke. |
+| **rcavioni.com** | radi, ali je **zaliha stara generacija**: SimonK ESC 30 A, HobbyKing motori 1000–2200 KV za avione, LiPo 3S/4S, elise 9–12″. **Nema 6S, nema 2207, nema DShot.** Ne može da nosi ovaj projekat. |
+| **rcsrbija.rs** | radi, ali je to **DJI dealer** — gotovi dronovi i DJI rezervni delovi, ne komponente za sklapanje. |
+| **elektroleum.rs** | **HTTP 403, Cloudflare.** Nije mogao da se proveri odavde — otvori ga ručno; asortiman je sličan elektromodul-u. |
+| **eponuda.com, Kupindo, Limundo** | isti Cloudflare zid, nisu mogli da se provere automatski. Vrede ručno. |
+| **fpv.rs** | domen je parkiran i **na prodaju**, nije prodavnica. |
+| **prodajadronova.com** | veb-šop Dron Centra, **„u izradi"**. |
+| elektromodil.rs | ne postoji (DNS ne odgovara). |
+
+> **Zašto ne postoji „sve sa jednog srpskog sajta".** U Srbiji nema
+> specijalizovane FPV veb-prodavnice. Elektronske komponente, 3D štampa i
+> konektori su odlično pokriveni; moderan 5″ pogon na 6S nije, jer je to
+> tržište malo i ide preko oglasa i jedne-dve radnje. To je stanje stvari, ne
+> propust u projektu.
 
 ### Provereno sa elektromodul.rs
 
@@ -209,13 +267,15 @@ nije — bez zaobilaženja.
 | ili samo vrhovi za postojeću lemilicu | 1 | 800 | [vrhovi](https://elektromodul.rs/vrhovi-za-lemilicu-utiskivanje-navojnih-umetaka-m2-m8-936/) |
 | Mesingane matice za umetanje **M4×5×5** (50 kom) | 1 | 900 | [umetci M4](https://elektromodul.rs/mesingane-matice-za-umetanje-m4x5x5-50-komada/) |
 
-**Nije nađeno na elektromodul-u:** mesingani umetci **M3** (ima samo M4 i više),
-silikonska žica 20 AWG / 0,5 mm², LiPo paketi, i ništa od FPV pogona.
+| **Mesingani umetci M3** — set 100 kom, M3×4,6×5,7, „na lageru u Srbiji" | 1 | **1 300** | [umetci M3](https://elektromodul.rs/set-od-100-m3-mesinganih-umetnutih-navojnih-matica-za-3d-stampanje/) |
 
-> **Umetci M3 ili M4?** Model koristi M3 (`INS_D = 4.0`). Ako M3 umetke ne
-> nađete, u `strelica.py` se `INS_D` i rupe menjaju na M4 (`INS_D = 5.6`,
-> `INS_L = 7.0`, zavrtanj Ø 4,5) i sve ostalo prati samo. Motori ipak traže M3 —
-> ti vijci dolaze sa motorima.
+**Nije nađeno na elektromodul-u:** silikonska žica 20 AWG / 0,5 mm²,
+žica 14 AWG, LiPo paketi, i ništa od FPV pogona.
+
+> **Umetak M3×4,6×5,7 je tačno ono što model traži.** Rupa je `INS_D = 4.0` mm,
+> dubina `INS_L = 6.0` mm — umetak spoljnog prečnika 4,6 se u nju utiskuje
+> lemilicom, a dužina 5,7 staje u 6,0. Treba ih **31**, pa je set od 100
+> dovoljan i za rezervu i za promašaje.
 
 ### Provereno sa malina314.com
 
@@ -240,9 +300,10 @@ nosu je napravljeno po njima.
 
 ### KupujemProdajem — FPV pogon i elektronika
 
-Oglasi na KP se menjaju iz dana u dan, pa ovde idu **linkovi pretrage** i
-realni opsegi cena, ne cene koje bi za nedelju bile lažne. Pretraga na KP radi
-u pregledaču (radi na JavaScriptu, pa se ne može proveriti automatski).
+Ovo je **drugi izvor za isti pogon** — prvi je Dron Centar iz Novog Sada
+(gore). Oglasi na KP se menjaju iz dana u dan, pa ovde idu **linkovi pretrage**
+i realni opsegi cena, ne cene koje bi za nedelju bile lažne. Pretraga na KP radi
+u pregledaču (JavaScript), pa se ne može proveriti automatski.
 
 | deo | kom | opseg | pretraga |
 |---|---|---|---|
@@ -254,13 +315,21 @@ u pregledaču (radi na JavaScriptu, pa se ne može proveriti automatski).
 | **FPV kamera** micro 19×19 | 1 | 2 000–4 000 | [fpv kamera](https://www.kupujemprodajem.com/pretraga?keywords=fpv%20kamera%20micro) |
 | **ELRS 2,4 GHz prijemnik**, po mogućstvu „true diversity" (2 × u.FL) | 1 | 1 500–3 500 | [elrs prijemnik](https://www.kupujemprodajem.com/pretraga?keywords=elrs%20prijemnik) |
 | **LiPo 6S 1300 mAh**, **100 C ili više** (za 92 A) | 2 | 6 000–11 000 | [6s 1300](https://www.kupujemprodajem.com/pretraga?keywords=lipo%206s%201300) |
-| Mesingani umetci **M3** za 3D štampu (50–100 kom) | 1 | 600–1 200 | [umetci m3](https://www.kupujemprodajem.com/pretraga?keywords=mesingani%20umetci%20m3) |
 | Silikonska žica **0,5 mm² / 20 AWG**, crna i crvena, po 2 m | 1 | 300–800 | [silikonska zica 20awg](https://www.kupujemprodajem.com/pretraga?keywords=silikonska%20zica%2020awg) |
 | Žica 14 AWG za XT60 (0,5 m) | 1 | 400–900 | [silikonska zica 14awg](https://www.kupujemprodajem.com/pretraga?keywords=silikonska%20zica%2014awg) |
 | Vijci M3 (8/10/12/16/20 mm), inbus, komplet | 1 | 800–1 500 | [vijci m3 komplet](https://www.kupujemprodajem.com/pretraga?keywords=vijci%20m3%20inbus%20komplet) |
 | **ASA filament, siva, Nature3D**, 1 kg | 1–2 | 2 500–3 500 | [asa filament](https://www.kupujemprodajem.com/pretraga?keywords=asa%20filament) |
 | Aluminijumski profil **2020, 800 mm** + T-matice M6 (rampa) | 1 | 1 200–2 500 | [profil 2020](https://www.kupujemprodajem.com/pretraga?keywords=aluminijumski%20profil%202020) |
 | Potisne sipke 1,2 mm + klevis za elevone | 1 | 300–700 | [potisne sipke rc](https://www.kupujemprodajem.com/pretraga?keywords=potisne%20sipke%20rc) |
+
+> **Ako 14 AWG silikonsku žicu ne nađeš:** u svakoj elektro-radnji u Srbiji ima
+> **licnasti 2,5 mm² (H07V-K)**, što je isti presek. Električno radi bez primedbe;
+> krući je i izolacija mu je PVC, pa pri lemljenju greje opreznije i ne savijaj ga
+> u oštar ugao uz konektor. Silikonska žica je bolja, ali nije uslov.
+
+> **ASA siva:** pored KP, ima je i [aldorshop.rs](https://aldorshop.rs) iz Novog
+> Sada (Spectrum ASA 275 tamno siva, 1,75 mm, 1 kg) — oni drže i 3DJAKE M3
+> umetke. Taj sajt mi je iz ove sesije vratio HTTP 429, pa cenu proveri sam.
 
 ### Gruba cena
 
