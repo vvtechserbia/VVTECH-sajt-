@@ -1,27 +1,27 @@
 {
- "masa_stampano_g": 377.8,
- "masa_ukupno_g": 877.1,
- "teziste_z_mm": -42.7,
+ "masa_stampano_g": 372.5,
+ "masa_ukupno_g": 871.9,
+ "teziste_z_mm": -45.3,
  "stavke": [
   [
    "glavcina",
    "ASA",
-   71.6
+   64.3
   ],
   [
    "trup_gornji",
    "ASA",
-   24.5
+   25.1
   ],
   [
    "trup_donji",
    "ASA",
-   42.2
+   37.5
   ],
   [
    "rep",
    "ASA",
-   59.4
+   68.6
   ],
   [
    "nos",
@@ -31,32 +31,32 @@
   [
    "krak_45",
    "ASA",
-   32.6
+   30.9
   ],
   [
    "krak_135",
    "ASA",
-   32.6
+   30.9
   ],
   [
    "krak_225",
    "ASA",
-   32.6
+   30.9
   ],
   [
    "krak_315",
    "ASA",
-   32.6
+   30.9
   ],
   [
    "klizac_A",
    "ASA",
-   1.0
+   3.0
   ],
   [
    "klizac_B",
    "ASA",
-   1.3
+   3.0
   ],
   [
    "ploca_konektora",
@@ -140,44 +140,210 @@
  },
  "stabilnost": {
   "bez_stabilizatora": {
-   "bocna_povrsina_cm2": 276.0,
-   "centar_pritiska_z_mm": -17.0,
-   "rezerva_stabilnosti_mm": -25.7,
-   "rezerva_kalibara": -0.36
+   "bocna_povrsina_cm2": 283.4,
+   "centar_pritiska_z_mm": -21.9,
+   "rezerva_stabilnosti_mm": -23.4,
+   "rezerva_kalibara": -0.32
   },
   "sa_stabilizatorima": {
-   "bocna_povrsina_cm2": 325.5,
-   "centar_pritiska_z_mm": -40.6,
-   "rezerva_stabilnosti_mm": -2.1,
-   "rezerva_kalibara": -0.03
+   "bocna_povrsina_cm2": 344.7,
+   "centar_pritiska_z_mm": -50.3,
+   "rezerva_stabilnosti_mm": 5.0,
+   "rezerva_kalibara": 0.07
   },
   "napomena": "procena po bocnoj projekciji pri malim napadnim uglovima; rezerva > 0 znaci da je centar pritiska iza teziste (ka repu)"
  },
+ "aerodinamika": {
+  "osno_0_deg": {
+   "brzina_m_s": 45.0,
+   "brzina_km_h": 162.0,
+   "napadni_ugao_deg": 0.0,
+   "trup": {
+    "duzina_mm": 365.0,
+    "vitkost": 5.07,
+    "okvazena_povrsina_cm2": 771.7,
+    "stepenice_cm2": 0.0,
+    "precnik_dna_mm": 50.0,
+    "odvajanje_na_z_mm": null,
+    "ugao_suzenja_repa_deg": 11.3
+   },
+   "komponente_N": [
+    [
+     "trup - trenje i oblik",
+     0.617,
+     19.7
+    ],
+    [
+     "motori i glavcine elisa",
+     0.611,
+     19.6
+    ],
+    [
+     "krakovi - trenje i oblik",
+     0.548,
+     17.5
+    ],
+    [
+     "trup - dno (baza)",
+     0.269,
+     8.6
+    ],
+    [
+     "gondole - trenje i oblik",
+     0.204,
+     6.5
+    ],
+    [
+     "gondole - tupa kapa",
+     0.158,
+     5.1
+    ],
+    [
+     "stabilizatori",
+     0.147,
+     4.7
+    ],
+    [
+     "gondole - dno oko motora",
+     0.122,
+     3.9
+    ],
+    [
+     "klizaci za sinu",
+     0.103,
+     3.3
+    ],
+    [
+     "antena 5.8 GHz",
+     0.085,
+     2.7
+    ],
+    [
+     "krakovi - tupa izlazna ivica",
+     0.057,
+     1.8
+    ],
+    [
+     "trup - stepenice",
+     0.0,
+     0.0
+    ]
+   ],
+   "ostalo_N": 0.204,
+   "otpor_osni_N": 3.12,
+   "otpor_poprecni_N": 0.0,
+   "otpor_ukupno_N": 3.12,
+   "ekvivalentna_ploca_cm2": 25.19,
+   "napomena": "procena zbirom komponenti pri 162 km/h; osni deo je trenje+oblik+baza, poprecni je otpor vitkog tela pri napadnom uglu"
+  },
+  "u_letu_30_deg": {
+   "brzina_m_s": 45.0,
+   "brzina_km_h": 162.0,
+   "napadni_ugao_deg": 30.0,
+   "trup": {
+    "duzina_mm": 365.0,
+    "vitkost": 5.07,
+    "okvazena_povrsina_cm2": 771.7,
+    "stepenice_cm2": 0.0,
+    "precnik_dna_mm": 50.0,
+    "odvajanje_na_z_mm": null,
+    "ugao_suzenja_repa_deg": 11.3
+   },
+   "komponente_N": [
+    [
+     "trup - trenje i oblik",
+     0.617,
+     19.7
+    ],
+    [
+     "motori i glavcine elisa",
+     0.611,
+     19.6
+    ],
+    [
+     "krakovi - trenje i oblik",
+     0.548,
+     17.5
+    ],
+    [
+     "trup - dno (baza)",
+     0.269,
+     8.6
+    ],
+    [
+     "gondole - trenje i oblik",
+     0.204,
+     6.5
+    ],
+    [
+     "gondole - tupa kapa",
+     0.158,
+     5.1
+    ],
+    [
+     "stabilizatori",
+     0.147,
+     4.7
+    ],
+    [
+     "gondole - dno oko motora",
+     0.122,
+     3.9
+    ],
+    [
+     "klizaci za sinu",
+     0.103,
+     3.3
+    ],
+    [
+     "antena 5.8 GHz",
+     0.085,
+     2.7
+    ],
+    [
+     "krakovi - tupa izlazna ivica",
+     0.057,
+     1.8
+    ],
+    [
+     "trup - stepenice",
+     0.0,
+     0.0
+    ]
+   ],
+   "ostalo_N": 0.204,
+   "otpor_osni_N": 3.12,
+   "otpor_poprecni_N": 4.81,
+   "otpor_ukupno_N": 6.84,
+   "ekvivalentna_ploca_cm2": 25.19,
+   "napomena": "procena zbirom komponenti pri 162 km/h; osni deo je trenje+oblik+baza, poprecni je otpor vitkog tela pri napadnom uglu"
+  }
+ },
  "sudari_dron": [],
  "zazor_elisa_mm": {
-  "disk_45": 15.5,
-  "disk_135": 15.5,
-  "disk_225": 15.5,
-  "disk_315": 15.5
+  "disk_45": 14.0,
+  "disk_135": 14.0,
+  "disk_225": 14.0,
+  "disk_315": 14.0
  },
  "rampa": {
   "45": {
-   "elise_iznad_tla_mm": 179.8,
+   "elise_iznad_tla_mm": 190.4,
    "zazor_elisa_rampa_mm": 10.4,
    "sudari": []
   },
   "60": {
-   "elise_iznad_tla_mm": 235.9,
+   "elise_iznad_tla_mm": 248.9,
    "zazor_elisa_rampa_mm": 10.4,
    "sudari": []
   },
   "75": {
-   "elise_iznad_tla_mm": 281.3,
+   "elise_iznad_tla_mm": 295.8,
    "zazor_elisa_rampa_mm": 10.4,
    "sudari": []
   },
   "90": {
-   "elise_iznad_tla_mm": 313.0,
+   "elise_iznad_tla_mm": 328.0,
    "zazor_elisa_rampa_mm": 10.4,
    "sudari": []
   }
@@ -185,8 +351,8 @@
  "stampac": {
   "glavcina": {
    "mere_mm": [
-    75.0,
-    75.0,
+    72.0,
+    72.0,
     70.0
    ],
    "staje": true,
@@ -203,8 +369,8 @@
   },
   "trup_donji": {
    "mere_mm": [
-    72.9,
-    73.6,
+    72.0,
+    72.0,
     115.0
    ],
    "staje": true,
@@ -214,16 +380,16 @@
    "mere_mm": [
     100.8,
     100.8,
-    63.0
+    78.0
    ],
    "staje": true,
    "nacin": "ravno"
   },
   "krak": {
    "mere_mm": [
-    94.9,
+    96.3,
     32.0,
-    48.0
+    60.1
    ],
    "staje": true,
    "nacin": "ravno"
@@ -231,8 +397,8 @@
   "klizac_A": {
    "mere_mm": [
     14.0,
-    14.0,
-    10.6
+    34.0,
+    12.1
    ],
    "staje": true,
    "nacin": "ravno"
@@ -240,7 +406,7 @@
   "klizac_B": {
    "mere_mm": [
     14.0,
-    14.0,
+    34.0,
     12.1
    ],
    "staje": true,
@@ -266,7 +432,7 @@
   },
   "klizac_din_A": {
    "mere_mm": [
-    11.4,
+    12.9,
     42.4,
     22.0
    ],

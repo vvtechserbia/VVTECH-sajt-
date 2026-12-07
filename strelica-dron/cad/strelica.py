@@ -33,7 +33,7 @@ SPIG_RI = 32.0            # unutrasnji poluprecnik cepova i glavcine
 SPIG_L = 10.0             # duzina preklopa spoja
 SCREW_ANG = (0.0, 120.0, 240.0)   # uglovi radijalnih M3 zavrtanja na spojevima
 
-HUB_R = 37.5              # glavcina je malo deblja od trupa (prsten na mestu krakova)
+HUB_R = 36.0              # glavcina u ravni sa trupom (bez stepenice u struji)
 HUB_Z0, HUB_Z1 = -30.0, 20.0
 
 TUBE = 10.0               # Al kvadratna cev 10 x 10 x 1 mm
@@ -53,17 +53,19 @@ R_MOT = 115.0             # rastojanje ose motora od ose trupa (dijagonala 230 m
 MOT_PAT = 16.0            # rupe motora 16 x 16 M3 (22xx)
 NAC_R = 16.0              # poluprecnik gondole motora
 NAC_W0 = -24.0            # motorska ravan gondole (u odnosu na osu cevi)
-NAC_W1 = 12.0             # kraj valjka gondole
+NAC_W1 = -6.0             # kraj valjka gondole (duza, vitkija kapa napred)
 NAC_TIP = 24.0            # vrh kape gondole
-FAIR_HT = 7.0             # polu-debljina kraka
-FAIR_LE = 9.0             # napadna ivica kraka
-FAIR_TAPER = -20.0        # pocetak suzenja ka izlaznoj ivici
-FAIR_TE = -24.0           # izlazna ivica
-FAIR_TE_HT = 3.0          # polu-debljina izlazne ivice
-WIRE_V = 4.0              # polu-sirina kanala za kablove motora
-WIRE_W = (-19.0, -9.0)    # kanal za kablove (ispod cevi)
-FLARE_HT = 11.0           # prosirenje kraka uz trup (za zavrtanj M3)
-FLARE_U1 = 58.0
+# presek kraka: simetrican profil, raspored debljine NACA 4-cifrenog niza,
+# max debljina na 30 % tetive, tetiva lezi duz ose leta (w)
+FAIR_C = 42.0             # tetiva preseka kraka
+FAIR_T = 13.6             # max debljina (kanal za cev 10.3 + zidovi)
+FAIR_TE_T = 1.4           # debljina izlazne ivice (dva zida)
+FAIR_LE = 13.0            # napadna ivica u lokalnom w (max debljina pada blizu w = 0)
+ROOT_C_K = 1.30           # tetiva u korenu / tetiva (korensko zaobljenje uz trup)
+WIRE_V = 3.6              # polu-sirina kanala za kablove motora
+WIRE_W = (-15.0, -5.0)    # kanal za kablove (iza cevi)
+FLARE_T = 20.0            # debljina kraka uz trup (za zavrtanj M3)
+FLARE_U1 = 50.0
 ROOT_BOLT_U = 46.0        # polozaj M3 zavrtnja koji drzi krak na cevi
 WIRE_EXIT_U = (94.0, 100.5)
 
@@ -86,29 +88,32 @@ CAM_TAUS = (25.0, 40.0)   # nagib kamere od ose trupa ka +X (dve varijante nosa)
 
 USB_ANG, USB_Z = 270.0, 38.0      # otvor za USB kontrolera leta (prilagodi svom FC)
 VENT_Z = 47.0
-SMA_Z = 78.0              # rupa za SMA antenu VTX-a (na -X)
+SMA_Z = 72.0              # rupa za SMA antenu VTX-a (na -X)
+SMA_SWEEP = 55.0          # nagib rupe unazad: antena lezi niz trup, a ne popreko
 
 LS_Z0 = -145.0            # donji kraj donjeg dela trupa
-BAND_H, BAND_W = 14.0, 2.4        # ojacani pojas za bajonet
+BAND_H, BAND_W = 14.0, 4.9        # ojacani pojas za bajonet (nosi i lezaj suknje)
+SK_SEAT = 32.5                    # upusteni lezaj na dnu trupa: suknja repa lezi u ravni
 LUGS = ((90.0, 26.0), (210.0, 26.0), (330.0, 38.0))   # (ugao, sirina) zuba; jedan siri = jedan polozaj
 LUG_Z0, LUG_Z1 = -141.5, -137.5
-LUG_R = 37.6
+LUG_R = 34.7
 TWIST = 25.0              # ugao okretanja repa pri zakljucavanju
-G_CLR = 0.3
+G_CLR = 0.25
 NOTCH = 1.2               # udubljenje u koje zub "upadne" (blokada)
 
-SK_RO, SK_RI = 39.5, 36.25        # suknja repa
+SK_RO, SK_RI = 36.0, 32.75        # suknja repa (spolja u ravni sa trupom)
 TC_Z1 = -131.0
-TC_END_Z = -185.0
+TC_END_Z = -200.0
 TC_END_R = 25.0
 TC_HOLE_R = 20.0          # izlaz vazduha; kroz isti otvor ide i repna ploca konektora
+TC_FUNNEL_Z = -152.0      # levak za bateriju pocinje ispod dna paketa
 # stabilizatori na repu (ujedno i stajni trap)
 FIN_ANG = (45.0, 135.0, 225.0, 315.0)
 FIN_T = 2.6               # debljina ploce stabilizatora
 FIN_R_TIP = 70.0          # poluprecnik vrha (raspon 140 mm)
 FIN_Z0 = -131.0           # pocetak napadne ivice (na suknji repa)
-FIN_Z_KNEE = -170.0       # gde napadna ivica stize do vrha
-FIN_Z1 = -194.0           # izlazna ivica (i tacka oslonca pri sletanju)
+FIN_Z_KNEE = -184.0       # gde napadna ivica stize do vrha
+FIN_Z1 = -209.0           # izlazna ivica (i tacka oslonca pri sletanju)
 FIN_R_IN = 24.0           # unutrasnji kraj izlazne ivice
 
 # repna ploca sa konektorima (donja strana drona)
@@ -137,6 +142,7 @@ DIN_DEPTH = 7.5           # visina TS35 (za duboku sinu DIN 46277-3 stavi 15.0)
 
 BTN_A_Z, BTN_B_Z = -8.0, -120.0   # klizaci (rail buttons) na +X
 RAIL_FACE = 43.0          # rastojanje gornje povrsine sine od ose drona
+BTN_FAIR_L = 34.0                 # duzina aerodinamicne stope klizaca
 BTN_NECK_D, BTN_NECK_H = 5.8, 2.2
 BTN_HEAD_D, BTN_HEAD_H = 10.0, 2.2
 BTN_BASE_D = 14.0
@@ -197,6 +203,14 @@ def radial_box(ang, z, wt, hz, r0, r1):
     return rot_z(wp("YZ", (r0, 0, z)).rect(wt, hz).extrude(r1 - r0), ang)
 
 
+def swept_cyl(ang, z, d, r0, r1, sweep):
+    """Rupa kroz zid, nagnuta unazad za 'sweep' stepeni (antena lezi niz trup)."""
+    ln = (r1 - r0) / math.cos(math.radians(sweep)) + 2.0
+    c = wp("YZ", (0, 0, 0)).circle(d / 2).extrude(ln)
+    c = c.rotate((0, 0, 0), (0, 1, 0), sweep).translate((r0, 0, z))
+    return rot_z(c, ang)
+
+
 def radial_slot(ang, z, length, width, r0, r1, axial=False):
     s = wp("YZ", (r0, 0, z)).slot2D(length, width, 90 if axial else 0).extrude(r1 - r0)
     return rot_z(s, ang)
@@ -240,8 +254,7 @@ def cone_r(z):
 def hub():
     """Glavcina: nosi obe Al cevi, FC/ESC stek i oba dela trupa."""
     prof = [(SPIG_RI, HUB_Z0 - SPIG_L), (SPIG_RO, HUB_Z0 - SPIG_L), (SPIG_RO, HUB_Z0),
-            (R + 0.2, HUB_Z0), (HUB_R, HUB_Z0 + (HUB_R - R - 0.2)),
-            (HUB_R, HUB_Z1), (SPIG_RO, HUB_Z1), (SPIG_RO, HUB_Z1 + SPIG_L),
+            (HUB_R, HUB_Z0), (HUB_R, HUB_Z1), (SPIG_RO, HUB_Z1), (SPIG_RO, HUB_Z1 + SPIG_L),
             (SPIG_RI, HUB_Z1 + SPIG_L)]
     body = revolve_rz(prof)
     # mostovi preko unutrasnjosti, sa V-dnom (stampa bez podrske)
@@ -289,25 +302,26 @@ def upper_shell():
     """Gornji deo trupa (elektronika)."""
     z0, z1 = HUB_Z1, NOSE_Z0
     s = ring_z(R, R - WALL, z0, z1)
-    s = s.union(radial_cyl(180, SMA_Z, 14, R - WALL - 1.6, R - 0.5))
+    s = s.union(radial_cyl(180, SMA_Z, 20, R - WALL - 3.2, R - 0.5))
     for zz in (z0 + SPIG_L / 2, z1 - SPIG_L / 2):
         for a in SCREW_ANG:
             s = s.cut(radial_cyl(a, zz, 3.4, R - WALL - 1, R + 1))
     s = s.cut(radial_slot(USB_ANG, USB_Z, 13, 7, R - WALL - 2, R + 1))
     for a in (30, 330, 150, 210):          # ulaz vazduha na +X, izlaz na -X
         s = s.cut(radial_slot(a, VENT_Z, 16, 3.5, R - WALL - 2, R + 1, axial=True))
-    s = s.cut(radial_cyl(180, SMA_Z, 6.6, R - WALL - 3, R + 1))
+    s = s.cut(swept_cyl(180, SMA_Z, 6.6, R - WALL - 4, R + 1, SMA_SWEEP))
     return s
 
 
 def lower_shell():
     """Donji deo trupa (baterija), sa zubima bajoneta na dnu."""
     z0, z1 = LS_Z0, HUB_Z0
-    prof = [(R - BAND_W, z0), (R, z0), (R, z1), (R - WALL, z1), (R - WALL, z0 + BAND_H),
+    prof = [(R - BAND_W, z0), (SK_SEAT, z0), (SK_SEAT, TC_Z1), (R, TC_Z1), (R, z1),
+            (R - WALL, z1), (R - WALL, z0 + BAND_H),
             (R - BAND_W, z0 + BAND_H - (BAND_W - WALL))]
     s = revolve_rz(prof)
-    lug = [(R - 0.3, LUG_Z1), (LUG_R, LUG_Z1), (LUG_R, LUG_Z0),
-           (R - 0.3, LUG_Z0 - (LUG_R - R + 0.3))]
+    lug = [(SK_SEAT - 0.3, LUG_Z1), (LUG_R, LUG_Z1), (LUG_R, LUG_Z0),
+           (SK_SEAT - 0.3, LUG_Z0 - (LUG_R - SK_SEAT + 0.3))]
     for a, w in LUGS:
         s = s.union(sector_rz(lug, a, w))
     s = s.union(boss_gusset(0, BTN_B_Z, R - WALL, 4.6, 5.0, 5.0))
@@ -319,16 +333,16 @@ def lower_shell():
 
 def tail_cone():
     """Rep: bajonet (okret 25 st.), levak za bateriju, otvor za izlaz vazduha, lezista nogu."""
-    z_f = (LS_Z0 - 0.5) - (SK_RI - TC_HOLE_R)
+    z_f = TC_FUNNEL_Z - (SK_RI - TC_HOLE_R)
     prof = [(SK_RO, TC_Z1), (SK_RO, LS_Z0), (TC_END_R, TC_END_Z), (TC_HOLE_R, TC_END_Z),
-            (TC_HOLE_R, z_f), (SK_RI, LS_Z0 - 0.5), (SK_RI, TC_Z1)]
+            (TC_HOLE_R, z_f), (SK_RI, TC_FUNNEL_Z), (SK_RI, TC_Z1)]
     tc = revolve_rz(prof)
     g0, g1, rg = LUG_Z0 - G_CLR, LUG_Z1 + G_CLR, LUG_R + G_CLR
     ch = rg - SK_RI + 0.1                    # kosina 45 st. na "plafonu" zleba
-    groove = [(R - 0.5, g1), (rg, g1), (rg, g0), (SK_RI - 0.1, g0 - ch), (R - 0.5, g0 - ch)]
-    entry = [(R - 0.5, TC_Z1 + 1), (rg, TC_Z1 + 1), (rg, g0), (SK_RI - 0.1, g0 - ch),
-             (R - 0.5, g0 - ch)]
-    notch = [(R - 0.5, g1 + NOTCH), (rg, g1 + NOTCH), (rg, g1 - 0.5), (R - 0.5, g1 - 0.5)]
+    sr = SK_SEAT - 0.5
+    groove = [(sr, g1), (rg, g1), (rg, g0), (SK_RI - 0.1, g0 - ch), (sr, g0 - ch)]
+    entry = [(sr, TC_Z1 + 1), (rg, TC_Z1 + 1), (rg, g0), (SK_RI - 0.1, g0 - ch), (sr, g0 - ch)]
+    notch = [(sr, g1 + NOTCH), (rg, g1 + NOTCH), (rg, g1 - 0.5), (sr, g1 - 0.5)]
     for a, w in LUGS:
         ww = w + 3.0
         tc = tc.cut(sector_rz(groove, a + TWIST / 2, ww + TWIST))
@@ -442,21 +456,29 @@ def fin_plate():
     return wp("XZ").polyline(fin_outline()).close().extrude(FIN_T / 2, both=True)
 
 
-def fairing_profile(ht=FAIR_HT, n=24):
-    """Presek kraka (v, w): elipticna napadna ivica, ravne strane, suzenje ka izlaznoj ivici."""
-    pts = []
-    for i in range(n + 1):
-        t = math.pi * i / n
-        pts.append((ht * math.cos(t), FAIR_LE * math.sin(t)))
-    te = FAIR_TE_HT * ht / FAIR_HT
-    pts += [(-ht, FAIR_TAPER), (-te, FAIR_TE), (te, FAIR_TE), (ht, FAIR_TAPER)]
+def naca_yt(xc):
+    """Raspored debljine NACA 4-cifrenog niza, normiran (max = 0.1 na 30 % tetive)."""
+    return (0.2969 * math.sqrt(xc) - 0.1260 * xc - 0.3516 * xc ** 2
+            + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
+
+
+def fairing_profile(t=None, c=None, n=32):
+    """Presek kraka (v, w): simetrican profil, max debljina na 30 % tetive.
+    v = debljina (duz Y drona), w = duz ose trupa; napadna ivica je na +w."""
+    t = FAIR_T if t is None else t
+    c = FAIR_C if c is None else c
+    le = FAIR_LE * (c / FAIR_C)
+    xs = [0.5 * (1.0 - math.cos(math.pi * i / n)) for i in range(n + 1)]   # gusce uz ivice
+    hf = [5.0 * t * naca_yt(x) + (FAIR_TE_T / 2.0) * x for x in xs]
+    pts = [(h, le - x * c) for x, h in zip(xs, hf)]                        # gornja povrsina
+    pts += [(-h, le - x * c) for x, h in zip(xs[::-1], hf[::-1])][:-1]     # donja povrsina
     return pts
 
 
 def nacelle():
     pts = [(0, NAC_W0), (NAC_R, NAC_W0), (NAC_R, NAC_W1)]
     n = 16
-    for i in range(1, n):
+    for i in range(1, n):                       # kapa: polu-elipsoid, vitkost ~0.94
         t = (math.pi / 2) * i / n
         pts.append((NAC_R * math.cos(t), NAC_W1 + (NAC_TIP - NAC_W1) * math.sin(t)))
     pts.append((0, NAC_TIP))
@@ -466,14 +488,21 @@ def nacelle():
 def arm():
     """Krak sa gondolom motora. Lokalno: u = X (od ose trupa), v = Y, w = Z (osa cevi u w = 0).
     Sva 4 kraka su ista; stampa se motorskom ravni na podlozi."""
-    u0 = 30.0
-    body = wp("YZ", (u0, 0, 0)).polyline(fairing_profile()).close().extrude(R_MOT - u0)
-    flare = (wp("YZ", (33.0, 0, 0)).polyline(fairing_profile(FLARE_HT)).close()
-             .workplane(offset=FLARE_U1 - 33.0).polyline(fairing_profile(FAIR_HT)).close()
+    u0, u_t = 30.0, 98.0
+    body = wp("YZ", (u0, 0, 0)).polyline(fairing_profile()).close().extrude(u_t - u0)
+    k_tip = -NAC_W0 / (FAIR_C - FAIR_LE)              # izlazna ivica tacno u motorskoj ravni
+    body = body.union(wp("YZ", (u_t, 0, 0)).polyline(fairing_profile()).close()
+                      .workplane(offset=R_MOT - u_t)
+                      .polyline(fairing_profile(FAIR_T * 0.92, FAIR_C * k_tip)).close()
+                      .loft(ruled=True))
+    # koren: deblji I duzi presek, pa se prelaz na trup odvija postepeno (manji otpor spoja)
+    flare = (wp("YZ", (33.0, 0, 0)).polyline(fairing_profile(FLARE_T, FAIR_C * ROOT_C_K)).close()
+             .workplane(offset=FLARE_U1 - 33.0).polyline(fairing_profile()).close()
              .loft(ruled=True))
     body = body.union(flare)
-    body = body.union(box(86.0, 105.0, -FAIR_HT, FAIR_HT, NAC_W0, 0.5))
+    body = body.union(box(86.0, 105.0, -FAIR_T / 2, FAIR_T / 2, NAC_W0, 0.5))
     body = body.union(nacelle())
+    body = body.cut(cyl_z(NAC_R + 2.0, NAC_W0 - 200, NAC_W0, R_MOT, 0))
     body = body.cut(cyl_z(HUB_R + 0.1, -60, 60))                        # koren prati glavcinu
     body = body.cut(wp("YZ", (20, 0, 0)).rect(TUBE_CH, TUBE_CH).extrude(TUBE_LEN / 2 + 0.5 - 20))
     wc = (WIRE_W[0] + WIRE_W[1]) / 2
@@ -499,8 +528,9 @@ def place_arm(obj, ang):
 
 def rail_button(base_t, saddle_r):
     """Klizac za 2020 profil (V-slot / B-tip, prorez 6). Osa = lokalna Z, sedlo prati trup."""
-    b = cyl_z(BTN_BASE_D / 2, -1.5, base_t)
-    b = b.cut(wp("XZ", (0, 0, -saddle_r)).circle(saddle_r).extrude(20, both=True))
+    b = (wp("XY", (0, -(BTN_FAIR_L - BTN_BASE_D) / 2, -1.5))
+         .ellipse(BTN_BASE_D / 2, BTN_FAIR_L / 2).extrude(base_t + 1.5))
+    b = b.cut(wp("XZ", (0, 0, -saddle_r)).circle(saddle_r).extrude(40, both=True))
     b = b.union(cyl_z(BTN_NECK_D / 2, base_t - 0.1, base_t + BTN_NECK_H))
     top = base_t + BTN_NECK_H + BTN_HEAD_H
     head = cyl_z(BTN_HEAD_D / 2, base_t + BTN_NECK_H, top).faces(">Z").edges().chamfer(0.5)
@@ -1009,7 +1039,7 @@ def side_areas(with_fins=True):
         az += da * z
     out.append(("rep", a, az / a))
     # krakovi i gondole: 4 kom pod 45 st. -> projekcija x cos45
-    arm = (R_MOT - HUB_R) * 2 * FAIR_HT + math.pi * NAC_R * NAC_R / 2
+    arm = (R_MOT - HUB_R) * FAIR_T + math.pi * NAC_R * NAC_R / 2
     out.append(("krakovi", 4 * arm * math.cos(math.radians(45)), (ZA + ZB) / 2 + NAC_W0 / 2))
     if with_fins:
         fa, fz = fin_area()
@@ -1030,6 +1060,187 @@ def cp_report(z_cg):
                        "rezerva > 0 znaci da je centar pritiska iza teziste (ka repu)")
     return rep
 
+
+# ----------------------------------------------------------------------------
+# AERODINAMIKA - budzet otpora (zbir komponenti, Hoerner / Raymer)
+# ----------------------------------------------------------------------------
+RHO = 1.225               # gustina vazduha, nivo mora
+NU = 1.46e-5              # kinematska viskoznost vazduha
+V_REF = 45.0              # referentna brzina budzeta (162 km/h)
+ALFA_KRST = 15.0          # napadni ugao trupa u brzom horizontalnom letu
+SEP_DEG = 12.0            # iznad ovog ugla meridijana strujanje se odvaja od repa
+CD_BASE = 0.13            # koeficijent otpora dna (za turbulentan granicni sloj)
+CD_STEP = 0.55            # stepenica okrenuta ka struji (puna vrednost, h >> granicni sloj)
+CD_CROSS = 0.90           # poprecni otpor vitkog tela (Allen-Perkins, sa korekcijom vitkosti)
+ANT_D, ANT_L = 6.0, 55.0  # antena 5.8 GHz: precnik i duzina van trupa
+MOT_D = 28.0              # telo motora iza gondole
+MOT_CD = 0.20             # motor i glavcina elise u zavetrini gondole
+MISC = 0.07               # vijci, procepi, zazori
+
+
+def cf_turb(re):
+    """Trenje ravne ploce, turbulentan sloj (Prandtl-Schlichting)."""
+    return 0.455 / (math.log10(max(re, 1.0e5)) ** 2.58)
+
+
+def ff_strut(toc):
+    """Faktor oblika profila (Hoerner): 1 + 2(t/c) + 60(t/c)^4."""
+    return 1.0 + 2.0 * toc + 60.0 * toc ** 4
+
+
+def body_profile(n=160):
+    """Spoljni obris trupa od vrha nosa ka dnu repa: niz (z, r), stepenice kao dve tacke."""
+    p = []
+    tip = NOSE_Z0 + NOSE_L
+    for i in range(n + 1):                                   # nos (ogiva)
+        z = tip - NOSE_L * i / n
+        p.append((z, ogive_r(z)))
+    p += [(HUB_Z1, R), (HUB_Z1, HUB_R), (HUB_Z0 + (HUB_R - R), HUB_R), (HUB_Z0, R)]
+    p += [(TC_Z1, R), (TC_Z1, SK_RO), (LS_Z0, SK_RO)]        # suknja repa (stepenica)
+    m = 40
+    for i in range(1, m + 1):                                # konus repa
+        p.append((LS_Z0 + (TC_END_Z - LS_Z0) * i / m, cone_r(LS_Z0 + (TC_END_Z - LS_Z0) * i / m)))
+    return p
+
+
+def body_terms(prof, q, v):
+    """Trenje + oblik + stepenice + dno, iz obrisa trupa."""
+    L = prof[0][0] - prof[-1][0]
+    cf = cf_turb(v * (L / 1000.0) / NU)
+    step_cda, step_a, segs = 0.0, 0.0, []
+    for (z0, r0), (z1, r1) in zip(prof, prof[1:]):
+        dz, dr = z0 - z1, r1 - r0
+        if dz <= 1e-9:                                         # stepenica okrenuta ka struji
+            if dr > 1e-6:
+                x = max(prof[0][0] - z0, 1.0)                  # rastojanje od vrha nosa
+                dlt = 0.37 * x / max(v * x * 1e-3 / NU, 1.0e4) ** 0.2
+                a = math.pi * (r1 ** 2 - r0 ** 2)
+                step_cda += CD_STEP * min(1.0, (dr / max(dlt, 0.3)) ** (1.0 / 3.0)) * a
+                step_a += a
+            continue
+        segs.append((z0, r0, z1, r1, math.degrees(math.atan2(-dr, dz))))
+    i = len(segs)                                              # zavrsni niz strmiji od praga
+    while i > 0 and segs[i - 1][4] > SEP_DEG:
+        i -= 1
+    odv = i < len(segs)
+    th = max(a[4] for a in segs[i:]) if odv else 0.0
+    bl = min(max((th - SEP_DEG) / 10.0, 0.0), 1.0)              # 0 = priljubljeno, 1 = odvojeno
+    r_end, z_end = prof[-1][1], prof[-1][0]
+    r_sep = r_end + bl * ((segs[i][1] if odv else r_end) - r_end)
+    z_sep = segs[i][0] if odv and bl > 0.05 else z_end
+    swet = sum(math.pi * (a[1] + a[3]) * math.hypot(a[0] - a[2], a[3] - a[1]) for a in segs[:i])
+    swet += (1.0 - bl) * sum(math.pi * (a[1] + a[3]) * math.hypot(a[0] - a[2], a[3] - a[1])
+                             for a in segs[i:])
+    f = L / (2.0 * R)
+    ff = 1.0 + 60.0 / f ** 3 + f / 400.0
+    d_fric = q * cf * ff * swet * 1e-6
+    d_step = q * step_cda * 1e-6
+    base_a = max(math.pi * r_sep ** 2 - 295.0, 0.0)            # minus izlaz vazduha za hladjenje
+    d_base = q * CD_BASE * base_a * 1e-6
+    det = {"duzina_mm": round(L, 1), "vitkost": round(f, 2),
+           "okvazena_povrsina_cm2": round(swet / 100, 1),
+           "stepenice_cm2": round(step_a / 100, 2), "precnik_dna_mm": round(2 * r_sep, 1),
+           "odvajanje_na_z_mm": round(z_sep, 1) if bl > 0.05 else None,
+           "ugao_suzenja_repa_deg": round(segs[-1][4], 1)}
+    return d_fric, d_step, d_base, det, swet
+
+
+def section_stats(pts):
+    """(tetiva, max debljina, debljina izlazne ivice, obim) iz tacaka preseka (v, w)."""
+    ws = [p[1] for p in pts]
+    w0, w1 = min(ws), max(ws)
+    chord = w1 - w0
+    thick = max(p[0] for p in pts) - min(p[0] for p in pts)
+    te = [p[0] for p in pts if abs(p[1] - w0) < 1e-6]
+    te_t = (max(te) - min(te)) if len(te) > 1 else 0.0
+    per = sum(math.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:] + pts[:1]))
+    return chord, thick, te_t, per
+
+
+def drag_report(v=None, alfa=None):
+    """Budzet otpora po komponentama, pri v (m/s) i napadnom uglu trupa alfa (stepeni)."""
+    v = V_REF if v is None else v
+    alfa = ALFA_KRST if alfa is None else alfa
+    q = 0.5 * RHO * v * v
+    stavke = []
+
+    prof = body_profile()
+    d_fric, d_step, d_base, bdet, _ = body_terms(prof, q, v)
+    stavke += [("trup - trenje i oblik", d_fric), ("trup - stepenice", d_step),
+               ("trup - dno (baza)", d_base)]
+
+    # krakovi: 4 x nosac profila, raspon od glavcine do gondole
+    c, t, te_t, per = section_stats(fairing_profile())
+    span = R_MOT - HUB_R - NAC_R
+    cf = cf_turb(v * (c / 1000.0) / NU)
+    q_int = 1.15 if ROOT_C_K >= 1.20 else 1.30        # korensko zaobljenje smanjuje otpor spoja
+    swet_a = per * span
+    d_arm = 4 * q * cf * ff_strut(t / c) * swet_a * q_int * 1e-6
+    d_arm_b = 4 * q * CD_BASE * (te_t * span) * 1e-6
+    stavke += [("krakovi - trenje i oblik", d_arm), ("krakovi - tupa izlazna ivica", d_arm_b)]
+
+    # gondole motora: telo obrtanja duz ose leta
+    npts = [(0, NAC_W0), (NAC_R, NAC_W0), (NAC_R, NAC_W1)]
+    for i in range(1, 17):
+        a = (math.pi / 2) * i / 16
+        npts.append((NAC_R * math.cos(a), NAC_W1 + (NAC_TIP - NAC_W1) * math.sin(a)))
+    npts.append((0, NAC_TIP))
+    swet_n = sum(math.pi * (a[0] + b[0]) * math.hypot(b[0] - a[0], b[1] - a[1])
+                 for a, b in zip(npts[1:], npts[2:]))
+    ln = NAC_TIP - NAC_W0
+    fn = ln / (2 * NAC_R)
+    cfn = cf_turb(v * (ln / 1000.0) / NU)
+    d_nac = 4 * q * cfn * (1.0 + 0.35 / fn) * swet_n * 1.15 * 1e-6
+    nose_f = (NAC_TIP - NAC_W1) / (2 * NAC_R)                 # vitkost kape gondole
+    cd_cap = max(0.015, 0.11 - 0.075 * nose_f)                # tupa kapa = otpor pritiska
+    d_cap = 4 * q * cd_cap * math.pi * NAC_R ** 2 * 1e-6
+    d_nb = 4 * q * CD_BASE * math.pi * (NAC_R ** 2 - (MOT_D / 2) ** 2) * 1e-6
+    stavke += [("gondole - trenje i oblik", d_nac), ("gondole - tupa kapa", d_cap),
+               ("gondole - dno oko motora", d_nb)]
+
+    # motori i glavcine elisa (isto u obe varijante)
+    d_mot = 4 * q * MOT_CD * math.pi * (MOT_D / 2) ** 2 * 1e-6
+    stavke.append(("motori i glavcine elisa", d_mot))
+
+    # stabilizatori
+    a_fin, _ = fin_area()
+    c_fin = (FIN_Z0 - FIN_Z1) * 0.75
+    cff = cf_turb(v * (c_fin / 1000.0) / NU)
+    d_fin = 4 * q * cff * ff_strut(FIN_T / c_fin) * (2 * a_fin) * 1e-6
+    stavke.append(("stabilizatori", d_fin))
+
+    # klizaci za sinu (stalno na trupu)
+    h_btn = 3.0 + BTN_NECK_H + BTN_HEAD_H
+    cd_btn = 0.40 if BTN_FAIR_L >= 2.0 * BTN_BASE_D else 0.70
+    d_btn = 2 * q * cd_btn * (BTN_BASE_D * h_btn) * 1e-6
+    stavke.append(("klizaci za sinu", d_btn))
+
+    # antena
+    d_ant = q * 1.10 * (ANT_D * ANT_L) * math.cos(math.radians(SMA_SWEEP)) ** 3 * 1e-6
+    stavke.append(("antena 5.8 GHz", d_ant))
+
+    f_ax = sum(d for _, d in stavke) * (1.0 + MISC)
+
+    # poprecni otpor pri napadnom uglu (vitko telo): bocna projekcija
+    s_side = sum(a for _, a, _ in side_areas(True))
+    sa = math.radians(alfa)
+    d_cross = q * CD_CROSS * s_side * math.sin(sa) ** 3 * 1e-6
+    d_tot = f_ax * math.cos(sa) ** 3 + d_cross
+
+    stavke.sort(key=lambda s: -s[1])
+    return {
+        "brzina_m_s": v, "brzina_km_h": round(v * 3.6, 1), "napadni_ugao_deg": alfa,
+        "trup": bdet,
+        "komponente_N": [[k, round(d, 3), round(100 * d / f_ax, 1)] for k, d in stavke],
+        "ostalo_N": round(f_ax - sum(d for _, d in stavke), 3),
+        "otpor_osni_N": round(f_ax, 2),
+        "otpor_poprecni_N": round(d_cross, 2),
+        "otpor_ukupno_N": round(d_tot, 2),
+        "ekvivalentna_ploca_cm2": round(f_ax / q * 1e4, 2),
+        "napomena": ("procena zbirom komponenti pri {:.0f} km/h; osni deo je "
+                     "trenje+oblik+baza, poprecni je otpor vitkog tela pri napadnom uglu"
+                     .format(v * 3.6)),
+    }
 
 # ----------------------------------------------------------------------------
 # PROVERE
@@ -1147,6 +1358,8 @@ def main():
               "teziste_z_mm": round(z_cg, 1), "stavke": rows,
               "ravan_kamere_c_mm": {str(k): v for k, v in facets.items()}}
     report["stabilnost"] = cp_report(z_cg)
+    report["aerodinamika"] = {"osno_0_deg": drag_report(V_REF, 0.0),
+                              "u_letu_30_deg": drag_report(V_REF, 30.0)}
     report.update(run_checks(parts, facets))
     if "--check" not in sys.argv:
         export_all(parts, facets)

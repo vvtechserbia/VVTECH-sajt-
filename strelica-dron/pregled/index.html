@@ -166,15 +166,15 @@
   </div>
 
   <div class="specs">
-    <div class="spec"><span>dužina</span><b>359 <em>mm</em></b></div>
+    <div class="spec"><span>dužina</span><b>374 <em>mm</em></b></div>
     <div class="spec"><span>dijagonala</span><b>230 <em>mm</em></b></div>
     <div class="spec"><span>trup</span><b>⌀72 <em>mm</em></b></div>
     <div class="spec"><span>preko elisa</span><b>357 <em>mm</em></b></div>
     <div class="spec"><span>raspon stabilizatora</span><b>140 <em>mm</em></b></div>
-    <div class="spec"><span>masa štampanog</span><b>378 <em>g</em></b></div>
-    <div class="spec"><span>poletna masa</span><b>~877 <em>g</em></b></div>
-    <div class="spec"><span>težište od repa</span><b>151 <em>mm</em></b></div>
-    <div class="spec"><span>zazor elisa–trup</span><b>15,5 <em>mm</em></b></div>
+    <div class="spec"><span>masa štampanog</span><b>373 <em>g</em></b></div>
+    <div class="spec"><span>poletna masa</span><b>~872 <em>g</em></b></div>
+    <div class="spec"><span>težište od repa</span><b>164 <em>mm</em></b></div>
+    <div class="spec"><span>ekv. ravna ploča</span><b>25,2 <em>cm²</em></b></div>
   </div>
 
   <h2>Šta je ovo</h2>
@@ -194,6 +194,9 @@
       FC/ESC stek 30,5 mm i oba dela trupa. Štampa se iz ASA, 35 % ispune.</p></div>
     <div class="card"><h4>Trup, dva dela</h4><p>Tanke cevi zida 1,4 mm spajaju se preko „čepova”
       i tri radijalna M3 vijka u mesingane umetke. Gornji deo: elektronika i VTX. Donji: baterija.</p></div>
+    <div class="card"><h4>Krakovi</h4><p>Simetričan profil t/c 32 %, oštra izlazna ivica, korensko
+      zaobljenje uz trup. Spolja nema nijedne stepenice: glavčina i suknja repa su u ravni sa
+      trupom.</p></div>
     <div class="card"><h4>Nos</h4><p>Tangentna ogiva sa kosom pločom za kameru (25° ili 40°),
       ležištem GPS-a pod 45° i otvorom za SMA antenu. Unutra je konus 45° — štampa bez podrške.</p></div>
     <div class="card"><h4>Rep sa bajonetom</h4><p>Okret od 25° i zub koji „upada” — menjanje
@@ -422,23 +425,86 @@
     preko ESC/FC steka i izlazi kroz repni otvor ⌀40 mm pored ploče konektora — izlazni presek
     (~295 mm²) je veći od ulaznog (~208 mm²).</p>
 
+  <h3>Aerodinamika spoljnog obrisa</h3>
+  <p>Model računa <b>budžet otpora</b> metodom zbira komponenti (Hoerner / Raymer): trenje ravne
+    ploče po okvašenoj površini, faktor oblika po vitkosti, otpor stepenica prema debljini graničnog
+    sloja, otpor dna i poprečni otpor vitkog tela pri napadnom uglu. Rezultat je u
+    <code>izvestaj.json</code> pod <code>aerodinamika</code>.</p>
+
+  <div class="note"><b>Zašto McCoy ovde ne pomaže.</b> Niskootporni oblici projektila kod Roberta
+    McCoya (<i>Modern Exterior Ballistics</i>) rangiraju se po <b>talasnom otporu</b> — otporu od
+    udarnih talasa iznad Maha ~0,8. Strelica leti 162 km/h, što je <b>Mah 0,13</b>: talasnog otpora
+    nema uopšte, pa taj poredak oblika nosa prestaje da važi. Sam McCoy kaže da su ti oblici
+    „najniži otpor u porodici ogiva kružnog luka”, a ne apsolutni minimum, i upozorava da se
+    zaključci ne prenose na druge brzine. Podzvučno važi drugo: Myring daje vitkost <b>5–5,5</b> kao
+    optimum po zapremini (Strelica je na 5,07), a pri istoj vitkosti sam obris menja otpor za ~10 %.
+    Po budžetu ispod, oblik nosa vredi ~0,1 N od 3,1 N — nos nikad nije bio problem.</div>
+
+  <h4>Budžet otpora na 162 km/h, osno strujanje (α = 0°)</h4>
+  <div class="scroll"><table>
+    <thead><tr><th>Stavka</th><th>Pre</th><th>Posle</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>krakovi — trenje i oblik</td><td class="n">0,885 N</td><td class="n">0,548 N</td><td>−38 %</td></tr>
+      <tr><td>krakovi — tupa izlazna ivica</td><td class="n">0,238 N</td><td class="n">0,057 N</td><td>−76 %</td></tr>
+      <tr><td>trup — stepenice</td><td class="n">0,619 N</td><td class="n">0,000 N</td><td>nestale</td></tr>
+      <tr><td>trup — dno (baza)</td><td class="n">0,627 N</td><td class="n">0,269 N</td><td>−57 %</td></tr>
+      <tr><td>trup — trenje i oblik</td><td class="n">0,580 N</td><td class="n">0,617 N</td><td>+6 % (duži rep)</td></tr>
+      <tr><td>gondole — tupa kapa</td><td class="n">0,327 N</td><td class="n">0,158 N</td><td>−52 %</td></tr>
+      <tr><td>antena 5,8 GHz</td><td class="n">0,450 N</td><td class="n">0,085 N</td><td>−81 %</td></tr>
+      <tr><td>klizači za šinu</td><td class="n">0,180 N</td><td class="n">0,103 N</td><td>−43 %</td></tr>
+      <tr><td>gondole — trenje i dno</td><td class="n">0,351 N</td><td class="n">0,326 N</td><td>—</td></tr>
+      <tr><td>stabilizatori</td><td class="n">0,127 N</td><td class="n">0,147 N</td><td>+16 % (veći)</td></tr>
+      <tr><td>motori i glavčine elisa</td><td class="n">0,611 N</td><td class="n">0,611 N</td><td>isto</td></tr>
+      <tr><td><b>ukupno</b></td><td class="n"><b>5,34 N</b></td><td class="n"><b>3,12 N</b></td><td><b>−42 %</b></td></tr>
+      <tr><td>ekvivalentna ravna ploča</td><td class="n">43,1 cm²</td><td class="n">25,2 cm²</td><td>−42 %</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>U horizontali je dobitak manji: 8,01 N → 6,84 N, −15 %.</b> Kvadrokopter nema
+    krila — vertikalnu silu daje nagnuti potisak, pa da bi išao brzo mora da se nagne i trup leti
+    <i>pod uglom</i>, a ne duž struje. Na 30° napadnog ugla glavni član više nije trenje nego
+    <b>poprečni otpor</b> vitkog tela, koji zavisi samo od bočne površine (345 cm²), ne od glatkoće
+    obrisa. Jedini veliki potez koji tu preostaje je manja bočna površina (kraći ili tanji trup) ili
+    prava krila, koja bi nosila deo težine pa bi dron leteo položenije.</div>
+
+  <h4>Šta je konkretno promenjeno</h4>
+  <div class="cards">
+    <div class="card"><h4>Presek kraka</h4><p>Bio tup: tetiva 33, debljina 14 mm (<b>t/c 42 %</b>),
+      izlazna ivica 6 mm. Sada simetričan profil (raspored debljine NACA 4-cifrenog niza, max na
+      30 % tetive): tetiva 42, debljina 13,6 (<b>t/c 32 %</b>), izlazna ivica 1,4 mm. Faktor oblika
+      3,71 → 2,33.</p></div>
+    <div class="card"><h4>Koren i vrh kraka</h4><p>Uz trup je tetiva 1,3× duža i vraća se na
+      nominalnu do r = 50 mm — korensko zaobljenje. Pri gondoli se povlači tako da izlazna ivica
+      završi tačno u motorskoj ravni; zazor elisa–krak 14 mm.</p></div>
+    <div class="card"><h4>Spoj repa u ravni</h4><p>Suknja je bila ⌀79 preko trupa ⌀72 —
+      <b>stepenica 3,5 mm pravo u struju</b>. Sada dno trupa ima upušteni ležaj ⌀65, suknja je ⌀72 i
+      spolja je glatko. Bajonet radi isto, okretom od 25°.</p></div>
+    <div class="card"><h4>Rep</h4><p>Konus je bio 19,9° — strujanje se odvajalo na ramenu i dron je
+      vukao mrtvu zonu ⌀73. Sada 11,3° na 55 mm: strujanje ostaje priljubljeno, baza je ⌀50.</p></div>
+    <div class="card"><h4>Glavčina i kapa gondole</h4><p>Glavčina je bila prsten ⌀75 na trupu ⌀72 —
+      sad je u ravni. Kapa gondole je bila vitkosti 0,38 (skoro polulopta), sada 0,94.</p></div>
+    <div class="card"><h4>Antena i klizači</h4><p>Rupa za SMA nagnuta 55° unazad, pa antena leži niz
+      trup umesto poprečno: −0,37 N iz jedne izmene. Stopa klizača: ⌀14 → elipsa 14×34 u pravcu
+      leta.</p></div>
+  </div>
+
   <h3>Stabilizatori — šta rade i šta ne rade</h3>
   <p>Na repu su <b>četiri peraja</b> raspona 140 mm, debljine 2,6 mm, štampana u istom komadu sa repom.
     Zadnja ivica svakog je ujedno i oslonac pri sletanju, pa posebnih nogu nema.</p>
   <div class="scroll"><table>
     <thead><tr><th>Veličina</th><th>Bočna površina</th><th>Centar pritiska (od težišta)</th><th>Rezerva stabilnosti</th></tr></thead>
     <tbody>
-      <tr><td>bez stabilizatora</td><td class="n">276 cm²</td><td class="n">26 mm <b>ispred</b> težišta</td><td class="n">−0,36 kalibra — nestabilno</td></tr>
-      <tr><td><b>sa stabilizatorima r=70 (ugrađeno)</b></td><td class="n">326 cm²</td><td class="n">2 mm ispred</td><td class="n">≈ 0 — neutralno</td></tr>
-      <tr><td>r=80 (raspon 160 mm)</td><td class="n">337 cm²</td><td class="n">3 mm iza</td><td class="n">+0,04 kalibra</td></tr>
-      <tr><td>r=90 (raspon 180 mm)</td><td class="n">350 cm²</td><td class="n">8 mm iza</td><td class="n">+0,11 kalibra</td></tr>
+      <tr><td>bez stabilizatora</td><td class="n">283 cm²</td><td class="n">23 mm <b>ispred</b> težišta</td><td class="n">−0,33 kalibra — nestabilno</td></tr>
+      <tr><td><b>sa stabilizatorima r=70 (ugrađeno)</b></td><td class="n">345 cm²</td><td class="n">5 mm <b>iza</b></td><td class="n">+0,07 kalibra</td></tr>
+      <tr><td>r=80 (raspon 160 mm)</td><td class="n">359 cm²</td><td class="n">10 mm iza</td><td class="n">+0,14 kalibra</td></tr>
+      <tr><td>r=90 (raspon 180 mm)</td><td class="n">374 cm²</td><td class="n">15 mm iza</td><td class="n">+0,21 kalibra</td></tr>
     </tbody>
   </table></div>
-  <div class="note"><b>Pošteno o tome.</b> Ovo nije raketa i neće biti: trup je dugačak svega 4,9
-    kalibara, pa je za pravu „strelasto” stabilnost (0,5–1 kalibar rezerve) potrebno 2–3 puta veće
+  <div class="note"><b>Pošteno o tome.</b> Ovo nije raketa i neće biti: trup je dugačak svega 5,1
+    kalibra, pa je za pravu „strelasto” stabilnost (0,5–1 kalibar rezerve) potrebno 2–3 puta veće
     peraje. Takav rep bi se opirao komandi i hvatao udare vetra u lebdenju. Cilj je zato
-    <b>neutralno</b>: peraja ubijaju nasumično okretanje u brzom letu i obaranju, a stabilnost drži
-    žiroskop. Ako hoćeš nešto više, u <code>strelica.py</code> promeni <code>FIN_R_TIP</code>
+    <b>neutralno do blago pozitivno</b>: peraja ubijaju nasumično okretanje u brzom letu i obaranju,
+    a stabilnost drži žiroskop. Produženi rep iz aerodinamičke prerade dao je i tih +0,07 kalibra. Ako hoćeš nešto više, u <code>strelica.py</code> promeni <code>FIN_R_TIP</code>
     na 80 ili 90 — brojke su u tabeli, ostalo se preračuna samo.</div>
   <div class="note"><b>Ovo nisu krila.</b> Peraja ne prave uzgon i ne produžavaju dolet. Ako hoćeš
     pravi let na krilu (tail-sitter avion koji poleće vertikalno pa se prevrne u horizontalni let),
@@ -447,12 +513,11 @@
 
   <h3>Masa i težište</h3>
   <p>Procena mase je iz modela: zapremina ljuske (4 perimetra) + ispuna, po materijalu, plus katalog
-    masa kupovnih delova. Težište ispada <b>151 mm od dna repa</b>, tj. nešto ispod
+    masa kupovnih delova. Težište ispada <b>164 mm od dna repa</b>, tj. nešto ispod
     sredine — za tail-sitter koji poleće pravo to je u redu, a u letu se ponaša kao normalan kvad.
     Detaljna tabela je u <code>izvestaj.json</code>.</p>
-  <div class="note">Poletna masa <b>~877 g</b> sa 6S 1300 mAh — ispod 900 g, dakle u klasi C1 po EU
-    pravilima koja u Srbiji važe od 1. 3. 2027. Prelazak sa PETG-a na ASA skinuo je ~55 g, peraja
-    su dodala ~20 g. Sa 4S 1500 mAh je još oko 35 g manje.</div>
+  <div class="note">Poletna masa <b>~872 g</b> sa 6S 1300 mAh — ispod 900 g, dakle u klasi C1 po EU
+    pravilima koja u Srbiji važe od 1. 3. 2027. Sa 4S 1500 mAh je još oko 35 g manje.</div>
 </section>
 
 <!-- ======================= MONTAŽA ======================= -->
@@ -563,15 +628,15 @@
 <script>
 /* ---------- tabele ---------- */
 const PARTS=[
- ["glavcina","1","ASA","35 %","donji čep na ploči, brim","72 g"],
+ ["glavcina","1","ASA","35 %","donji čep na ploči, brim","64 g"],
  ["trup_gornji","1","ASA","22 %","uspravno, cev","25 g"],
- ["trup_donji","1","ASA","22 %","uspravno, cev","42 g"],
+ ["trup_donji","1","ASA","22 %","uspravno, cev","38 g"],
  ["nos_kamera25 <span class='k'>ili</span> nos_kamera40","1","ASA","20 %","osnovom na ploči","44 g"],
- ["rep <span class='k'>+ 4 stabilizatora</span>","1","ASA","20 %","suknjom na ploči, brim 5 mm","59 g"],
- ["krak","4","ASA","30 %","motorskom ravni na ploči","4× 33 g"],
+ ["rep <span class='k'>+ 4 stabilizatora</span>","1","ASA","20 %","suknjom na ploči, brim 5 mm","69 g"],
+ ["krak","4","ASA","30 %","motorskom ravni na ploči","4× 31 g"],
  ["ploca_konektora","1","ASA","60 %","ravno, cep nagore","3 g"],
  ["kapica_porta","1","TPU 95A <span class='k'>ili ASA</span>","40 %","ravno","2 g"],
- ["klizac_A / klizac_B","1+1","ASA","100 %","glavom na ploči","2 g"],
+ ["klizac_A / klizac_B","1+1","ASA","100 %","glavom na ploči","3 g"],
  ["klizac_din_A / klizac_din_B","1+1","ASA","100 %","na boku","8 g"],
  ["sablon_busenje","1","ASA","15 %","ravno, brim","—"],
  ["rampa_zglob","1","ASA","40 %","ravno","—"],
@@ -636,9 +701,9 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const SCENES=[
-  {id:'dron',    file:'/_blob/e90d655886dd4ae28ac121f3e1ab2c80', alt:'dron.glb',    label:'dron',      ground:false},
-  {id:'rampa60', file:'/_blob/77d6aad75225efd26355bebb260f2a57', alt:'rampa60.glb', label:'rampa 60°', ground:true},
-  {id:'rampa90', file:'/_blob/26ea9d3c7f89db0a4ab1fc1d0d62b194', alt:'rampa90.glb', label:'rampa 90°', ground:true}
+  {id:'dron',    file:'/_blob/876b4039f8243c240451a9d9af60eb44', alt:'dron.glb',    label:'dron',      ground:false},
+  {id:'rampa60', file:'/_blob/e8a2af16c20cf1eb269f0e85b180d3f3', alt:'rampa60.glb', label:'rampa 60°', ground:true},
+  {id:'rampa90', file:'/_blob/6b6014a46e015bc05667be923535b1b3', alt:'rampa90.glb', label:'rampa 90°', ground:true}
 ];
 const NOTES={
   glavcina:'glavčina — nosi cevi, stek i trup',

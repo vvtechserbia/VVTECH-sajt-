@@ -30,15 +30,16 @@ proizvođača. To je pravni, a ne tehnički put.
 
 | Veličina | Vrednost |
 |---|---|
-| Dužina (sa stabilizatorima) | 359 mm |
+| Dužina (sa stabilizatorima) | 374 mm |
 | Dijagonala motora | 230 mm |
 | Raspon stabilizatora na repu | 140 mm |
 | Prečnik trupa | 72 mm |
 | Raspon preko elisa | 357 mm |
 | Elise | 5″ (127 mm), potisne, trokrake |
-| Masa štampanih delova | 378 g (siva ASA) |
-| Poletna masa (6S 1300) | ~877 g |
-| Težište | 151 mm od dna repa |
+| Masa štampanih delova | 373 g (siva ASA) |
+| Poletna masa (6S 1300) | ~872 g |
+| Težište | 164 mm od dna repa |
+| Ekvivalentna ravna ploča (otpor) | 25,2 cm² pri 162 km/h |
 | Potisak / masa | ~6 (2207 1950KV, 6S) |
 | Realna brzina u horizontali | 140–165 km/h |
 | Rampa | 2020 profil 800 mm ili DIN šina TS35, uglovi 0/45/60/75/90° |
@@ -80,15 +81,15 @@ Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču konektora), 4 perimetra, 5 gornj
 
 | Deo | Kom | Materijal | Ispuna | Orijentacija | Masa |
 |---|---|---|---|---|---|
-| `glavcina` | 1 | ASA | 35 % | donji čep na ploči, brim | 72 g |
+| `glavcina` | 1 | ASA | 35 % | donji čep na ploči, brim | 64 g |
 | `trup_gornji` | 1 | ASA | 22 % | uspravno | 25 g |
-| `trup_donji` | 1 | ASA | 22 % | uspravno | 42 g |
+| `trup_donji` | 1 | ASA | 22 % | uspravno | 38 g |
 | `nos_kamera25` ili `nos_kamera40` | 1 | ASA | 20 % | osnovom na ploči | 44 g |
-| `rep` (sa 4 stabilizatora) | 1 | ASA | 20 % | suknjom na ploči, **brim 5 mm** | 59 g |
-| `krak` | 4 | ASA | 30 % | motorskom ravni na ploči | 4× 33 g |
+| `rep` (sa 4 stabilizatora) | 1 | ASA | 20 % | suknjom na ploči, **brim 5 mm** | 69 g |
+| `krak` | 4 | ASA | 30 % | motorskom ravni na ploči | 4× 31 g |
 | `ploca_konektora` | 1 | ASA | 60 % | ravno, čep nagore | 3 g |
 | `kapica_porta` | 1 | TPU 95A ili ASA | 40 % | ravno | 2 g |
-| `klizac_A`, `klizac_B` | 1+1 | ASA | 100 % | glavom na ploči | 2 g |
+| `klizac_A`, `klizac_B` | 1+1 | ASA | 100 % | glavom na ploči | 3 g |
 | `klizac_din_A`, `klizac_din_B` | 1+1 | ASA | 100 % | na boku | 8 g |
 | `sablon_busenje` | 1 | ASA | 15 % | ravno, brim | — |
 | `rampa_zglob` | 1 | ASA | 40 % | ravno | — |
@@ -114,7 +115,7 @@ spisku podržanih materijala). ASA se uvija ako komora nije topla, pa:
 * vrata i gornji poklopac **zatvoreni celo vreme**, i bar 15 min pre štampe grej ploču na 110 °C
   da se komora zasiti toplotom;
 * hlađenje **0 % na prvom sloju, 10–20 % posle** — više od toga odvaja slojeve;
-* **brim 5 mm** na svim delovima širim od 80 mm: `rep` (101×101 mm sa stabilizatorima),
+* **brim 5 mm** na svim delovima širim od 80 mm: `rep` (101×101×78 mm sa stabilizatorima),
   `glavcina`, `sablon_busenje` (203 mm);
 * ploču obrisati izopropanolom; po potrebi tanak sloj lepka u stiku;
 * štampač dalje od vrata, prozora i promaje — jedan nalet hladnog vazduha odlepi ugao.
@@ -238,6 +239,85 @@ Cene su viđene 7. 12. 2026. i menjaju se. „EU" znači dostava u Srbiju uz car
 
 ---
 
+## Aerodinamika spoljnog obrisa
+
+Pre bilo kakvog crtanja, model računa **budžet otpora** — otpor razbijen po delovima, metodom
+zbira komponenti (Hoerner / Raymer): trenje ravne ploče po okvašenoj površini, faktor oblika po
+vitkosti, otpor stepenica prema debljini graničnog sloja, otpor dna i otpor vitkog tela pri
+napadnom uglu. Pokreće se sa `python cad/strelica.py --check`, rezultat je u `izvestaj.json`
+pod `aerodinamika`.
+
+### Zašto McCoy ovde ne pomaže
+
+Niskootporni oblici projektila kod Roberta McCoya (*Modern Exterior Ballistics*) rangiraju se po
+**talasnom otporu** — otporu koji nastaje od udarnih talasa iznad Maha ~0,8. Strelica leti na
+162 km/h, što je **Mah 0,13**. Na toj brzini talasnog otpora nema uopšte, pa ceo taj poredak
+oblika nosa prestaje da važi. Sam McCoy u tekstu kaže da su ti oblici „najniži otpor u porodici
+ogiva kružnog luka”, a ne apsolutni minimum, i upozorava da se zaključci ne prenose na druge
+oblike ni na druge brzine.
+
+Za podzvučno telo obrtanja merodavno je nešto drugo: Myring (1981) daje vitkost oko **5–5,5** kao
+optimum po zapremini, a Kraljevsko vazduhoplovno društvo primećuje da pri istoj vitkosti sam
+obris menja koeficijent otpora za ~10 %. Strelica je na vitkosti **5,07**.
+
+Praktično: po budžetu ispod, oblik nosa vredi ~0,1 N od 3,1 N. Nos nikad nije bio problem.
+
+### Budžet otpora na 162 km/h (45 m/s)
+
+Osno strujanje (α = 0°) — vertikalni sprint i penjanje sa rampe:
+
+| Stavka | Pre | Posle | |
+|---|---|---|---|
+| krakovi — trenje i oblik | 0,885 N | 0,548 N | −38 % |
+| krakovi — tupa izlazna ivica | 0,238 N | 0,057 N | −76 % |
+| trup — stepenice | 0,619 N | 0,000 N | nestale |
+| trup — dno (baza) | 0,627 N | 0,269 N | −57 % |
+| trup — trenje i oblik | 0,580 N | 0,617 N | +6 % (duži rep) |
+| gondole — tupa kapa | 0,327 N | 0,158 N | −52 % |
+| antena 5,8 GHz | 0,450 N | 0,085 N | −81 % |
+| klizači za šinu | 0,180 N | 0,103 N | −43 % |
+| gondole — trenje, dno | 0,351 N | 0,326 N | — |
+| stabilizatori | 0,127 N | 0,147 N | +16 % (veći) |
+| motori i glavčine elisa | 0,611 N | 0,611 N | nepromenjeno |
+| **ukupno osno** | **5,34 N** | **3,12 N** | **−42 %** |
+| ekvivalentna ravna ploča | 43,1 cm² | 25,2 cm² | −42 % |
+
+Pri napadnom uglu 30° (brz horizontalni prolaz): **8,01 N → 6,84 N, −15 %.**
+
+### Zašto je dobitak u horizontali manji
+
+Kvadrokopter nema krila — vertikalnu silu daje nagnuti potisak. Da bi išao brzo, mora da se
+nagne, i tada trup **ne leti duž struje nego pod uglom**. Na 30° napadnog ugla otpor više nije
+otpor trenja nego **poprečni otpor** vitkog tela, a on zavisi samo od bočne površine (339 cm²),
+ne od toga koliko je obris gladak. Zato osni otpor pada za 42 %, a stvarni za 15 %.
+
+Jedini veliki preostali potez tu je manja bočna površina (kraći ili tanji trup) ili prava krila,
+koja bi nosila deo težine pa bi dron leteo položenije, sa manjim napadnim uglom. To je druga
+letelica — opisana u odeljku o stabilizatorima.
+
+### Šta je konkretno promenjeno
+
+1. **Presek kraka.** Bio je tup: tetiva 33 mm, debljina 14 mm (**t/c 42 %**) i izlazna ivica
+   debela 6 mm. Sada je simetričan profil sa rasporedom debljine NACA 4-cifrenog niza, max
+   debljina na 30 % tetive: tetiva 42 mm, debljina 13,6 mm (**t/c 32 %**), izlazna ivica 1,4 mm.
+   Faktor oblika po Hoerneru pada sa 3,71 na 2,33.
+2. **Koren kraka.** Tetiva uz trup je 1,3× veća i postepeno se vraća na nominalnu do r = 50 mm —
+   klasično korensko zaobljenje, smanjuje otpor spoja (faktor interferencije 1,30 → 1,15).
+3. **Vrh kraka.** Tetiva se povlači tako da izlazna ivica završi tačno u motorskoj ravni, pa krak
+   ne ulazi u disk elise. Zazor elisa–krak 14 mm.
+4. **Glavčina u ravni sa trupom.** Bila je prsten ⌀75 na trupu ⌀72 — stepenica 1,5 mm duž 50 mm.
+5. **Spoj repa u ravni.** Suknja repa je bila ⌀79 preko trupa ⌀72 — stepenica **3,5 mm** okrenuta
+   pravo u struju. Sada dno trupa ima upušteni ležaj ⌀65, suknja je ⌀72 i spolja je glatko.
+   Zubi bajoneta su se preselili na taj ležaj; menjanje baterije radi isto, okretom od 25°.
+6. **Rep.** Konus je bio 19,9° — strujanje se odvajalo odmah na ramenu, pa je dron vukao mrtvu
+   zonu prečnika 73 mm. Sada je 11,3° na 55 mm, strujanje ostaje priljubljeno, a baza je ⌀50.
+7. **Kapa gondole.** Bila je vitkosti 0,38 (skoro polulopta). Sada 0,94.
+8. **Antena.** Rupa za SMA je nagnuta 55° unazad, pa antena leži niz trup umesto poprečno na
+   struju. Jedna izmena, −0,37 N.
+9. **Stopa klizača.** Okrugla ⌀14 postala je elipsa 14×34 mm u pravcu leta.
+
+---
+
 ## Stabilizatori na repu
 
 Na repu su **četiri peraja** raspona 140 mm i debljine 2,6 mm. Štampaju se **u komadu sa repom** —
@@ -246,14 +326,15 @@ oslonac pri sletanju, pa posebnih nogu nema.
 
 | Veličina | Bočna površina | Centar pritiska | Rezerva stabilnosti |
 |---|---|---|---|
-| bez stabilizatora | 276 cm² | 26 mm **ispred** težišta | −0,36 kalibra — nestabilno |
-| **r = 70 mm (ugrađeno)** | 326 cm² | 2 mm ispred | ≈ 0, neutralno |
-| r = 80 mm (raspon 160) | 337 cm² | 3 mm iza | +0,04 kalibra |
-| r = 90 mm (raspon 180) | 350 cm² | 8 mm iza | +0,11 kalibra |
+| bez stabilizatora | 283 cm² | 23 mm **ispred** težišta | −0,33 kalibra — nestabilno |
+| **r = 70 mm (ugrađeno)** | 345 cm² | 5 mm **iza** | +0,07 kalibra |
+| r = 80 mm (raspon 160) | 359 cm² | 10 mm iza | +0,14 kalibra |
+| r = 90 mm (raspon 180) | 374 cm² | 15 mm iza | +0,21 kalibra |
 
 Procena je po bočnoj projekciji (Barrowman-ov pristup za male napadne uglove): nos, trup, rep,
 krakovi i peraja, svaki sa svojom površinom i težištem, pa težinski prosek = centar pritiska.
-Rezerva je rastojanje CP−CG izraženo u kalibrima (1 kalibar = 72 mm, prečnik trupa).
+Rezerva je rastojanje CP−CG izraženo u kalibrima (1 kalibar = 72 mm, prečnik trupa). Produženi
+rep iz aerodinamičke prerade pomerio je rezervu iz neutralne u blago pozitivnu.
 
 **Pošteno o tome.** Ovo nije raketa i neće biti: trup je dugačak svega 4,9 kalibara, pa bi za pravu
 strelastu stabilnost (0,5–1 kalibar rezerve) bila potrebna 2–3 puta veća peraja. Takav rep bi se
@@ -392,7 +473,7 @@ MAVLink-a radi i sa VVTECH zemaljskom stanicom.
 ## Pravila u Srbiji
 
 * **Do 28. 2. 2027.** važi Pravilnik o bespilotnim vazduhoplovima (Sl. glasnik RS 1/2020). Dron od
-  ~877 g je klasa 2 (500 g – 5 kg): upis u evidenciju Direktorata civilnog vazduhoplovstva,
+  ~872 g je klasa 2 (500 g – 5 kg): upis u evidenciju Direktorata civilnog vazduhoplovstva,
   osiguranje i odobrenje leta za većinu scenarija.
 * **Od 1. 3. 2027.** primenjuju se pravila usklađena sa EU 2019/947: registracija operatora,
   online obuka i ispit A1/A3, oznaka operatora na dronu. Ovaj dron bez prepravki spada u **A3** —
@@ -400,7 +481,7 @@ MAVLink-a radi i sa VVTECH zemaljskom stanicom.
 * **Visina** do 120 m, u vidnom polju, dalje od aerodroma, nikad nad skupom ljudi.
 * **RATEL:** 5,8 GHz video do **25 mW EIRP**; 2,4 GHz do 10 mW (do 100 mW uz prijavu). Predajnici
   od 600 mW–1,6 W koji se prodaju za FPV **nisu** dozvoljeni — drži izlaz na 25 mW u OSD-u.
-* Poletna masa od ~877 g je **ispod 900 g**, pa dron po EU pravilima spada u klasu C1. Rezerva je
+* Poletna masa od ~872 g je **ispod 900 g**, pa dron po EU pravilima spada u klasu C1. Rezerva je
   mala: svaka dodata kamera ili veći paket je vraća preko granice. Karbonske cevi 10×10 umesto
   aluminijumskih skidaju još 19 g, ispuna krakova 18 % još 16 g.
 
@@ -422,6 +503,11 @@ Sve mere su parametri na vrhu `cad/strelica.py`:
 | `CAM_TAUS` | uglovi nagiba kamere (štampaju se dve varijante nosa) |
 | `BATT`, `BATT_Z0` | gabarit i položaj baterije |
 | `TUBE`, `TUBE_LEN` | presek i dužina Al cevi |
+| `FAIR_C`, `FAIR_T`, `FAIR_TE_T` | tetiva, debljina i izlazna ivica preseka kraka |
+| `ROOT_C_K` | korensko zaobljenje kraka (tetiva uz trup / nominalna) |
+| `TC_END_Z`, `TC_END_R` | dužina i baza repnog konusa (ugao sužavanja) |
+| `SMA_SWEEP` | nagib rupe za antenu unazad |
+| `V_REF`, `ALFA_KRST` | uslov za koji se računa budžet otpora |
 | `FIN_R_TIP`, `FIN_T` | raspon i debljina stabilizatora na repu |
 | `FIN_Z0`, `FIN_Z1` | gde peraje počinje i gde se oslanja pri sletanju |
 | `RAIL_LEN`, `LOCK_ANGLES` | dužina šine i uglovi rampe |
