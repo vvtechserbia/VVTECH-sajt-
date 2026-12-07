@@ -1,0 +1,4 @@
+# STEP fajlovi se generišu iz cad/strelica.py (python strelica.py) i zauzimaju ~18 MB
+step/
+pregled/*.glb
+__pycache__/

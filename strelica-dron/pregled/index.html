@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strelica — brzi FPV dron sa lansirne rampe</title>
+<meta name="claude:search" content="Interactive 3D viewer and engineering dossier for Strelica, a 3D-printed high-speed FPV quadcopter with a bullet-shaped fuselage that launches tail-first from a rail. Rotate and section the model, switch between the drone and the launch rail at 60 and 90 degrees, and read the printed-parts list, component list, wiring, Betaflight setup and Serbian drone rules. Looks like a technical dark-mode CAD dossier.">
+<style>
+  :root{
+    --bg:#0c0e0d; --bg2:#131614; --panel:#191d1a; --line:#2a302b;
+    --ink:#e8ece7; --ink2:#a4ada3; --ink3:#6d766c;
+    --olive:#78854a; --olive2:#9fae63; --amber:#f2b227; --red:#d4533a; --blue:#5b8dd9;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    -webkit-font-smoothing:antialiased;font-size:15px;line-height:1.55}
+  a{color:var(--olive2)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  header{border-bottom:1px solid var(--line);background:
+    linear-gradient(180deg,#14181500,#0c0e0d) , radial-gradient(900px 300px at 15% -40%,#78854a33,transparent)}
+  .hd{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;padding:22px 0 16px}
+  .mark{font-family:var(--mono);font-size:11px;letter-spacing:.22em;color:var(--ink3);text-transform:uppercase}
+  h1{margin:2px 0 0;font-size:30px;letter-spacing:-.02em;font-weight:650}
+  h1 span{color:var(--olive2)}
+  .sub{color:var(--ink2);font-size:14px;max-width:62ch;margin:6px 0 0}
+  .badge{font-family:var(--mono);font-size:11px;border:1px solid var(--line);border-radius:999px;
+    padding:4px 10px;color:var(--ink2);background:#ffffff06;white-space:nowrap}
+  .badges{display:flex;gap:7px;flex-wrap:wrap;margin-left:auto;padding-bottom:4px}
+
+  nav{position:sticky;top:0;z-index:30;background:#0c0e0de8;backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line)}
+  .tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--ink2);
+    font:inherit;font-size:13.5px;padding:12px 13px;cursor:pointer;white-space:nowrap}
+  .tab:hover{color:var(--ink)}
+  .tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--amber)}
+  section[hidden]{display:none}
+  section{padding:22px 0 54px}
+  h2{font-size:20px;margin:26px 0 10px;letter-spacing:-.01em}
+  h2:first-child{margin-top:4px}
+  h3{font-size:15px;margin:20px 0 6px;color:var(--olive2);font-family:var(--mono);font-weight:600;
+    letter-spacing:.02em;text-transform:uppercase}
+  p{margin:8px 0}
+  ul,ol{margin:8px 0;padding-left:20px}
+  li{margin:4px 0}
+  code{font-family:var(--mono);font-size:.9em;background:#ffffff0a;border:1px solid var(--line);
+    border-radius:4px;padding:1px 5px}
+
+  /* ---- 3D ---- */
+  .stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:radial-gradient(70% 70% at 50% 35%,#1b201c,#0a0c0a);height:min(66vh,620px);min-height:380px}
+  .stage canvas{display:block;width:100%;height:100%}
+  .ctl{position:absolute;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+  .ctl.tl{top:10px;left:10px}
+  .ctl.tr{top:10px;right:10px}
+  .ctl.bl{bottom:10px;left:10px;max-width:calc(100% - 20px)}
+  .btn{appearance:none;font:inherit;font-size:12px;font-family:var(--mono);color:var(--ink2);
+    background:#0e110fcc;border:1px solid var(--line);border-radius:7px;padding:6px 9px;cursor:pointer;
+    backdrop-filter:blur(6px)}
+  .btn:hover{color:var(--ink);border-color:#3b443c}
+  .btn[aria-pressed="true"],.btn.on{color:#0c0e0d;background:var(--amber);border-color:var(--amber);font-weight:600}
+  .slider{display:flex;align-items:center;gap:8px;background:#0e110fcc;border:1px solid var(--line);
+    border-radius:7px;padding:5px 10px;font-family:var(--mono);font-size:12px;color:var(--ink2);
+    backdrop-filter:blur(6px)}
+  input[type=range]{width:110px;accent-color:var(--amber)}
+  .hint{position:absolute;bottom:10px;right:10px;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+  .load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;justify-items:center;
+    background:#0a0c0acc;font-family:var(--mono);font-size:12px;color:var(--ink2);z-index:5}
+  .bar{width:180px;height:3px;background:#2a302b;border-radius:2px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--amber);transition:width .2s}
+  .tip{position:absolute;pointer-events:none;background:#0e110ff2;border:1px solid var(--line);
+    border-radius:6px;padding:4px 8px;font-family:var(--mono);font-size:11.5px;color:var(--ink);
+    transform:translate(10px,-50%);z-index:6;display:none;white-space:nowrap}
+
+  .specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0 0}
+  .spec{background:var(--bg2);padding:11px 13px}
+  .spec b{display:block;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .spec span{font-family:var(--mono);font-size:10.5px;color:var(--ink3);text-transform:uppercase;letter-spacing:.08em}
+  .spec em{font-style:normal;color:var(--ink2);font-size:12px}
+
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink3);
+    font-weight:600;white-space:nowrap}
+  tbody tr:hover{background:#ffffff05}
+  td.n{font-family:var(--mono);white-space:nowrap}
+  .tag{font-family:var(--mono);font-size:10.5px;border:1px solid var(--line);border-radius:4px;padding:1px 6px;
+    color:var(--ink2);white-space:nowrap}
+  .tag.p{border-color:#4a5c2f;color:var(--olive2)}
+  .tag.cf{border-color:#5a4b22;color:var(--amber)}
+  .tag.tpu{border-color:#7a6218;color:#e9c45a}
+  .scroll{overflow-x:auto}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:12px;margin:12px 0}
+  .card{border:1px solid var(--line);border-radius:10px;padding:13px 15px;background:var(--panel)}
+  .card h4{margin:0 0 6px;font-size:14px}
+  .card p{margin:4px 0;font-size:13px;color:var(--ink2)}
+  .note{border-left:2px solid var(--amber);background:#f2b2270d;padding:10px 14px;margin:14px 0;
+    border-radius:0 8px 8px 0;font-size:13.5px}
+  .note.red{border-color:var(--red);background:#d4533a0f}
+  .note b{color:var(--ink)}
+  .k{font-family:var(--mono);font-size:12px;color:var(--ink3)}
+  footer{border-top:1px solid var(--line);padding:18px 0 40px;color:var(--ink3);font-size:12px}
+  .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;font-family:var(--mono);font-size:12px}
+  .node{border:1px solid var(--line);border-radius:7px;padding:7px 10px;background:var(--bg2)}
+  .node.pw{border-color:#5a3a22;color:#e8a46a}
+  .node.sig{border-color:#2a4466;color:#8ab4ea}
+  .arrow{color:var(--ink3)}
+  @media(max-width:620px){h1{font-size:23px}.stage{height:52vh}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <div>
+      <div class="mark">VVTECH · Pančevo · radni naziv projekta</div>
+      <h1>STRELICA <span>/ brzi FPV dron sa lansirne rampe</span></h1>
+      <p class="sub">Trup u obliku metka, 4 kraka, poleće sa repa (tail-sitter) sa šine od 2020 profila
+        ili klasične DIN šine. Sve je parametarski CAD (CadQuery) — štampa se na QIDI Q2C.</p>
+    </div>
+    <div class="badges">
+      <span class="badge">230 mm dijagonala</span>
+      <span class="badge">elise 5″ · 6S</span>
+      <span class="badge">~950 g</span>
+      <span class="badge">civilna izvedba</span>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap"><div class="tabs" role="tablist">
+  <button class="tab" role="tab" aria-selected="true" data-t="model">3D model</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="delovi">Štampani delovi</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="komponente">Komponente</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="rampa">Rampa</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="sistem">Sistem i elektrika</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="montaza">Montaža i podešavanje</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="pravila">Granice i pravila</button>
+</div></div></nav>
+
+<!-- ======================= 3D ======================= -->
+<section id="sec-model" class="wrap">
+  <div class="stage" id="stage">
+    <canvas id="cv"></canvas>
+    <div class="ctl tl" id="scenes"></div>
+    <div class="ctl tr">
+      <button class="btn" id="bSpin" aria-pressed="true">okreći</button>
+      <button class="btn" id="bCut" aria-pressed="false">presek</button>
+      <button class="btn" id="bEdge" aria-pressed="false">ivice</button>
+    </div>
+    <div class="ctl bl">
+      <span class="slider">razdvoji <input type="range" id="rExp" min="0" max="100" value="0"><b id="vExp" style="color:var(--ink)">0%</b></span>
+      <button class="btn" id="vIso">izo</button>
+      <button class="btn" id="vSide">bok</button>
+      <button class="btn" id="vNose">nos</button>
+      <button class="btn" id="vTail">rep</button>
+    </div>
+    <div class="hint">vuci = rotiraj · skrol = zum · dupli klik = reset</div>
+    <div class="load" id="load"><span id="loadT">učitavam model…</span><span class="bar"><i id="loadB"></i></span></div>
+    <div class="tip" id="tip"></div>
+  </div>
+
+  <div class="specs">
+    <div class="spec"><span>dužina</span><b>355 <em>mm</em></b></div>
+    <div class="spec"><span>dijagonala</span><b>230 <em>mm</em></b></div>
+    <div class="spec"><span>trup</span><b>⌀72 <em>mm</em></b></div>
+    <div class="spec"><span>preko elisa</span><b>357 <em>mm</em></b></div>
+    <div class="spec"><span>masa štampanog</span><b>449 <em>g</em></b></div>
+    <div class="spec"><span>poletna masa</span><b>~950 <em>g</em></b></div>
+    <div class="spec"><span>težište od repa</span><b>146 <em>mm</em></b></div>
+    <div class="spec"><span>zazor elisa–trup</span><b>15,5 <em>mm</em></b></div>
+  </div>
+
+  <h2>Šta je ovo</h2>
+  <p>Kompaktan kvadkopter velike brzine, oblika metka, koji poleće vertikalno sa šine i leti kao
+    „speed quad”: trup nosi bateriju i elektroniku, krakovi su aerodinamički profilisani i nose
+    potisne elise iza motora. Dva aluminijumska kvadratna profila 10×10×1 mm prolaze kroz trup i
+    nose sva četiri motora — štampana plastika ne prenosi glavno opterećenje.</p>
+  <div class="note">
+    <b>Namena i granice.</b> Ovo je civilni trkački/istraživački dron: nosivost je kamera i telemetrija.
+    Projekat <b>ne</b> sadrži bojevu glavu, upaljač, eksploziv, traženje i praćenje cilja, ni automatsko
+    presretanje — i to se ne dodaje. Detalji su u odeljku <i>Granice i pravila</i>.
+  </div>
+
+  <h3>Kako je sklopljeno</h3>
+  <div class="cards">
+    <div class="card"><h4>Glavčina (centar)</h4><p>Nosi obe Al cevi na dve visine (±8 / −6 mm),
+      FC/ESC stek 30,5 mm i oba dela trupa. Štampa se iz PETG-CF, 30 % ispune.</p></div>
+    <div class="card"><h4>Trup, dva dela</h4><p>Tanke cevi zida 1,4 mm spajaju se preko „čepova”
+      i tri radijalna M3 vijka u mesingane umetke. Gornji deo: elektronika i VTX. Donji: baterija.</p></div>
+    <div class="card"><h4>Nos</h4><p>Tangentna ogiva sa kosom pločom za kameru (25° ili 40°),
+      ležištem GPS-a pod 45° i otvorom za SMA antenu. Unutra je konus 45° — štampa bez podrške.</p></div>
+    <div class="card"><h4>Rep sa bajonetom</h4><p>Okret od 25° i zub koji „upada” — menjanje
+      baterije bez alata. Levak vodi bateriju, a kroz otvor izlazi vazduh za hlađenje.</p></div>
+    <div class="card"><h4>Repna ploča sa konektorima</h4><p>Na dnu: ugradni XT60 za napajanje i
+      punjenje i JST-XH gnezdo za balans — dron se puni zatvoren, bez vađenja baterije.</p></div>
+    <div class="card"><h4>Noge i klizači</h4><p>Četiri žute TPU noge na repu. Na trupu dva klizača
+      za šinu (2020 ili DIN) — isti M3 umetak, pa dron ide na obe rampe.</p></div>
+  </div>
+</section>
+
+<!-- ======================= DELOVI ======================= -->
+<section id="sec-delovi" class="wrap" hidden>
+  <h2>Štampani delovi — QIDI Q2C</h2>
+  <p>Q2C ima radni prostor 270×270×256 mm i kućište bez grejača. Svi delovi staju <b>ravno</b>, nijedan
+    ne traži podršku u datoj orijentaciji. Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču konektora),
+    4 perimetra, 5 gornjih/donjih slojeva.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Deo</th><th>Kom</th><th>Materijal</th><th>Ispuna</th><th>Orijentacija na ploči</th><th>Masa</th></tr></thead>
+    <tbody id="tbParts"></tbody>
+  </table></div>
+  <div class="note"><b>Zašto PETG-CF za glavčinu i krakove:</b> veća krutost i mnogo bolja dimenzijska
+    stabilnost na toplom od običnog PETG-a, a za razliku od ASA/PA-CF ne traži grejanu komoru —
+    Q2C je otvoren, pa bi veliki ASA delovi pucali od uvijanja. Trup, nos i rep mogu običan PETG.
+    PLA ne koristiti: na suncu u autu se deformiše.</div>
+
+  <h3>Setovanje po materijalima</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Materijal</th><th>Dizna</th><th>Ploča</th><th>Protok / brzina</th><th>Napomena</th></tr></thead>
+    <tbody>
+      <tr><td>PETG</td><td class="n">235–245 °C</td><td class="n">80 °C</td><td class="n">~100 %, 45 mm/s</td><td>hlađenje 40–60 %</td></tr>
+      <tr><td>PETG-CF</td><td class="n">250–260 °C</td><td class="n">80 °C</td><td class="n">~100 %, 40 mm/s</td><td>otvrdnuta dizna 0,4/0,6 mm obavezna</td></tr>
+      <tr><td>TPU 95A</td><td class="n">225–235 °C</td><td class="n">50 °C</td><td class="n">~105 %, 20 mm/s</td><td>retrakcija ~1 mm, direktni ekstruder</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Šablon za bušenje cevi</h3>
+  <p>Deo <code>sablon_busenje.stl</code> navuče se na Al cev 10×10×1 i daje tri rupe ⌀3,2 mm:
+    jednu na sredini (centralni M3 koji steže obe cevi u glavčini) i dve na ±46 mm (M3×16 koji drži
+    krak za cev). Buši se sporo, metalnim burgijom 3,2 mm, cev stegnuta u stegi.</p>
+</section>
+
+<!-- ======================= KOMPONENTE ======================= -->
+<section id="sec-komponente" class="wrap" hidden>
+  <h2>Komponente</h2>
+  <p id="bomNote" class="sub">Provereno 7. 12. 2026. Puna lista sa linkovima i cenama je u
+    <code>strelica-dron/README.md</code>.</p>
+
+  <h3>Sajtovi koje si pomenuo</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Sajt</th><th>Stanje</th></tr></thead>
+    <tbody>
+      <tr><td class="n">elektromodel.rs / elektromodil.rs</td><td><b>ne postoje</b> — nema DNS zapisa ni na jednoj varijanti imena</td></tr>
+      <tr><td class="n">elektroleum.rs</td><td><b>postoji</b>, ali je blokirao pristup iz ove sesije (Cloudflare). Ima kategoriju „elektronske komponente, moduli i učila" — <b>otvori ga ručno iz Srbije</b>, nisam mogao da vidim nijedan artikal</td></tr>
+      <tr><td class="n">kamel.rs, mcelektronik.com, modelarstvo.rs</td><td>ne postoje</td></tr>
+      <tr><td class="n">comet.rs</td><td>radi; „DIN-Rail" kod njih su redne kleme, ne šina</td></tr>
+      <tr><td class="n">mikroprinc.com</td><td><b>radi</b> — XT60, XT30, JST, silikonski kabl</td></tr>
+      <tr><td class="n">droncentar.rs (Novi Sad)</td><td>navodi FPV kategorije ali bez ijednog proizvoda; webshop „u izradi". <b>Jedini srpski trag za FPV delove — treba ih pozvati</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>U Srbiji ne postoji specijalizovana FPV prodavnica.</b> Motori, ESC, FC,
+    elise, 6S baterije, VTX i ELRS idu iz EU (drone-fpv-racer.com, fpv24.com, tme.eu/rs) ili sa
+    KupujemProdajem. Odlično su pokriveni: <b>punjači, filament, 2020 profil i T-matice, mesingani
+    umeci, vijci, XT60/XT30</b>. Jedan prodavac na KP (Beograd/Zvezdara) rasprodaje FPV opremu u
+    kompletima — motori 20 €, FC/ESC 15 €, kamera+VTX 35 € — i vredi ga pitati šta tačno ima.</div>
+
+  <h3>Tri ispravke iz nabavke</h3>
+  <ul>
+    <li><b>14 AWG = 2,5 mm².</b> Mikroprinc ima najviše 1,5 mm² (≈16 AWG) — za 6S/60 A glavni vod
+      nije dovoljno. Komplet kablova iz EU, ili udvoji 1,5 mm².</li>
+    <li><b>Balans konektor za 6S je JST-XH 7-pin</b> (6 ćelija + zajednička), ne 6-pin.
+      Mikroprinc ima do 4-pin; 7-pin (XHP-7) je na TME.</li>
+    <li><b>Ugradni panel XT60 se ne prodaje</b> ni u Srbiji ni u EU FPV prodavnicama. Zato je otvor
+      u repnoj ploči napravljen po meri <b>običnog XT60 ženskog</b> (16,4 × 8,6 mm): utisne se
+      iznutra i zalije epoksidom.</li>
+  </ul>
+
+  <h3>Pogon — i zašto ne A2212</h3>
+  <div class="note red"><b>A2212 / 2450 KV nije dobar izbor za ovaj dron.</b>
+    To je motor klase 22×12 mm za avione i „starije” kvadove: oko 55–60 g komad (naš račun je 32 g),
+    osovina 3,17 mm sa adapterom (ne M5 navoj za 5″ elise), raspored vijaka 16×19 mm (naš nosač je 16×16),
+    i napravljen je za elise 8–10″ na 2–3S. Na 4S bi na 5″ elisi išao ka 36 000 o/min — izvan svog radnog
+    opsega, sa realnom šansom da se zvono i ležajevi raspadnu. Sa 5″ elisom na 3S daje samo ~350–450 g
+    potiska po motoru → potisak/masa ≈ 1,6, a za ovakav let treba ≥ 5.</div>
+  <p><b>KV koji si naveo je u pravu — samo klasa motora nije.</b> 2450 KV je upravo tipičan KV za 5″ na 4S.
+    Traži motor <b>2306/2207 velikog KV</b>, ne A2212:</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Varijanta</th><th>Motor (4 kom)</th><th>Baterija</th><th>Elisa</th><th>Potisak/kom</th><th>P/M</th><th>Komentar</th></tr></thead>
+    <tbody>
+      <tr><td><b>A — preporuka</b></td><td>2207, 1950–2050 KV</td><td class="n">6S 1300–1500</td><td class="n">5×4,8×3 / 51466</td><td class="n">~1500 g</td><td class="n">~6,3</td><td>najbolji odnos brzine i autonomije</td></tr>
+      <tr><td>B — 4S</td><td>2306/2207, 2400–2500 KV</td><td class="n">4S 1500–1800</td><td class="n">5×4,3×3</td><td class="n">~1250 g</td><td class="n">~5,4</td><td>jeftinije, lakša baterija, manji domet</td></tr>
+      <tr><td>C — maksimum</td><td>2806,5, 1300–1500 KV</td><td class="n">6S 1800</td><td class="n">5×5×3 ili 6″</td><td class="n">~1900 g</td><td class="n">~6,5</td><td>+60 g mase, traži ESC 60 A</td></tr>
+    </tbody>
+  </table></div>
+  <p class="k">Potisak je proizvođačev podatak za statički potisak na nivou mora; u letu opada.
+    Nosač motora je 16×16 mm M3 — ako baš hoćeš da probaš motore koje imaš, u CAD-u promeni
+    <code>MOT_PAT</code> na <code>(16, 19)</code> i štampaj krakove ponovo.</p>
+
+  <h3>Realna brzina</h3>
+  <p>Brzina ovakvog drona je ograničena korakom elise, ne potiskom. Elisa 5×4,8″ na 6S 2050 KV
+    vrti ~27 000 o/min → teorijska brzina koraka ≈ 55 m/s (198 km/h), a u praksi se dobija 70–80 %
+    toga: <b>140–165 km/h</b> u horizontalnom letu, uz kratke šprintove u obrušavanju i više.
+    Za 300 km/h treba elisa mnogo većeg koraka, 8S i drugačiji trup — to nije isti dron.</p>
+
+  <h3>Spisak komponenti</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Grupa</th><th>Komponenta</th><th>Predlog, cena i izvor</th><th>Kom</th><th>Masa</th></tr></thead>
+    <tbody id="tbBom"></tbody>
+  </table></div>
+
+  <h3>Baterija — šta staje</h3>
+  <p>Ležište u trupu prima paket do <b>45×38 mm</b> poprečno (dijagonala ≤ 64 mm) i do <b>95 mm</b>
+    dužine. To pokriva tipične 6S 1300–1500 mAh i 4S 1500–2200 mAh pakete. Pena 3 mm ispod i
+    iznad paketa drži ga i daje pritisak koji blokira bajonet repa.</p>
+</section>
+
+<!-- ======================= RAMPA ======================= -->
+<section id="sec-rampa" class="wrap" hidden>
+  <h2>Lansirna rampa</h2>
+  <p>Dron stoji na repu, dva klizača na trupu vode ga po šini, a graničnik na šini nosi težinu do
+    poletanja. Ugao se bira sa 0 / 45 / 60 / 75 / 90° — vijak M6 kroz jednu od pet rupa u zglobu.
+    Po puštanju gasa dron pređe ~700 mm šine i napušta je na ~8–9 m/s (pri potisku/masa ≈ 6).</p>
+
+  <div class="specs">
+    <div class="spec"><span>šina</span><b>2020 <em>· 800 mm</em></b></div>
+    <div class="spec"><span>osnova</span><b>600+400 <em>mm, T</em></b></div>
+    <div class="spec"><span>uglovi</span><b>0–90 <em>°</em></b></div>
+    <div class="spec"><span>elise iznad tla (60°)</span><b>236 <em>mm</em></b></div>
+    <div class="spec"><span>zazor elise–rampa</span><b>10,4 <em>mm</em></b></div>
+    <div class="spec"><span>masa rampe</span><b>~1,6 <em>kg</em></b></div>
+  </div>
+
+  <h3>Da — DIN šina radi, ali uz jedan uslov</h3>
+  <p>Pitao si za klasičnu DIN šinu. Može, i projektovao sam za nju poseban klizač
+    (<code>klizac_din_A/B.stl</code>) koji obuhvata obe flanše šine TS35, plus graničnik
+    (<code>rampa_granicnik_din.stl</code>) koji se nakači na šinu kao redna stezaljka i blokira
+    samonarezujućim vijkom M3. Klizači koriste <b>isti M3 umetak u trupu</b> kao i klizači za 2020 —
+    dron bez ikakve izmene ide na obe rampe.</p>
+  <div class="note"><b>Uslov:</b> DIN šina TS35 od 1 mm čelika je previše elastična da bude
+    nosač sama za sebe na 800 mm. Zato je <b>pričvrsti po celoj dužini</b> na 2020 profil
+    (M5 T-navrtke na 150 mm) ili na drvenu letvu 30×50 mm. Tada je rampa i jeftinija i kruća od
+    varijante samo sa profilom. Ako baš hoćeš samostalnu šinu, uzmi duboku DIN 46277-3 (35×15 mm)
+    i skrati je na ≤ 600 mm.</div>
+  <ul>
+    <li>Flanše šine su u ravni 43 mm od ose drona — ista geometrija kao prorez 2020 profila, pa su
+      zazori elisa isti ili bolji (DIN šina na profilu odmakne dron još 7,5 mm od rampe).</li>
+    <li>Prednost DIN šine: klizač se po njoj ne vadi bočno, nego se skine povlačenjem napred —
+      poletanje je slobodno u pravcu šine.</li>
+    <li>Graničnik se po DIN šini pomera rukom, bez odvijanja — lakše se traži položaj težišta.</li>
+  </ul>
+
+  <h3>Sastav rampe (2020 varijanta)</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Pozicija</th><th>Komad</th><th>Veza</th></tr></thead>
+    <tbody>
+      <tr><td>Šina</td><td class="n">2020 profil, 800 mm</td><td>klizači drona u prorezu 6 mm</td></tr>
+      <tr><td>Osnova</td><td class="n">2020, 600 mm + 400 mm (T)</td><td>štampani zglob spaja oba</td></tr>
+      <tr><td>Zglob</td><td class="n">štampan, M8×60 osa</td><td>obrazi 8 mm, M6×60 za blokadu ugla</td></tr>
+      <tr><td>Stopa šine</td><td class="n">štampana</td><td>obuhvata donji kraj šine, 2× M5</td></tr>
+      <tr><td>Graničnik</td><td class="n">štampan</td><td>2× M5 T-navrtka u bočni prorez šine</td></tr>
+      <tr><td>Kape profila</td><td class="n">3× štampane</td><td>usica za šator-klin (ankerisanje)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Pre svakog lansiranja:</b> rampa ankerisana (klinovi ili 2 kg tereta na T),
+    graničnik zategnut, ugao zaključan vijkom, elise slobodne, nos u pravcu bez prepreka 50 m.</div>
+</section>
+
+<!-- ======================= SISTEM ======================= -->
+<section id="sec-sistem" class="wrap" hidden>
+  <h2>Sistem i elektrika</h2>
+
+  <h3>Napajanje i punjenje (dno drona)</h3>
+  <p>Tražio si konektor sa donje strane i gnezdo za punjenje — to je repna ploča. Dva ugradna
+    gnezda gledaju iz dna, pa se dron puni i proverava <b>zatvoren</b>, dok stoji na rampi:</p>
+  <div class="flow">
+    <span class="node pw">baterija 6S</span><span class="arrow">→</span>
+    <span class="node pw">XT60 (unutra)</span><span class="arrow">→</span>
+    <span class="node pw">kondenzator 1000 µF / 35 V</span><span class="arrow">→</span>
+    <span class="node pw">4-u-1 ESC</span><span class="arrow">→</span>
+    <span class="node">4× motor</span>
+  </div>
+  <div class="flow">
+    <span class="node pw">XT60 ugradni (dno)</span><span class="arrow">↔</span>
+    <span class="node pw">paralelno na bateriju</span><span class="arrow">→</span>
+    <span class="node">punjač / provera napona</span>
+    <span class="arrow">·</span>
+    <span class="node sig">JST-XH 7 pin (dno)</span><span class="arrow">→</span>
+    <span class="node">balans punjenje</span>
+  </div>
+  <ul>
+    <li><b>XT60 na dnu</b> = glavni port: kroz njega ide punjenje punom strujom i merenje napona.</li>
+    <li><b>JST-XH gnezdo</b> = balans vod svih ćelija: balans punjenje i provera ćelija bez otvaranja.</li>
+    <li><b>Unutrašnji XT60</b> između baterije i ESC-a je i rastavljač za transport — izvuče se kad
+      se skine rep, i dron je tada mrtav.</li>
+    <li>Štampana <b>kapica</b> zatvara XT60 port u letu (prašina i voda).</li>
+  </ul>
+  <div class="note red"><b>Pazi:</b> dok je unutrašnji XT60 spojen, ugradni port na dnu je pod naponom
+    (kontakti su utonuli, ali su živi). Elise skidaj pre svakog rada na dronu i nikad ne puni
+    LiPo bez nadzora.</div>
+
+  <h3>Signali</h3>
+  <div class="flow">
+    <span class="node sig">ELRS prijemnik</span><span class="arrow">→</span>
+    <span class="node">FC (UART, CRSF)</span><span class="arrow">→</span>
+    <span class="node">ESC (DShot600)</span>
+  </div>
+  <div class="flow">
+    <span class="node">GPS M10 (nos)</span><span class="arrow">→</span>
+    <span class="node">FC UART</span>
+    <span class="arrow">·</span>
+    <span class="node">kamera</span><span class="arrow">→</span>
+    <span class="node">VTX 5,8 GHz (OSD preko FC)</span><span class="arrow">→</span>
+    <span class="node">SMA antena (−X)</span>
+  </div>
+  <p>Kablovi motora idu kanalom u kraku (ispod Al cevi), ulaze u trup kroz otvor u glavčini i
+    izlaze na ESC. Kanal je 8×10 mm — dovoljno za 3 žice 20 AWG po motoru.</p>
+
+  <h3>Hlađenje</h3>
+  <p>Vazduh ulazi kroz 4 proreza 16×3,5 mm na +X strani gornjeg trupa (nadpritisak u letu), prolazi
+    preko ESC/FC steka i izlazi kroz repni otvor ⌀40 mm pored ploče konektora — izlazni presek
+    (~295 mm²) je veći od ulaznog (~208 mm²).</p>
+
+  <h3>Masa i težište</h3>
+  <p>Procena mase je iz modela: zapremina ljuske (4 perimetra) + ispuna, po materijalu, plus katalog
+    masa kupovnih delova. Težište ispada <b>146 mm od dna repa</b>, tj. nešto ispod
+    sredine — za tail-sitter koji poleće pravo to je u redu, a u letu se ponaša kao normalan kvad.
+    Detaljna tabela je u <code>izvestaj.json</code>.</p>
+  <div class="note">Poletna masa <b>~950 g</b> sa 6S 1300 mAh. Sa 4S 1500 mAh je oko 35 g manje.
+    Ako ti treba ispod 900 g (klasa C1 po EU pravilima koja u Srbiji važe od 1. 3. 2027), zameni
+    Al cevi karbonskim 10×10×1 (−19 g), spusti ispunu krakova na 18 % (−16 g) i uzmi 4S paket.</div>
+</section>
+
+<!-- ======================= MONTAŽA ======================= -->
+<section id="sec-montaza" class="wrap" hidden>
+  <h2>Montaža</h2>
+  <ol>
+    <li><b>Umetci.</b> Lemilicom na 230 °C utisni M3 mesingane umetke (⌀4,0 mm rupe): 4 u glavčinu
+      za stek, 6 u spojeve trupa, 1 za klizač A, 1 za klizač B, 4 u rep za noge, 2 u rep za ploču
+      konektora. Pritisni vertikalno, bez uvrtanja.</li>
+    <li><b>Cevi.</b> Izbuši dve Al cevi 200 mm po šablonu. Provuci ih kroz glavčinu (cev A u kanal
+      na +8 mm, cev B na −6 mm), poravnaj i stegni centralnim M3×40 sa nylock navrtkom.</li>
+    <li><b>Krakovi.</b> Navuci svaki krak na kraj cevi do glavčine i pričvrsti M3×16 kroz cev
+      (glava u upustu, navrtka u šestougaonom ležištu). Motore pričvrsti M3×8 kroz nosač
+      — vijci se dohvataju kroz rupe u gondoli odvijačem.</li>
+    <li><b>Elektronika.</b> ESC na stek stubiće (gumeni prsteni), kondenzator na ulazu ESC-a,
+      FC iznad sa strelicom ka +X, VTX na vrh. Kamera u ležište nosa, 2× M2 bočno.</li>
+    <li><b>Repna ploča.</b> Zalemi ugradni XT60 paralelno na vod baterije i JST-XH na balans vod,
+      pa ploču pričvrsti sa 2× M3×10 iz dna.</li>
+    <li><b>Zatvaranje.</b> Gornji trup na glavčinu (3× M3×10), nos na gornji trup (3× M3×10),
+      donji trup na glavčinu (3× M3×10). Rep se stavlja bajonetom: nasloni, okreni 25° do upadanja zuba.</li>
+    <li><b>Noge i klizači.</b> 4 TPU noge M3×12 u rep, klizači M3×12 u trup (varijanta 2020 ili DIN).</li>
+  </ol>
+
+  <h2>Podešavanje (Betaflight)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Stavka</th><th>Vrednost</th><th>Zašto</th></tr></thead>
+    <tbody>
+      <tr><td>Mixer</td><td class="n">Quad X</td><td>motori na 45/135/225/315°</td></tr>
+      <tr><td>Board align</td><td class="n">yaw 0, FC strelica ka +X</td><td>+X je strana kamere i šine</td></tr>
+      <tr><td>Smer motora</td><td class="n">props-out, obrnut raspored</td><td>motori gledaju napred, elise su potisne — redosled i smer <b>obavezno</b> proveriti u Motors tabu, bez elisa</td></tr>
+      <tr><td>Protokol</td><td class="n">DShot600, bidirectional off</td><td>stabilno na 6S</td></tr>
+      <tr><td>Režimi</td><td class="n">ANGLE na prvom prekidaču</td><td>poletanje sa rampe u ANGLE, prelazak u ACRO u vazduhu</td></tr>
+      <tr><td>Failsafe</td><td class="n">GPS Rescue, 60 m visina</td><td>vraćanje na mesto poletanja</td></tr>
+      <tr><td>Blackbox</td><td class="n">2 kHz, debug GYRO_SCALED</td><td>za podešavanje filtera posle prvih letova</td></tr>
+      <tr><td>Airmode</td><td class="n">uključen</td><td>bez pada gasa pri nultom štiku</td></tr>
+    </tbody>
+  </table></div>
+  <p>Za autonomni let po tačkama ide INAV ili ArduPilot na istom hardveru; tada telemetrija preko
+    MAVLink-a radi i sa VVTECH zemaljskom stanicom.</p>
+
+  <h3>Prvi let — redosled</h3>
+  <ol>
+    <li>Bez elisa: provera smera motora, kalibracija žiroskopa, domet ELRS-a, OSD, GPS fix.</li>
+    <li>Sa elisama, dron vezan za stol: 20 % gasa, slušaj vibracije; proveri da ništa ne rezonuje.</li>
+    <li>Rampa na 60°, lebdenje 2 m, 10 s, pa sletanje na noge. Proveri temperaturu motora rukom.</li>
+    <li>Rampa na 75–90°, prolaz pravo gore 50 m, pa prelaz u horizontalni let i krug.</li>
+    <li>Tek posle toga brzinski prolazi — i uvek u pravcu bez ljudi, sa posmatračem.</li>
+  </ol>
+</section>
+
+<!-- ======================= PRAVILA ======================= -->
+<section id="sec-pravila" class="wrap" hidden>
+  <h2>Granice projekta</h2>
+  <div class="note red">
+    <p><b>Šta ovaj projekat sadrži:</b> nosač (airframe), pogon, napajanje, FPV kamera i telemetrija,
+      lansirna rampa, uputstvo za štampu i montažu.</p>
+    <p><b>Šta ne sadrži i šta se ne dodaje:</b> bojeva glava, eksploziv ili bilo koji ubojni teret;
+      upaljač; sistem za traženje, prepoznavanje i praćenje cilja; automatsko navođenje u sudar;
+      presretanje drugih vazduhoplova. Namerno udaranje u drugi vazduhoplov nije deo ovog dizajna i
+      nije bezbedno ni dozvoljeno.</p>
+    <p>Ako bi se isti nosač razvijao kao <b>vojna oprema</b>, to u Srbiji ulazi u Zakon o proizvodnji i
+      prometu naoružanja i vojne opreme — potrebna je dozvola Ministarstva odbrane i upis u registar
+      proizvođača, bez čega proizvodnja nije dozvoljena. To je odvojen, pravni put, ne tehnički.</p>
+  </div>
+
+  <h2>Pravila za letenje u Srbiji</h2>
+  <ul>
+    <li><b>Do 28. 2. 2027.</b> važi Pravilnik o bespilotnim vazduhoplovima (Sl. glasnik RS 1/2020).
+      Dron od ~950 g je klasa 2 (500 g – 5 kg): obavezan upis u evidenciju CAD-a (Direktorat civilnog
+      vazduhoplovstva), osiguranje i odobrenje leta za većinu scenarija.</li>
+    <li><b>Od 1. 3. 2027.</b> primenjuju se pravila usklađena sa EU (2019/947): registracija operatora,
+      online obuka i ispit A1/A3, oznaka operatora na dronu. Ispod 900 g i uz C1 oznaku ide lakša
+      potkategorija; ovaj dron bez prepravki spada u A3 — minimum 150 m od stambenih, poslovnih i
+      industrijskih zona, bez ljudi u blizini.</li>
+    <li><b>Visina</b> do 120 m od tla, u vidnom polju, dalje od aerodroma (kontrolisane zone zahtevaju
+      odobrenje), nikad nad skupom ljudi.</li>
+    <li><b>RATEL:</b> video predajnik 5,8 GHz je dozvoljen do 25 mW EIRP; 2,4 GHz do 10 mW (do 100 mW
+      uz prijavu). Predajnici od 600 mW–1,6 W koji se prodaju za FPV <b>nisu</b> dozvoljeni —
+      ograniči izlaz u OSD-u.</li>
+  </ul>
+  <p class="k">Pravila se menjaju — pre leta proveri aktuelni tekst na sajtu CAD-a i RATEL-a.
+    Ovo je sažetak za orijentaciju, ne pravni savet.</p>
+
+  <h2>Fajlovi</h2>
+  <ul>
+    <li><code>strelica-dron/cad/strelica.py</code> — parametarski model, sve mere na jednom mestu.
+      Pokreni <code>python strelica.py</code> za STL i STEP, <code>--check</code> za provere.</li>
+    <li><code>strelica-dron/stl/</code> — gotovi STL-ovi, već okrenuti za štampu.</li>
+    <li><code>strelica-dron/step/</code> — STEP po delu + sklopovi (dron, dron na rampi 60°).</li>
+    <li><code>strelica-dron/izvestaj.json</code> — mase, težište, sudari, zazori, provera štampača.</li>
+    <li><code>strelica-dron/README.md</code> — spisak komponenti sa linkovima i cenama, montaža, pravila.</li>
+  </ul>
+</section>
+
+<footer><div class="wrap">
+  Strelica · parametarski CAD (CadQuery) · modelovano i proverano programski: sudari, zazori elisa,
+  staje li na ploču štampača, masa i težište. Mase kupovnih delova su kataloške procene.
+</div></footer>
+
+<script type="importmap">
+{"imports":{
+  "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+}}
+</script>
+
+<script>
+/* ---------- tabele ---------- */
+const PARTS=[
+ ["glavcina","1","PETG-CF","30 %","donji čep na ploči","86 g"],
+ ["trup_gornji","1","PETG","20 %","uspravno, cev","29 g"],
+ ["trup_donji","1","PETG","20 %","uspravno, cev","50 g"],
+ ["nos_kamera25 <span class='k'>ili</span> nos_kamera40","1","PETG","20 %","osnovom na ploči","52 g"],
+ ["rep","1","PETG","20 %","suknjom na ploči","50 g"],
+ ["krak","4","PETG-CF","25 %","motorskom ravni na ploči","4× 38 g"],
+ ["noga_tpu","4","TPU 95A","30 %","ravno, na boku","4× 7 g"],
+ ["ploca_konektora","1","PETG","60 %","ravno, cep nagore","6 g"],
+ ["kapica_porta","1","TPU 95A","40 %","ravno","2 g"],
+ ["klizac_A / klizac_B","1+1","PETG","100 %","glavom na ploči","3 g"],
+ ["klizac_din_A / klizac_din_B","1+1","PETG","100 %","na boku","9 g"],
+ ["sablon_busenje","1","PETG","15 %","ravno","—"],
+ ["rampa_zglob","1","PETG","40 %","ravno","—"],
+ ["rampa_stopa","1","PETG","40 %","bokom na ploči","—"],
+ ["rampa_granicnik","1","PETG","40 %","sedlom uspravno","—"],
+ ["rampa_granicnik_din","1","PETG","40 %","kandžama na ploči (brim)","—"],
+ ["rampa_kapa_profila","3","PETG","25 %","ravno","—"]
+];
+const BOM=[
+ ["pogon","Motor 2207 1950–2150 KV (6S)","DeepSpace Pulsar 2207 2150KV — 18,62 € (drone-fpv-racer) ili Axisflying AE2207 1960KV — 18,90 € (fpv24)","4","128 g"],
+ ["pogon","Elisa 5″ trokraka","HQProp ETHIX P3 5.1×3×3 — 2,99 € set","4+4 rez.","17 g"],
+ ["pogon","4-u-1 ESC 55 A, 6S, 30×30","Flywoo GOKU G55M AM32 — 45,90 €","1","—"],
+ ["upravljanje","Poletni kontroler 30,5×30,5","AxisFlying ECO F405 8S sa baro — 39,90 €; ili Aikon F405+60A stack 71,90 € (FC+ESC)","1","24 g"],
+ ["upravljanje","Prijemnik ELRS 2,4 GHz","RadioMaster XR2 Nano — 11,90 €","1","1,5 g"],
+ ["upravljanje","GPS M10 sa kompasom","Mad StarNav-M10 K12+ — 15,90 €","1","8 g"],
+ ["napajanje","Baterija 6S 1300–1500","CNHL Black Series 1500 130C — 33,06 €; u Srbiji SUNPADOW 1300 — 60 € (Kruševac)","1–3","210 g"],
+ ["napajanje","Kondenzator 1000 µF / 35 V","low-ESR, na ulazu ESC-a","1","4 g"],
+ ["napajanje","XT60 ženski za repnu ploču","Mikroprinc par M+F — 156 RSD","1 par","8 g"],
+ ["napajanje","JST-XH 7-pin (balans 6S)","TME: XHP-7 kućište ili B7B-XH-A header","1","3 g"],
+ ["napajanje","Kabl 14 AWG + XT60 par","ETHIX Quad-Builder Cable Set — 17,90 € (u Srbiji nema 2,5 mm²)","1","22 g"],
+ ["FPV","Kamera micro 19 mm","Caddx Ratel 2 Micro — 36,90 €","1","6 g"],
+ ["FPV","VTX 5,8 GHz 25 mW","BetaFPV Air VTX — 14,90 € (odgovara RATEL limitu)","1","6 g"],
+ ["FPV","Antena 5,8 GHz RHCP SMA","Menace Thrasher — 9,80 €","1","—"],
+ ["okov","M3 mesingani umetak 4,0×6","KupujemProdajem — 25 din/kom","25","—"],
+ ["okov","M3 vijci 8/10/12/16/40, nylock","set M2/M3 650 din + lokalna šrafovska roba","≈40","16 g"],
+ ["okov","Al kvadratna cev 10×10×1","2× 200 mm — Neotehnika NS, telefonom 021/47-21-764","2","39 g"],
+ ["rampa","Profil 2020","800 + 600 + 400 mm — KP Užice, 1.180 din/kom","3","—"],
+ ["rampa","M5 T-matica + vijak","KP Beograd — 15–25 din/kom","12","—"],
+ ["rampa","DIN šina TS35 (alternativa)","TME 35×7,5 ~1,64 $/m; u Srbiji elektro-veleprodaje po ponudi","1 m","—"],
+ ["rampa","M8×60 + nylock, M6×60 + krilna","osa zgloba i blokada ugla","1+1","—"],
+ ["zemlja","Balans punjač 6S","ToolKit M6D V3 — 8.500 din (BG); iMax B6 — 2.890 din; HOTA T6 — 39,90 €","1","—"],
+ ["zemlja","Daljinski ELRS 2,4 GHz","RadioMaster T8L — 6.500 din (BG)","1","—"],
+ ["materijal","PETG 1 kg","Creality Spool-Free 1.599 RSD (Gigatron) ili Polymaker 2.550 RSD (filamenti.rs)","1","—"],
+ ["materijal","PETG-CF 1 kg","SUNLU PETG CF — 2.500 din (KP, Novi Sad)","0,5","—"],
+ ["materijal","TPU 95A","PolyFlex TPU95 0,75 kg — 3.800 RSD (filamenti.rs)","0,3","—"],
+];
+const fill=(id,rows,cls)=>{document.getElementById(id).innerHTML=rows.map(r=>
+  "<tr>"+r.map((c,i)=>"<td"+(i>=cls?" class='n'":"")+">"+c+"</td>").join("")+"</tr>").join("");};
+fill("tbParts",PARTS.map(r=>[r[0],r[1],
+  "<span class='tag "+(r[2].includes("CF")?"cf":r[2].includes("TPU")?"tpu":"p")+"'>"+r[2]+"</span>",
+  r[3],r[4],r[5]]),3);
+fill("tbBom",BOM,3);
+
+/* ---------- tabovi ---------- */
+const tabs=[...document.querySelectorAll(".tab")];
+function show(id){
+  tabs.forEach(t=>t.setAttribute("aria-selected",String(t.dataset.t===id)));
+  tabs.forEach(t=>{const s=document.getElementById("sec-"+t.dataset.t); if(s) s.hidden=(t.dataset.t!==id);});
+  if(location.hash.slice(1)!==id) history.replaceState(null,"","#"+id);
+  window.scrollTo({top:0,behavior:"instant"});
+}
+tabs.forEach(t=>t.addEventListener("click",()=>show(t.dataset.t)));
+const valid=tabs.map(t=>t.dataset.t);
+if(history.scrollRestoration) history.scrollRestoration="manual";
+show(valid.includes(location.hash.slice(1))?location.hash.slice(1):"model");
+addEventListener("load",()=>window.scrollTo(0,0));
+addEventListener("hashchange",()=>{const h=location.hash.slice(1); if(valid.includes(h)) show(h);});
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+
+const SCENES=[
+  {id:'dron',    file:'/_blob/e46acc2f8fa892b89e07f0b3dfe198ac', alt:'dron.glb',    label:'dron',      ground:false},
+  {id:'rampa60', file:'/_blob/3a0fca3d1dbc02d97d3d04072228a4fd', alt:'rampa60.glb', label:'rampa 60°', ground:true},
+  {id:'rampa90', file:'/_blob/f338398c9b817939f344cd8c955c837f', alt:'rampa90.glb', label:'rampa 90°', ground:true}
+];
+const NOTES={
+  glavcina:'glavčina — nosi cevi, stek i trup',
+  trup_gornji:'gornji trup — elektronika', trup_donji:'donji trup — baterija',
+  nos:'nos sa ležištem kamere i GPS-a', rep:'rep — bajonet, levak, izlaz vazduha',
+  krak:'krak sa gondolom motora', noga:'TPU noga', klizac:'klizač za šinu',
+  ploca_konektora:'repna ploča — XT60 + balans gnezdo',
+  xt60_ugradni:'ugradni XT60 (napajanje i punjenje)', gnezdo_balans_xh:'JST-XH balans gnezdo',
+  cev:'Al cev 10×10×1 mm', motor:'motor 2207', elisa:'elisa 5″ (potisna)',
+  baterija:'LiPo 6S', stek:'FC + ESC + VTX stek', kamera:'FPV kamera', gps:'GPS modul',
+  sina:'šina 2020 × 800 mm', profil:'profil osnove 2020', rampa_zglob:'zglob rampe (0–90°)',
+  rampa_stopa:'stopa šine', rampa_granicnik:'graničnik repa', kapa:'kapa profila'
+};
+const noteFor=n=>{for(const k in NOTES) if(n.startsWith(k)) return NOTES[k]; return n;};
+
+const cv=document.getElementById('cv'), stage=document.getElementById('stage');
+const loadEl=document.getElementById('load'), loadB=document.getElementById('loadB'), loadT=document.getElementById('loadT');
+const tipEl=document.getElementById('tip');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:false});
+renderer.setClearColor(0x000000,0);
+renderer.localClippingEnabled=true;
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(32,1,1,20000);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.dampingFactor=0.08; controls.autoRotateSpeed=0.9;
+controls.autoRotate=true;
+
+scene.add(new THREE.HemisphereLight(0xdfe7d8,0x1b1f1a,1.25));
+const key=new THREE.DirectionalLight(0xfff4e0,2.1); key.position.set(420,620,480); scene.add(key);
+const rim=new THREE.DirectionalLight(0x9fbfe0,0.85); rim.position.set(-520,180,-420); scene.add(rim);
+const fill2=new THREE.DirectionalLight(0xffffff,0.35); fill2.position.set(0,-500,120); scene.add(fill2);
+
+const clip=new THREE.Plane(new THREE.Vector3(0,0,-1),0);
+const root=new THREE.Group(); scene.add(root);
+let grid=null, edges=null, cur=null, radius=300, parts=[];
+const cache={};
+
+function disposeRoot(){
+  while(root.children.length) root.remove(root.children[0]);
+  if(grid){scene.remove(grid);grid=null;}
+  edges=null; parts=[];
+}
+function buildEdges(obj){
+  const g=new THREE.Group();
+  obj.traverse(o=>{if(o.isMesh){
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,28),
+      new THREE.LineBasicMaterial({color:0x0b0d0a,transparent:true,opacity:0.5}));
+    o.matrixWorld.decompose(e.position,e.quaternion,e.scale); g.add(e);
+  }});
+  g.visible=false; return g;
+}
+function mount(gltf,cfg){
+  disposeRoot();
+  const obj=gltf.scene;
+  obj.updateMatrixWorld(true);
+  const box=new THREE.Box3().setFromObject(obj);
+  const c=box.getCenter(new THREE.Vector3());
+  const size=box.getSize(new THREE.Vector3());
+  radius=Math.max(size.x,size.y,size.z)*0.62;
+  obj.position.sub(c);                         // centriraj
+  root.add(obj);
+  obj.updateMatrixWorld(true);
+  obj.traverse(o=>{
+    if(!o.isMesh) return;
+    const m=o.material;
+    m.clippingPlanes=[clip]; m.clipShadows=true;
+    m.metalness=0.25; m.roughness=0.52; m.side=THREE.DoubleSide; m.needsUpdate=true;
+    const b=new THREE.Box3().setFromObject(o), pc=b.getCenter(new THREE.Vector3());
+    o.userData.home=o.position.clone();
+    const v=pc.clone(); v.y*=1.7; if(v.length()<1e-3) v.set(0,1,0);
+    o.userData.dir=v.normalize();
+    o.userData.label=noteFor((o.name||'deo').replace(/_\d+$/,''));
+    parts.push(o);
+  });
+  edges=buildEdges(obj); root.add(edges);
+  if(cfg.ground){
+    const y=box.min.y-c.y;
+    grid=new THREE.GridHelper(1800,36,0x3a4238,0x242a23);
+    grid.position.y=y-0.5; scene.add(grid);
+  }
+  clip.constant=radius*3;
+  view('iso');
+  loadEl.style.display='none';
+}
+function load(cfg){
+  loadEl.style.display='grid'; loadT.textContent='učitavam '+cfg.label+'…'; loadB.style.width='0%';
+  if(cache[cfg.id]){ mount(cache[cfg.id],cfg); return; }
+  const prog=e=>{ if(e.total) loadB.style.width=Math.round(100*e.loaded/e.total)+'%'; };
+  const ok=g=>{cache[cfg.id]=g;mount(g,cfg);};
+  new GLTFLoader().load(cfg.file,ok,prog,()=>{        // rezerva: GLB pored stranice
+    new GLTFLoader().load(cfg.alt,ok,prog,err=>{loadT.textContent='model nije učitan';console.error(err);});
+  });
+}
+function view(kind){
+  const d=radius*2.9;
+  const p={iso:[0.85,0.55,1.0],side:[0,0.08,1.35],nose:[0.25,1.3,0.12],tail:[0.25,-1.3,0.12]}[kind]||[1,0.6,1];
+  const v=new THREE.Vector3(...p).normalize().multiplyScalar(d);
+  camera.position.copy(v); camera.near=d/60; camera.far=d*12; camera.updateProjectionMatrix();
+  controls.target.set(0,0,0); controls.update();
+}
+const scEl=document.getElementById('scenes');
+SCENES.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='btn'; b.textContent=s.label; b.setAttribute('aria-pressed',String(i===0));
+  b.onclick=()=>{[...scEl.children].forEach(c=>c.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); cur=s; load(s);};
+  scEl.appendChild(b);
+});
+cur=SCENES[0];
+
+const bSpin=document.getElementById('bSpin'), bCut=document.getElementById('bCut'), bEdge=document.getElementById('bEdge');
+bSpin.onclick=()=>{controls.autoRotate=!controls.autoRotate;bSpin.setAttribute('aria-pressed',String(controls.autoRotate));};
+bCut.onclick=()=>{const on=clip.constant>radius*2; clip.constant=on?0:radius*3;
+  bCut.setAttribute('aria-pressed',String(on));};
+bEdge.onclick=()=>{if(!edges)return; edges.visible=!edges.visible;
+  bEdge.setAttribute('aria-pressed',String(edges.visible));};
+document.getElementById('vIso').onclick=()=>view('iso');
+document.getElementById('vSide').onclick=()=>view('side');
+document.getElementById('vNose').onclick=()=>view('nose');
+document.getElementById('vTail').onclick=()=>view('tail');
+const rExp=document.getElementById('rExp'), vExp=document.getElementById('vExp');
+rExp.oninput=()=>{
+  const f=rExp.value/100; vExp.textContent=rExp.value+'%';
+  parts.forEach(o=>{ if(!o.userData.home) return;
+    o.position.copy(o.userData.home).add(o.userData.dir.clone().multiplyScalar(f*radius*0.75)); });
+  if(edges) edges.visible=false, bEdge.setAttribute('aria-pressed','false');
+};
+renderer.domElement.addEventListener('dblclick',()=>view('iso'));
+
+/* hover nazivi delova */
+const ray=new THREE.Raycaster(), ptr=new THREE.Vector2();
+stage.addEventListener('pointermove',e=>{
+  const r=stage.getBoundingClientRect();
+  ptr.x=((e.clientX-r.left)/r.width)*2-1; ptr.y=-((e.clientY-r.top)/r.height)*2+1;
+  ray.setFromCamera(ptr,camera);
+  const hit=ray.intersectObjects(parts,false)[0];
+  if(hit){ tipEl.style.display='block'; tipEl.textContent=hit.object.userData.label;
+    tipEl.style.left=(e.clientX-r.left)+'px'; tipEl.style.top=(e.clientY-r.top)+'px'; }
+  else tipEl.style.display='none';
+});
+stage.addEventListener('pointerleave',()=>tipEl.style.display='none');
+
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight;
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize); resize();
+(function loop(){requestAnimationFrame(loop);controls.update();renderer.render(scene,camera);})();
+load(cur);
+</script>
+</body>
+</html>

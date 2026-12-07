@@ -1,0 +1,422 @@
+{
+ "masa_stampano_g": 448.6,
+ "masa_ukupno_g": 948.0,
+ "teziste_z_mm": -42.1,
+ "stavke": [
+  [
+   "glavcina",
+   "PETG-CF",
+   84.4
+  ],
+  [
+   "trup_gornji",
+   "PETG",
+   29.1
+  ],
+  [
+   "trup_donji",
+   "PETG",
+   50.1
+  ],
+  [
+   "rep",
+   "PETG",
+   48.0
+  ],
+  [
+   "nos",
+   "PETG",
+   52.2
+  ],
+  [
+   "krak_45",
+   "PETG-CF",
+   37.9
+  ],
+  [
+   "krak_135",
+   "PETG-CF",
+   37.9
+  ],
+  [
+   "krak_225",
+   "PETG-CF",
+   37.9
+  ],
+  [
+   "krak_315",
+   "PETG-CF",
+   37.9
+  ],
+  [
+   "noga_45",
+   "TPU 95A",
+   6.7
+  ],
+  [
+   "noga_135",
+   "TPU 95A",
+   6.7
+  ],
+  [
+   "noga_225",
+   "TPU 95A",
+   6.7
+  ],
+  [
+   "noga_315",
+   "TPU 95A",
+   6.7
+  ],
+  [
+   "klizac_A",
+   "PETG",
+   1.2
+  ],
+  [
+   "klizac_B",
+   "PETG",
+   1.5
+  ],
+  [
+   "ploca_konektora",
+   "PETG",
+   3.9
+  ],
+  [
+   "motori 4 x 2207 (~32 g)",
+   "kupovno",
+   128.0
+  ],
+  [
+   "elise 4 x 5 inca",
+   "kupovno",
+   17.0
+  ],
+  [
+   "FC + ESC stek 30.5 mm",
+   "kupovno",
+   24.0
+  ],
+  [
+   "VTX analogni 20x20",
+   "kupovno",
+   6.0
+  ],
+  [
+   "ELRS prijemnik",
+   "kupovno",
+   1.5
+  ],
+  [
+   "kondenzator 35 V 1000 uF",
+   "kupovno",
+   4.0
+  ],
+  [
+   "XT60 i kablovi 14AWG",
+   "kupovno",
+   22.0
+  ],
+  [
+   "ugradni XT60 + XH gnezdo + 2 kabla",
+   "kupovno",
+   14.0
+  ],
+  [
+   "kamera micro analogna",
+   "kupovno",
+   6.0
+  ],
+  [
+   "GPS M10 modul",
+   "kupovno",
+   8.0
+  ],
+  [
+   "zavrtnji, umetci, navrtke",
+   "kupovno",
+   16.0
+  ],
+  [
+   "Al cevi 2 x 200 mm 10x10x1",
+   "kupovno",
+   38.9
+  ],
+  [
+   "baterija 6S 1300 mAh",
+   "kupovno",
+   210.0
+  ],
+  [
+   "pena za bateriju",
+   "kupovno",
+   4.0
+  ]
+ ],
+ "ravan_kamere_c_mm": {
+  "25.0": 40.2,
+  "40.0": 36.1
+ },
+ "sudari_dron": [],
+ "zazor_elisa_mm": {
+  "disk_45": 15.5,
+  "disk_135": 15.5,
+  "disk_225": 15.5,
+  "disk_315": 15.5
+ },
+ "rampa": {
+  "45": {
+   "elise_iznad_tla_mm": 179.8,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  },
+  "60": {
+   "elise_iznad_tla_mm": 235.9,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  },
+  "75": {
+   "elise_iznad_tla_mm": 281.3,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  },
+  "90": {
+   "elise_iznad_tla_mm": 313.0,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  }
+ },
+ "stampac": {
+  "glavcina": {
+   "mere_mm": [
+    75.0,
+    75.0,
+    70.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "trup_gornji": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    75.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "trup_donji": {
+   "mere_mm": [
+    72.9,
+    73.6,
+    115.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rep": {
+   "mere_mm": [
+    79.0,
+    79.0,
+    54.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "krak": {
+   "mere_mm": [
+    94.9,
+    32.0,
+    48.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "noga_tpu": {
+   "mere_mm": [
+    43.5,
+    39.0,
+    9.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_A": {
+   "mere_mm": [
+    14.0,
+    14.0,
+    10.6
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_B": {
+   "mere_mm": [
+    14.0,
+    14.0,
+    12.1
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "ploca_konektora": {
+   "mere_mm": [
+    26.0,
+    44.0,
+    5.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "kapica_porta": {
+   "mere_mm": [
+    23.4,
+    24.6,
+    5.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_din_A": {
+   "mere_mm": [
+    11.4,
+    42.4,
+    22.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_din_B": {
+   "mere_mm": [
+    12.9,
+    42.4,
+    22.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "sablon_busenje": {
+   "mere_mm": [
+    203.0,
+    23.9,
+    23.9
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_zglob": {
+   "mere_mm": [
+    90.0,
+    70.0,
+    74.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_stopa": {
+   "mere_mm": [
+    120.0,
+    30.0,
+    32.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_granicnik": {
+   "mere_mm": [
+    42.0,
+    32.0,
+    30.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_granicnik_din": {
+   "mere_mm": [
+    18.0,
+    42.4,
+    28.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_kapa_profila": {
+   "mere_mm": [
+    45.0,
+    26.0,
+    23.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nos_kamera25": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    66.3
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nos_kamera40": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    71.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  }
+ },
+ "dodiri": [
+  [
+   45,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   45,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   60,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   60,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   75,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   75,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   90,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   90,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ]
+ ]
+}
