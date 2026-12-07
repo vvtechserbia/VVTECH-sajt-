@@ -102,9 +102,14 @@ TC_Z1 = -131.0
 TC_END_Z = -185.0
 TC_END_R = 25.0
 TC_HOLE_R = 20.0          # izlaz vazduha; kroz isti otvor ide i repna ploca konektora
-LEG_ANG = (45.0, 135.0, 225.0, 315.0)
-LEG_T = 9.0
-LEG_Z = -168.0
+# stabilizatori na repu (ujedno i stajni trap)
+FIN_ANG = (45.0, 135.0, 225.0, 315.0)
+FIN_T = 2.6               # debljina ploce stabilizatora
+FIN_R_TIP = 70.0          # poluprecnik vrha (raspon 140 mm)
+FIN_Z0 = -131.0           # pocetak napadne ivice (na suknji repa)
+FIN_Z_KNEE = -170.0       # gde napadna ivica stize do vrha
+FIN_Z1 = -194.0           # izlazna ivica (i tacka oslonca pri sletanju)
+FIN_R_IN = 24.0           # unutrasnji kraj izlazne ivice
 
 # repna ploca sa konektorima (donja strana drona)
 PLATE_W = 26.0            # sirina ploce (duz X drona)
@@ -329,11 +334,8 @@ def tail_cone():
         tc = tc.cut(sector_rz(groove, a + TWIST / 2, ww + TWIST))
         tc = tc.cut(sector_rz(entry, a + TWIST, ww))
         tc = tc.cut(sector_rz(notch, a, w + 2.0))
-    for a in LEG_ANG:
-        sl = [(cone_r(-150) - 1.5, -150), (cone_r(-186) - 1.5, -186),
-              (cone_r(-186) + 6, -186), (cone_r(-150) + 6, -150)]
-        tc = tc.cut(rot_z(wp("XZ").polyline(sl).close().extrude(LEG_T / 2 + 0.2, both=True), a))
-        tc = tc.cut(radial_cyl(a, LEG_Z, INS_D, cone_r(LEG_Z) - 1.5 - INS_L, cone_r(LEG_Z) + 1))
+    for a in FIN_ANG:
+        tc = tc.union(rot_z(fin_plate(), a))
     # nosaci repne ploce konektora: kosina 45 st. prema unutra (stampa bez podrske)
     pr = [(BOSS_R1, BOSS_Z1), (BOSS_R1, TC_END_Z), (BOSS_R0, TC_END_Z),
           (BOSS_R0, BOSS_Z1 - (BOSS_R1 - BOSS_R0))]
@@ -413,15 +415,31 @@ def din_stop():
     return s
 
 
-def leg():
-    """Noga od TPU (zuta). Ista za sva 4 polozaja."""
-    rs = lambda z: cone_r(z) - 1.5
-    pts = [(rs(-151), -151), (rs(-185), -185), (rs(-185), -190), (62, -190), (67, -188.5),
-           (66.5, -184), (48, -164), (rs(-151) + 4.5, -151)]
-    lg = wp("XZ").polyline(pts).close().extrude(LEG_T / 2, both=True)
-    lg = lg.cut(wp("YZ", (rs(LEG_Z) - 1, 0, LEG_Z)).circle(1.7).extrude(80))
-    lg = lg.cut(wp("YZ", (rs(LEG_Z) + 5.5, 0, LEG_Z)).circle(3.1).extrude(80))
-    return lg
+def fin_outline():
+    """Obris stabilizatora u ravni (r, z); koren prati spoljnu povrsinu repa,
+    a zadnji spoljni ugao je oboren - on dodiruje tlo pri sletanju."""
+    c = 7.0
+    return [(SK_RO, FIN_Z0), (FIN_R_TIP, FIN_Z_KNEE), (FIN_R_TIP, FIN_Z1 + c),
+            (FIN_R_TIP - c, FIN_Z1), (FIN_R_IN, FIN_Z1), (TC_END_R - 1.0, TC_END_Z),
+            (SK_RO, LS_Z0), (SK_RO, FIN_Z0)]
+
+
+def fin_area():
+    """Povrsina bocne projekcije jednog stabilizatora (mm2) i z njenog tezista."""
+    pts = fin_outline()[:-1]
+    a2, zc = 0.0, 0.0
+    for i in range(len(pts)):
+        r0, z0 = pts[i]
+        r1, z1 = pts[(i + 1) % len(pts)]
+        cr = r0 * z1 - r1 * z0
+        a2 += cr
+        zc += (z0 + z1) * cr
+    return abs(a2) / 2.0, zc / (3.0 * a2)
+
+
+def fin_plate():
+    """Stabilizator: ravna ploca debljine FIN_T koja se stapa sa konusom repa."""
+    return wp("XZ").polyline(fin_outline()).close().extrude(FIN_T / 2, both=True)
 
 
 def fairing_profile(ht=FAIR_HT, n=24):
@@ -769,7 +787,6 @@ def build_parts():
         "trup_donji": lower_shell(),
         "rep": tail_cone(),
         "krak": arm(),
-        "noga_tpu": leg(),
         "klizac_A": rail_button(RAIL_FACE - HUB_R, HUB_R),
         "klizac_B": rail_button(RAIL_FACE - R, R),
         "ploca_konektora": connector_plate(),
@@ -800,8 +817,6 @@ def drone_items(parts, facets, tau=25.0, with_cots=True):
           ("nos", parts["nos_kamera%d" % int(tau)], OLIVE, "print")]
     for a in (45.0, 135.0, 225.0, 315.0):
         it.append(("krak_%d" % a, place_arm(parts["krak"], a), OLIVE, "print"))
-    for a in LEG_ANG:
-        it.append(("noga_%d" % a, rot_z(parts["noga_tpu"], a), YELLOW, "print"))
     it.append(("klizac_A", place_button(parts["klizac_A"], HUB_R, BTN_A_Z), BLACK, "print"))
     it.append(("klizac_B", place_button(parts["klizac_B"], R, BTN_B_Z), BLACK, "print"))
     it.append(("ploca_konektora", parts["ploca_konektora"], OLIVE_D, "print"))
@@ -873,8 +888,6 @@ def print_pose(name, shape):
     s = shape
     if name == "rep":
         s = s.rotate((0, 0, 0), (1, 0, 0), 180)               # suknja na podlozi
-    elif name == "noga_tpu":
-        s = s.rotate((0, 0, 0), (1, 0, 0), 90)                # lezi na boku
     elif name.startswith("klizac_din"):
         s = s.rotate((0, 0, 0), (0, 1, 0), 90)                # na boku: bez podrske
     elif name.startswith("klizac"):
@@ -909,17 +922,17 @@ def fits_printer(bb):
 # MASA I TEZISTE
 # ----------------------------------------------------------------------------
 # gustina g/cm3, ispuna, broj kopija
+# ASA (Nature3D siva) za sve delove: gustina 1.07 g/cm3
 PRINT_SPEC = {
-    "glavcina": ("PETG-CF", 1.29, 0.30, 1),
-    "ploca_konektora": ("PETG", 1.27, 0.60, 1),
-    "trup_gornji": ("PETG", 1.27, 0.20, 1),
-    "trup_donji": ("PETG", 1.27, 0.20, 1),
-    "rep": ("PETG", 1.27, 0.20, 1),
-    "nos": ("PETG", 1.27, 0.20, 1),
-    "krak": ("PETG-CF", 1.29, 0.25, 4),
-    "noga_tpu": ("TPU 95A", 1.21, 0.30, 4),
-    "klizac_A": ("PETG", 1.27, 1.00, 1),
-    "klizac_B": ("PETG", 1.27, 1.00, 1),
+    "glavcina": ("ASA", 1.07, 0.35, 1),
+    "ploca_konektora": ("ASA", 1.07, 0.60, 1),
+    "trup_gornji": ("ASA", 1.07, 0.22, 1),
+    "trup_donji": ("ASA", 1.07, 0.22, 1),
+    "rep": ("ASA", 1.07, 0.20, 1),
+    "nos": ("ASA", 1.07, 0.20, 1),
+    "krak": ("ASA", 1.07, 0.30, 4),
+    "klizac_A": ("ASA", 1.07, 1.00, 1),
+    "klizac_B": ("ASA", 1.07, 1.00, 1),
 }
 SHELL_T = 1.2   # 3 perimetra x 0.4
 
@@ -952,8 +965,8 @@ def printed_mass(shape, rho, infill):
 def mass_report(parts, facets, tau=25.0):
     rows, mtot, mz = [], 0.0, 0.0
     for name, shape, _, kind in drone_items(parts, facets, tau, with_cots=False):
-        key = name.split("_")[0] if name.split("_")[0] in ("krak", "noga") else name
-        key = {"krak": "krak", "noga": "noga_tpu"}.get(key, key)
+        key = name.split("_")[0] if name.split("_")[0] == "krak" else name
+        key = {"krak": "krak"}.get(key, key)
         mat, rho, inf, _ = PRINT_SPEC[key]
         m = printed_mass(shape, rho, inf)
         z = shape.val().Center().z
@@ -972,6 +985,50 @@ def mass_report(parts, facets, tau=25.0):
         mtot += m
         mz += m * z
     return rows, m_print, mtot, mz / mtot
+
+
+# ----------------------------------------------------------------------------
+# STABILNOST: procena centra pritiska po bocnoj projekciji (mali napadni uglovi)
+# ----------------------------------------------------------------------------
+def side_areas(with_fins=True):
+    """[(naziv, povrsina mm2, z tezista)] bocne projekcije drona."""
+    out = []
+    n, a, az = 40, 0.0, 0.0
+    for i in range(n):                                   # nos (ogiva)
+        z = NOSE_Z0 + NOSE_L * (i + 0.5) / n
+        da = 2 * ogive_r(z) * (NOSE_L / n)
+        a += da
+        az += da * z
+    out.append(("nos", a, az / a))
+    out.append(("trup", 2 * R * (NOSE_Z0 - LS_Z0), (NOSE_Z0 + LS_Z0) / 2))
+    a, az = 0.0, 0.0
+    for i in range(n):                                   # konus repa
+        z = TC_END_Z + (LS_Z0 - TC_END_Z) * (i + 0.5) / n
+        da = 2 * cone_r(z) * ((LS_Z0 - TC_END_Z) / n)
+        a += da
+        az += da * z
+    out.append(("rep", a, az / a))
+    # krakovi i gondole: 4 kom pod 45 st. -> projekcija x cos45
+    arm = (R_MOT - HUB_R) * 2 * FAIR_HT + math.pi * NAC_R * NAC_R / 2
+    out.append(("krakovi", 4 * arm * math.cos(math.radians(45)), (ZA + ZB) / 2 + NAC_W0 / 2))
+    if with_fins:
+        fa, fz = fin_area()
+        out.append(("stabilizatori", 4 * fa * math.cos(math.radians(45)), fz))
+    return out
+
+
+def cp_report(z_cg):
+    rep = {}
+    for tag, wf in (("bez_stabilizatora", False), ("sa_stabilizatorima", True)):
+        items = side_areas(wf)
+        a = sum(x[1] for x in items)
+        z = sum(x[1] * x[2] for x in items) / a
+        rep[tag] = {"bocna_povrsina_cm2": round(a / 100.0, 1), "centar_pritiska_z_mm": round(z, 1),
+                    "rezerva_stabilnosti_mm": round(z_cg - z, 1),
+                    "rezerva_kalibara": round((z_cg - z) / (2 * R), 2)}
+    rep["napomena"] = ("procena po bocnoj projekciji pri malim napadnim uglovima; "
+                       "rezerva > 0 znaci da je centar pritiska iza teziste (ka repu)")
+    return rep
 
 
 # ----------------------------------------------------------------------------
@@ -1089,6 +1146,7 @@ def main():
     report = {"masa_stampano_g": round(m_print, 1), "masa_ukupno_g": round(m_tot, 1),
               "teziste_z_mm": round(z_cg, 1), "stavke": rows,
               "ravan_kamere_c_mm": {str(k): v for k, v in facets.items()}}
+    report["stabilnost"] = cp_report(z_cg)
     report.update(run_checks(parts, facets))
     if "--check" not in sys.argv:
         export_all(parts, facets)

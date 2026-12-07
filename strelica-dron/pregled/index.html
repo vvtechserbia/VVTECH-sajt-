@@ -166,13 +166,14 @@
   </div>
 
   <div class="specs">
-    <div class="spec"><span>dužina</span><b>355 <em>mm</em></b></div>
+    <div class="spec"><span>dužina</span><b>359 <em>mm</em></b></div>
     <div class="spec"><span>dijagonala</span><b>230 <em>mm</em></b></div>
     <div class="spec"><span>trup</span><b>⌀72 <em>mm</em></b></div>
     <div class="spec"><span>preko elisa</span><b>357 <em>mm</em></b></div>
-    <div class="spec"><span>masa štampanog</span><b>449 <em>g</em></b></div>
-    <div class="spec"><span>poletna masa</span><b>~950 <em>g</em></b></div>
-    <div class="spec"><span>težište od repa</span><b>146 <em>mm</em></b></div>
+    <div class="spec"><span>raspon stabilizatora</span><b>140 <em>mm</em></b></div>
+    <div class="spec"><span>masa štampanog</span><b>378 <em>g</em></b></div>
+    <div class="spec"><span>poletna masa</span><b>~877 <em>g</em></b></div>
+    <div class="spec"><span>težište od repa</span><b>151 <em>mm</em></b></div>
     <div class="spec"><span>zazor elisa–trup</span><b>15,5 <em>mm</em></b></div>
   </div>
 
@@ -190,42 +191,48 @@
   <h3>Kako je sklopljeno</h3>
   <div class="cards">
     <div class="card"><h4>Glavčina (centar)</h4><p>Nosi obe Al cevi na dve visine (±8 / −6 mm),
-      FC/ESC stek 30,5 mm i oba dela trupa. Štampa se iz PETG-CF, 30 % ispune.</p></div>
+      FC/ESC stek 30,5 mm i oba dela trupa. Štampa se iz ASA, 35 % ispune.</p></div>
     <div class="card"><h4>Trup, dva dela</h4><p>Tanke cevi zida 1,4 mm spajaju se preko „čepova”
       i tri radijalna M3 vijka u mesingane umetke. Gornji deo: elektronika i VTX. Donji: baterija.</p></div>
     <div class="card"><h4>Nos</h4><p>Tangentna ogiva sa kosom pločom za kameru (25° ili 40°),
       ležištem GPS-a pod 45° i otvorom za SMA antenu. Unutra je konus 45° — štampa bez podrške.</p></div>
     <div class="card"><h4>Rep sa bajonetom</h4><p>Okret od 25° i zub koji „upada” — menjanje
       baterije bez alata. Levak vodi bateriju, a kroz otvor izlazi vazduh za hlađenje.</p></div>
+    <div class="card"><h4>Stabilizatori (4 peraja)</h4><p>Raspon 140 mm, debljina 2,6 mm, štampaju se
+      <b>u komadu sa repom</b> — nema vijaka ni spoja koji puca. Nose dron pri sletanju i pomeraju
+      centar pritiska unazad. Detalji u odeljku <i>Sistem</i>.</p></div>
     <div class="card"><h4>Repna ploča sa konektorima</h4><p>Na dnu: ugradni XT60 za napajanje i
       punjenje i JST-XH gnezdo za balans — dron se puni zatvoren, bez vađenja baterije.</p></div>
-    <div class="card"><h4>Noge i klizači</h4><p>Četiri žute TPU noge na repu. Na trupu dva klizača
-      za šinu (2020 ili DIN) — isti M3 umetak, pa dron ide na obe rampe.</p></div>
+    <div class="card"><h4>Klizači za šinu</h4><p>Na trupu dva klizača za šinu (2020 ili DIN) —
+      isti M3 umetak, pa dron ide na obe rampe. Zadnje ivice stabilizatora su ujedno i stajni trap.</p></div>
   </div>
 </section>
 
 <!-- ======================= DELOVI ======================= -->
 <section id="sec-delovi" class="wrap" hidden>
   <h2>Štampani delovi — QIDI Q2C</h2>
-  <p>Q2C ima radni prostor 270×270×256 mm i kućište bez grejača. Svi delovi staju <b>ravno</b>, nijedan
-    ne traži podršku u datoj orijentaciji. Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču konektora),
-    4 perimetra, 5 gornjih/donjih slojeva.</p>
+  <p>Q2C ima radni prostor 270×270×256 mm, grejanu ploču do 120 °C i zatvoreno kućište (bez grejača
+    komore). Svi delovi staju <b>ravno</b>, nijedan ne traži podršku u datoj orijentaciji.
+    Sve se štampa iz <b>sive ASA (Nature3D)</b>. Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču
+    konektora), 4 perimetra, 5 gornjih/donjih slojeva.</p>
   <div class="scroll"><table>
     <thead><tr><th>Deo</th><th>Kom</th><th>Materijal</th><th>Ispuna</th><th>Orijentacija na ploči</th><th>Masa</th></tr></thead>
     <tbody id="tbParts"></tbody>
   </table></div>
-  <div class="note"><b>Zašto PETG-CF za glavčinu i krakove:</b> veća krutost i mnogo bolja dimenzijska
-    stabilnost na toplom od običnog PETG-a, a za razliku od ASA/PA-CF ne traži grejanu komoru —
-    Q2C je otvoren, pa bi veliki ASA delovi pucali od uvijanja. Trup, nos i rep mogu običan PETG.
-    PLA ne koristiti: na suncu u autu se deformiše.</div>
+  <div class="note"><b>ASA na Q2C — šta mora.</b> Kućište je zatvoreno, ali <i>pasivno</i>: nema
+    grejača komore. Zato: vrata i poklopac zatvoreni celo vreme, ploča 100–110 °C, pre štampe grejati
+    15 min da se komora zasiti toplotom, hlađenje 0–20 % (prvi sloj 0 %), brim 5 mm na sve delove preko
+    80 mm i štampač dalje od promaje. Veliki delovi su <code>rep</code> sa stabilizatorima (101×101 mm),
+    <code>glavcina</code> i <code>sablon_busenje</code> (203 mm). ASA je UV-postojana i izdrži vrelinu
+    u autu; PLA ne koristiti.</div>
 
   <h3>Setovanje po materijalima</h3>
   <div class="scroll"><table>
     <thead><tr><th>Materijal</th><th>Dizna</th><th>Ploča</th><th>Protok / brzina</th><th>Napomena</th></tr></thead>
     <tbody>
-      <tr><td>PETG</td><td class="n">235–245 °C</td><td class="n">80 °C</td><td class="n">~100 %, 45 mm/s</td><td>hlađenje 40–60 %</td></tr>
-      <tr><td>PETG-CF</td><td class="n">250–260 °C</td><td class="n">80 °C</td><td class="n">~100 %, 40 mm/s</td><td>otvrdnuta dizna 0,4/0,6 mm obavezna</td></tr>
-      <tr><td>TPU 95A</td><td class="n">225–235 °C</td><td class="n">50 °C</td><td class="n">~105 %, 20 mm/s</td><td>retrakcija ~1 mm, direktni ekstruder</td></tr>
+      <tr><td>ASA (siva, Nature3D)</td><td class="n">250–260 °C</td><td class="n">100–110 °C</td><td class="n">~100 %, 40–50 mm/s</td><td>hlađenje 0–20 %, komora zatvorena, brim 5 mm</td></tr>
+      <tr><td>ASA — prvi sloj</td><td class="n">260 °C</td><td class="n">110 °C</td><td class="n">105 %, 20 mm/s</td><td>hlađenje 0 %, ploča obrisana IPA</td></tr>
+      <tr><td>TPU 95A <span class="k">(samo kapica porta)</span></td><td class="n">225–235 °C</td><td class="n">50 °C</td><td class="n">~105 %, 20 mm/s</td><td>opciono — kapica može i iz ASA</td></tr>
     </tbody>
   </table></div>
 
@@ -415,14 +422,37 @@
     preko ESC/FC steka i izlazi kroz repni otvor ⌀40 mm pored ploče konektora — izlazni presek
     (~295 mm²) je veći od ulaznog (~208 mm²).</p>
 
+  <h3>Stabilizatori — šta rade i šta ne rade</h3>
+  <p>Na repu su <b>četiri peraja</b> raspona 140 mm, debljine 2,6 mm, štampana u istom komadu sa repom.
+    Zadnja ivica svakog je ujedno i oslonac pri sletanju, pa posebnih nogu nema.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Veličina</th><th>Bočna površina</th><th>Centar pritiska (od težišta)</th><th>Rezerva stabilnosti</th></tr></thead>
+    <tbody>
+      <tr><td>bez stabilizatora</td><td class="n">276 cm²</td><td class="n">26 mm <b>ispred</b> težišta</td><td class="n">−0,36 kalibra — nestabilno</td></tr>
+      <tr><td><b>sa stabilizatorima r=70 (ugrađeno)</b></td><td class="n">326 cm²</td><td class="n">2 mm ispred</td><td class="n">≈ 0 — neutralno</td></tr>
+      <tr><td>r=80 (raspon 160 mm)</td><td class="n">337 cm²</td><td class="n">3 mm iza</td><td class="n">+0,04 kalibra</td></tr>
+      <tr><td>r=90 (raspon 180 mm)</td><td class="n">350 cm²</td><td class="n">8 mm iza</td><td class="n">+0,11 kalibra</td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Pošteno o tome.</b> Ovo nije raketa i neće biti: trup je dugačak svega 4,9
+    kalibara, pa je za pravu „strelasto” stabilnost (0,5–1 kalibar rezerve) potrebno 2–3 puta veće
+    peraje. Takav rep bi se opirao komandi i hvatao udare vetra u lebdenju. Cilj je zato
+    <b>neutralno</b>: peraja ubijaju nasumično okretanje u brzom letu i obaranju, a stabilnost drži
+    žiroskop. Ako hoćeš nešto više, u <code>strelica.py</code> promeni <code>FIN_R_TIP</code>
+    na 80 ili 90 — brojke su u tabeli, ostalo se preračuna samo.</div>
+  <div class="note"><b>Ovo nisu krila.</b> Peraja ne prave uzgon i ne produžavaju dolet. Ako hoćeš
+    pravi let na krilu (tail-sitter avion koji poleće vertikalno pa se prevrne u horizontalni let),
+    to je druga letelica: dva krila raspona ~700 mm, elevoni, dva servo-a i INAV/ArduPilot umesto
+    Betaflight-a. Može se uraditi na istoj glavčini i istim cevima — reci ako hoćeš i tu varijantu.</div>
+
   <h3>Masa i težište</h3>
   <p>Procena mase je iz modela: zapremina ljuske (4 perimetra) + ispuna, po materijalu, plus katalog
-    masa kupovnih delova. Težište ispada <b>146 mm od dna repa</b>, tj. nešto ispod
+    masa kupovnih delova. Težište ispada <b>151 mm od dna repa</b>, tj. nešto ispod
     sredine — za tail-sitter koji poleće pravo to je u redu, a u letu se ponaša kao normalan kvad.
     Detaljna tabela je u <code>izvestaj.json</code>.</p>
-  <div class="note">Poletna masa <b>~950 g</b> sa 6S 1300 mAh. Sa 4S 1500 mAh je oko 35 g manje.
-    Ako ti treba ispod 900 g (klasa C1 po EU pravilima koja u Srbiji važe od 1. 3. 2027), zameni
-    Al cevi karbonskim 10×10×1 (−19 g), spusti ispunu krakova na 18 % (−16 g) i uzmi 4S paket.</div>
+  <div class="note">Poletna masa <b>~877 g</b> sa 6S 1300 mAh — ispod 900 g, dakle u klasi C1 po EU
+    pravilima koja u Srbiji važe od 1. 3. 2027. Prelazak sa PETG-a na ASA skinuo je ~55 g, peraja
+    su dodala ~20 g. Sa 4S 1500 mAh je još oko 35 g manje.</div>
 </section>
 
 <!-- ======================= MONTAŽA ======================= -->
@@ -430,8 +460,8 @@
   <h2>Montaža</h2>
   <ol>
     <li><b>Umetci.</b> Lemilicom na 230 °C utisni M3 mesingane umetke (⌀4,0 mm rupe): 4 u glavčinu
-      za stek, 6 u spojeve trupa, 1 za klizač A, 1 za klizač B, 4 u rep za noge, 2 u rep za ploču
-      konektora. Pritisni vertikalno, bez uvrtanja.</li>
+      za stek, 6 u spojeve trupa, 1 za klizač A, 1 za klizač B, 2 u rep za ploču konektora.
+      Pritisni vertikalno, bez uvrtanja. Umetak u ASA ide lakše nego u PETG — ne gurati preduboko.</li>
     <li><b>Cevi.</b> Izbuši dve Al cevi 200 mm po šablonu. Provuci ih kroz glavčinu (cev A u kanal
       na +8 mm, cev B na −6 mm), poravnaj i stegni centralnim M3×40 sa nylock navrtkom.</li>
     <li><b>Krakovi.</b> Navuci svaki krak na kraj cevi do glavčine i pričvrsti M3×16 kroz cev
@@ -443,7 +473,8 @@
       pa ploču pričvrsti sa 2× M3×10 iz dna.</li>
     <li><b>Zatvaranje.</b> Gornji trup na glavčinu (3× M3×10), nos na gornji trup (3× M3×10),
       donji trup na glavčinu (3× M3×10). Rep se stavlja bajonetom: nasloni, okreni 25° do upadanja zuba.</li>
-    <li><b>Noge i klizači.</b> 4 TPU noge M3×12 u rep, klizači M3×12 u trup (varijanta 2020 ili DIN).</li>
+    <li><b>Klizači.</b> klizač A i B sa M3×12 u trup (varijanta 2020 ili DIN). Nogu nema —
+      stabilizatori na repu su ujedno i stajni trap, pa se ništa ne montira.</li>
   </ol>
 
   <h2>Podešavanje (Betaflight)</h2>
@@ -467,7 +498,7 @@
   <ol>
     <li>Bez elisa: provera smera motora, kalibracija žiroskopa, domet ELRS-a, OSD, GPS fix.</li>
     <li>Sa elisama, dron vezan za stol: 20 % gasa, slušaj vibracije; proveri da ništa ne rezonuje.</li>
-    <li>Rampa na 60°, lebdenje 2 m, 10 s, pa sletanje na noge. Proveri temperaturu motora rukom.</li>
+    <li>Rampa na 60°, lebdenje 2 m, 10 s, pa sletanje na stabilizatore. Proveri temperaturu motora rukom.</li>
     <li>Rampa na 75–90°, prolaz pravo gore 50 m, pa prelaz u horizontalni let i krug.</li>
     <li>Tek posle toga brzinski prolazi — i uvek u pravcu bez ljudi, sa posmatračem.</li>
   </ol>
@@ -532,23 +563,22 @@
 <script>
 /* ---------- tabele ---------- */
 const PARTS=[
- ["glavcina","1","PETG-CF","30 %","donji čep na ploči","86 g"],
- ["trup_gornji","1","PETG","20 %","uspravno, cev","29 g"],
- ["trup_donji","1","PETG","20 %","uspravno, cev","50 g"],
- ["nos_kamera25 <span class='k'>ili</span> nos_kamera40","1","PETG","20 %","osnovom na ploči","52 g"],
- ["rep","1","PETG","20 %","suknjom na ploči","50 g"],
- ["krak","4","PETG-CF","25 %","motorskom ravni na ploči","4× 38 g"],
- ["noga_tpu","4","TPU 95A","30 %","ravno, na boku","4× 7 g"],
- ["ploca_konektora","1","PETG","60 %","ravno, cep nagore","6 g"],
- ["kapica_porta","1","TPU 95A","40 %","ravno","2 g"],
- ["klizac_A / klizac_B","1+1","PETG","100 %","glavom na ploči","3 g"],
- ["klizac_din_A / klizac_din_B","1+1","PETG","100 %","na boku","9 g"],
- ["sablon_busenje","1","PETG","15 %","ravno","—"],
- ["rampa_zglob","1","PETG","40 %","ravno","—"],
- ["rampa_stopa","1","PETG","40 %","bokom na ploči","—"],
- ["rampa_granicnik","1","PETG","40 %","sedlom uspravno","—"],
- ["rampa_granicnik_din","1","PETG","40 %","kandžama na ploči (brim)","—"],
- ["rampa_kapa_profila","3","PETG","25 %","ravno","—"]
+ ["glavcina","1","ASA","35 %","donji čep na ploči, brim","72 g"],
+ ["trup_gornji","1","ASA","22 %","uspravno, cev","25 g"],
+ ["trup_donji","1","ASA","22 %","uspravno, cev","42 g"],
+ ["nos_kamera25 <span class='k'>ili</span> nos_kamera40","1","ASA","20 %","osnovom na ploči","44 g"],
+ ["rep <span class='k'>+ 4 stabilizatora</span>","1","ASA","20 %","suknjom na ploči, brim 5 mm","59 g"],
+ ["krak","4","ASA","30 %","motorskom ravni na ploči","4× 33 g"],
+ ["ploca_konektora","1","ASA","60 %","ravno, cep nagore","3 g"],
+ ["kapica_porta","1","TPU 95A <span class='k'>ili ASA</span>","40 %","ravno","2 g"],
+ ["klizac_A / klizac_B","1+1","ASA","100 %","glavom na ploči","2 g"],
+ ["klizac_din_A / klizac_din_B","1+1","ASA","100 %","na boku","8 g"],
+ ["sablon_busenje","1","ASA","15 %","ravno, brim","—"],
+ ["rampa_zglob","1","ASA","40 %","ravno","—"],
+ ["rampa_stopa","1","ASA","40 %","bokom na ploči","—"],
+ ["rampa_granicnik","1","ASA","40 %","sedlom uspravno","—"],
+ ["rampa_granicnik_din","1","ASA","40 %","kandžama na ploči (brim)","—"],
+ ["rampa_kapa_profila","3","ASA","25 %","ravno","—"]
 ];
 const BOM=[
  ["pogon","Motor 2207 1950–2150 KV (6S)","DeepSpace Pulsar 2207 2150KV — 18,62 € (drone-fpv-racer) ili Axisflying AE2207 1960KV — 18,90 € (fpv24)","4","128 g"],
@@ -574,14 +604,13 @@ const BOM=[
  ["rampa","M8×60 + nylock, M6×60 + krilna","osa zgloba i blokada ugla","1+1","—"],
  ["zemlja","Balans punjač 6S","ToolKit M6D V3 — 8.500 din (BG); iMax B6 — 2.890 din; HOTA T6 — 39,90 €","1","—"],
  ["zemlja","Daljinski ELRS 2,4 GHz","RadioMaster T8L — 6.500 din (BG)","1","—"],
- ["materijal","PETG 1 kg","Creality Spool-Free 1.599 RSD (Gigatron) ili Polymaker 2.550 RSD (filamenti.rs)","1","—"],
- ["materijal","PETG-CF 1 kg","SUNLU PETG CF — 2.500 din (KP, Novi Sad)","0,5","—"],
- ["materijal","TPU 95A","PolyFlex TPU95 0,75 kg — 3.800 RSD (filamenti.rs)","0,3","—"],
+ ["materijal","ASA siva 1 kg","Nature3D ASA — za ceo dron i rampu","1","—"],
+ ["materijal","TPU 95A <span class='k'>(opciono)</span>","PolyFlex TPU95 0,75 kg — 3.800 RSD (filamenti.rs) — samo kapica porta","0,05","—"],
 ];
 const fill=(id,rows,cls)=>{document.getElementById(id).innerHTML=rows.map(r=>
   "<tr>"+r.map((c,i)=>"<td"+(i>=cls?" class='n'":"")+">"+c+"</td>").join("")+"</tr>").join("");};
 fill("tbParts",PARTS.map(r=>[r[0],r[1],
-  "<span class='tag "+(r[2].includes("CF")?"cf":r[2].includes("TPU")?"tpu":"p")+"'>"+r[2]+"</span>",
+  "<span class='tag "+(r[2].includes("TPU")?"tpu":r[2].includes("ASA")?"cf":"p")+"'>"+r[2]+"</span>",
   r[3],r[4],r[5]]),3);
 fill("tbBom",BOM,3);
 
@@ -607,15 +636,15 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const SCENES=[
-  {id:'dron',    file:'/_blob/e46acc2f8fa892b89e07f0b3dfe198ac', alt:'dron.glb',    label:'dron',      ground:false},
-  {id:'rampa60', file:'/_blob/3a0fca3d1dbc02d97d3d04072228a4fd', alt:'rampa60.glb', label:'rampa 60°', ground:true},
-  {id:'rampa90', file:'/_blob/f338398c9b817939f344cd8c955c837f', alt:'rampa90.glb', label:'rampa 90°', ground:true}
+  {id:'dron',    file:'/_blob/e90d655886dd4ae28ac121f3e1ab2c80', alt:'dron.glb',    label:'dron',      ground:false},
+  {id:'rampa60', file:'/_blob/77d6aad75225efd26355bebb260f2a57', alt:'rampa60.glb', label:'rampa 60°', ground:true},
+  {id:'rampa90', file:'/_blob/26ea9d3c7f89db0a4ab1fc1d0d62b194', alt:'rampa90.glb', label:'rampa 90°', ground:true}
 ];
 const NOTES={
   glavcina:'glavčina — nosi cevi, stek i trup',
   trup_gornji:'gornji trup — elektronika', trup_donji:'donji trup — baterija',
   nos:'nos sa ležištem kamere i GPS-a', rep:'rep — bajonet, levak, izlaz vazduha',
-  krak:'krak sa gondolom motora', noga:'TPU noga', klizac:'klizač za šinu',
+  krak:'krak sa gondolom motora',  klizac:'klizač za šinu',
   ploca_konektora:'repna ploča — XT60 + balans gnezdo',
   xt60_ugradni:'ugradni XT60 (napajanje i punjenje)', gnezdo_balans_xh:'JST-XH balans gnezdo',
   cev:'Al cev 10×10×1 mm', motor:'motor 2207', elisa:'elisa 5″ (potisna)',

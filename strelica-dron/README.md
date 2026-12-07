@@ -30,17 +30,19 @@ proizvođača. To je pravni, a ne tehnički put.
 
 | Veličina | Vrednost |
 |---|---|
-| Dužina (sa nogama) | 355 mm |
+| Dužina (sa stabilizatorima) | 359 mm |
 | Dijagonala motora | 230 mm |
+| Raspon stabilizatora na repu | 140 mm |
 | Prečnik trupa | 72 mm |
 | Raspon preko elisa | 357 mm |
 | Elise | 5″ (127 mm), potisne, trokrake |
-| Masa štampanih delova | 449 g |
-| Poletna masa (6S 1300) | ~950 g |
-| Težište | 146 mm od dna repa |
+| Masa štampanih delova | 378 g (siva ASA) |
+| Poletna masa (6S 1300) | ~877 g |
+| Težište | 151 mm od dna repa |
 | Potisak / masa | ~6 (2207 1950KV, 6S) |
 | Realna brzina u horizontali | 140–165 km/h |
 | Rampa | 2020 profil 800 mm ili DIN šina TS35, uglovi 0/45/60/75/90° |
+| Materijal za štampu | siva ASA (Nature3D) — svi delovi |
 
 Provere su programske (`python cad/strelica.py --check`): sudari delova, zazori elisa prema svim
 delovima i prema rampi, visina elisa iznad tla po uglu rampe, staje li svaki deo na ploču
@@ -53,7 +55,7 @@ delovima i prema rampi, visina elisa iznad tla po uglu rampe, staje li svaki deo
 ```
 strelica-dron/
 ├── cad/strelica.py      parametarski model (sve mere na jednom mestu)
-├── stl/                 20 delova, već okrenutih za štampu
+├── stl/                 19 delova, već okrenutih za štampu
 ├── step/                STEP po delu + sklopovi (dron, dron na rampi 60°)
 ├── slike/               renderi
 ├── pregled/index.html   interaktivni 3D pregled (isti kao link gore)
@@ -78,35 +80,48 @@ Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču konektora), 4 perimetra, 5 gornj
 
 | Deo | Kom | Materijal | Ispuna | Orijentacija | Masa |
 |---|---|---|---|---|---|
-| `glavcina` | 1 | PETG-CF | 30 % | donji čep na ploči | 86 g |
-| `trup_gornji` | 1 | PETG | 20 % | uspravno | 29 g |
-| `trup_donji` | 1 | PETG | 20 % | uspravno | 50 g |
-| `nos_kamera25` ili `nos_kamera40` | 1 | PETG | 20 % | osnovom na ploči | 52 g |
-| `rep` | 1 | PETG | 20 % | suknjom na ploči | 50 g |
-| `krak` | 4 | PETG-CF | 25 % | motorskom ravni na ploči | 4× 38 g |
-| `noga_tpu` | 4 | TPU 95A | 30 % | na boku | 4× 7 g |
-| `ploca_konektora` | 1 | PETG | 60 % | ravno, čep nagore | 6 g |
-| `kapica_porta` | 1 | TPU 95A | 40 % | ravno | 2 g |
-| `klizac_A`, `klizac_B` | 1+1 | PETG | 100 % | glavom na ploči | 3 g |
-| `klizac_din_A`, `klizac_din_B` | 1+1 | PETG | 100 % | na boku | 9 g |
-| `sablon_busenje` | 1 | PETG | 15 % | ravno | — |
-| `rampa_zglob` | 1 | PETG | 40 % | ravno | — |
-| `rampa_stopa` | 1 | PETG | 40 % | bokom na ploči | — |
-| `rampa_granicnik` | 1 | PETG | 40 % | sedlom uspravno | — |
-| `rampa_granicnik_din` | 1 | PETG | 40 % | kandžama na ploči, **sa brim-om** | — |
-| `rampa_kapa_profila` | 3 | PETG | 25 % | ravno | — |
+| `glavcina` | 1 | ASA | 35 % | donji čep na ploči, brim | 72 g |
+| `trup_gornji` | 1 | ASA | 22 % | uspravno | 25 g |
+| `trup_donji` | 1 | ASA | 22 % | uspravno | 42 g |
+| `nos_kamera25` ili `nos_kamera40` | 1 | ASA | 20 % | osnovom na ploči | 44 g |
+| `rep` (sa 4 stabilizatora) | 1 | ASA | 20 % | suknjom na ploči, **brim 5 mm** | 59 g |
+| `krak` | 4 | ASA | 30 % | motorskom ravni na ploči | 4× 33 g |
+| `ploca_konektora` | 1 | ASA | 60 % | ravno, čep nagore | 3 g |
+| `kapica_porta` | 1 | TPU 95A ili ASA | 40 % | ravno | 2 g |
+| `klizac_A`, `klizac_B` | 1+1 | ASA | 100 % | glavom na ploči | 2 g |
+| `klizac_din_A`, `klizac_din_B` | 1+1 | ASA | 100 % | na boku | 8 g |
+| `sablon_busenje` | 1 | ASA | 15 % | ravno, brim | — |
+| `rampa_zglob` | 1 | ASA | 40 % | ravno | — |
+| `rampa_stopa` | 1 | ASA | 40 % | bokom na ploči | — |
+| `rampa_granicnik` | 1 | ASA | 40 % | sedlom uspravno | — |
+| `rampa_granicnik_din` | 1 | ASA | 40 % | kandžama na ploči, **sa brim-om** | — |
+| `rampa_kapa_profila` | 3 | ASA | 25 % | ravno | — |
 
 Štampaju se **ili** klizači za 2020 **ili** klizači za DIN šinu (isti M3 umetak u trupu), i
 odgovarajući graničnik.
 
 | Materijal | Dizna | Ploča | Napomena |
 |---|---|---|---|
-| PETG | 235–245 °C | 80 °C | hlađenje 40–60 % |
-| PETG-CF | 250–260 °C | 80 °C | **otvrdnuta dizna obavezna** |
-| TPU 95A | 225–235 °C | 50 °C | 20 mm/s, retrakcija ~1 mm |
+| ASA (siva, Nature3D) | 250–260 °C | 100–110 °C | hlađenje 0–20 %, brzina 40–50 mm/s |
+| ASA — prvi sloj | 260 °C | 110 °C | hlađenje 0 %, 20 mm/s, protok 105 % |
+| TPU 95A (opciono) | 225–235 °C | 50 °C | samo `kapica_porta`; može i iz ASA |
 
-**PLA ne koristiti** — na suncu u autu se deformiše. ASA/PA-CF bi bio bolji materijal, ali Q2C
-nema grejanu komoru pa bi se veliki delovi uvijali; PETG-CF je najbolji kompromis.
+### ASA na Q2C — šta mora
+
+Q2C ima **zatvoreno kućište, ali bez grejača komore** (ploča do 120 °C, dizna do 370 °C, ASA je na
+spisku podržanih materijala). ASA se uvija ako komora nije topla, pa:
+
+* vrata i gornji poklopac **zatvoreni celo vreme**, i bar 15 min pre štampe grej ploču na 110 °C
+  da se komora zasiti toplotom;
+* hlađenje **0 % na prvom sloju, 10–20 % posle** — više od toga odvaja slojeve;
+* **brim 5 mm** na svim delovima širim od 80 mm: `rep` (101×101 mm sa stabilizatorima),
+  `glavcina`, `sablon_busenje` (203 mm);
+* ploču obrisati izopropanolom; po potrebi tanak sloj lepka u stiku;
+* štampač dalje od vrata, prozora i promaje — jedan nalet hladnog vazduha odlepi ugao.
+
+ASA je UV-postojana i ne omekšava u vrelom autu (Tg ~105 °C), pa je za letelicu koja stoji na suncu
+bolja od PETG-a. **PLA ne koristiti.** Ventilacija: ASA ispušta stiren — štampati u prozračenoj
+prostoriji ili sa filterom.
 
 ---
 
@@ -196,10 +211,8 @@ Cene su viđene 7. 12. 2026. i menjaju se. „EU" znači dostava u Srbiju uz car
 | Punjač jeftinije | iMax B6, Beograd | 2.890 din | [KP](https://www.kupujemprodajem.com/sport-i-razonoda/r-c-uredjaji-i-modelarstvo/imax-b6-pametni-punjac-baterija-lion-lipo-life-pb-nicd-nimh/oglas/170016961) |
 | Daljinski | RadioMaster T8L, Beograd | 6.500 din | [KP](https://www.kupujemprodajem.com/sport-i-razonoda/dronovi-oprema-i-delovi/fpv-kontroler-dzojstik-dron-radio-master-t8l-radiomaster/oglas/172462529) |
 | Baterija 6S 1300 | SUNPADOW 120C, Kruševac | 60 € | [KP](https://www.kupujemprodajem.com/sport-i-razonoda/r-c-uredjaji-i-modelarstvo/sunpadow-6s-lipo-battery-22-2v-120c-1300mah/oglas/194460765) |
-| PETG 1 kg | Creality Spool-Free, Gigatron | 1.599 RSD | [gigatron](https://www.gigatron.rs/proizvod/creality-cr-petg-green-6977905742431) |
-| PETG 1 kg (bolji) | Polymaker, filamenti.rs | 2.550 RSD | [filamenti.rs](https://filamenti.rs/product/polymaker-petg-black/) |
-| TPU 95A 0,75 kg | PolyFlex TPU95, filamenti.rs | 3.800 RSD | [filamenti.rs](https://filamenti.rs/product/polyflex-tpu95-black-075kg/) |
-| PETG-CF 1 kg | SUNLU PETG CF, Novi Sad | 2.500 din | [KP](https://www.kupujemprodajem.com/kompjuteri-desktop/3d-stampaci-filamenti/sunlu-petg-cf-black-1kg-1-75mm/oglas/195498538) |
+| **ASA siva 1 kg** | Nature3D — ceo dron i rampa | — | domaći proizvođač filamenta |
+| TPU 95A 0,75 kg (opciono) | PolyFlex TPU95, filamenti.rs | 3.800 RSD | [filamenti.rs](https://filamenti.rs/product/polyflex-tpu95-black-075kg/) |
 | 2020 V-slot profil | Užice | 1.180 din | [KP](https://www.kupujemprodajem.com/industrijska-oprema/cnc-masine-delovi-i-oprema/v-slot-aluminijumski-profil-2020-crni/oglas/150493570) |
 | T-matica M5 za 2020 | Beograd | 15–25 din/kom | [KP](https://www.kupujemprodajem.com/kompjuteri-desktop/3d-stampaci-i-skeneri-delovi-i-oprema/zakretna-matica-za-aluminijumske-2020-profile/oglas/121756327) |
 | M3 mesingani umetak | Beograd / Novi Sad | 25 din/kom | [KP](https://www.kupujemprodajem.com/kompjuteri-desktop/3d-stampaci-i-skeneri-delovi-i-oprema/mesingani-umetak-utisna-matica-m3-m4-m5-6-10mm-mlt/oglas/151105953) |
@@ -225,6 +238,37 @@ Cene su viđene 7. 12. 2026. i menjaju se. „EU" znači dostava u Srbiju uz car
 
 ---
 
+## Stabilizatori na repu
+
+Na repu su **četiri peraja** raspona 140 mm i debljine 2,6 mm. Štampaju se **u komadu sa repom** —
+nema vijaka, umetaka ni spoja koji puca pri grubom sletanju. Zadnja ivica svakog peraja je ujedno
+oslonac pri sletanju, pa posebnih nogu nema.
+
+| Veličina | Bočna površina | Centar pritiska | Rezerva stabilnosti |
+|---|---|---|---|
+| bez stabilizatora | 276 cm² | 26 mm **ispred** težišta | −0,36 kalibra — nestabilno |
+| **r = 70 mm (ugrađeno)** | 326 cm² | 2 mm ispred | ≈ 0, neutralno |
+| r = 80 mm (raspon 160) | 337 cm² | 3 mm iza | +0,04 kalibra |
+| r = 90 mm (raspon 180) | 350 cm² | 8 mm iza | +0,11 kalibra |
+
+Procena je po bočnoj projekciji (Barrowman-ov pristup za male napadne uglove): nos, trup, rep,
+krakovi i peraja, svaki sa svojom površinom i težištem, pa težinski prosek = centar pritiska.
+Rezerva je rastojanje CP−CG izraženo u kalibrima (1 kalibar = 72 mm, prečnik trupa).
+
+**Pošteno o tome.** Ovo nije raketa i neće biti: trup je dugačak svega 4,9 kalibara, pa bi za pravu
+strelastu stabilnost (0,5–1 kalibar rezerve) bila potrebna 2–3 puta veća peraja. Takav rep bi se
+opirao komandi i hvatao udare vetra u lebdenju — za letelicu kojom se upravlja žiroskopom to je
+mana, ne vrlina. Cilj je zato **neutralno**: peraja ubijaju nasumično okretanje u brzom horizontalnom
+letu i pri obaranju nosa, a stabilnost u lebdenju drži FC. Ako hoćeš veću rezervu, promeni
+`FIN_R_TIP` u `cad/strelica.py` na 80 ili 90 — sve ostalo (masa, težište, provera sudara sa rampom,
+staje li rep na ploču štampača) preračuna se samo.
+
+**Ovo nisu krila.** Peraja ne prave uzgon i ne produžavaju dolet. Pravi let na krilu bio bi druga
+letelica — tail-sitter avion sa dva krila raspona ~700 mm, elevonima, dva servo-a i INAV/ArduPilot
+umesto Betaflight-a. Glavčina i cevi bi mogle ostati iste; to je zaseban projekat.
+
+---
+
 ## Elektrika: konektor i punjenje na dnu
 
 Repna ploča na dnu drona nosi dva gnezda, pa se dron **puni i proverava zatvoren**, dok stoji na
@@ -241,7 +285,7 @@ baterija 6S ─ XT60 (unutra) ─ kondenzator 1000 µF/35 V ─ 4-u-1 ESC ─ 4�
 * **JST-XH gnezdo** je balans vod svih ćelija.
 * **Unutrašnji XT60** između baterije i ESC-a je ujedno rastavljač za transport — izvuče se kad
   se skine rep i dron je mrtav.
-* **`kapica_porta`** (TPU) zatvara XT60 port u letu, zbog prašine i vode.
+* **`kapica_porta`** (TPU ili ASA) zatvara XT60 port u letu, zbog prašine i vode.
 
 > **Pažnja:** dok je unutrašnji XT60 spojen, port na dnu je pod naponom (kontakti su utonuli,
 > ali su živi). Elise skidaj pre svakog rada na dronu. LiPo nikad ne puni bez nadzora.
@@ -257,7 +301,8 @@ FC/ESC steka i izlazi kroz repni otvor ⌀40 mm pored ploče konektora (izlaz ~2
 ## Montaža
 
 1. **Umetci.** Lemilicom na 230 °C utisni M3 mesingane umetke u rupe ⌀4,0 mm: 4 u glavčinu (stek),
-   6 u spojeve trupa, 1 za klizač A, 1 za klizač B, 4 u rep (noge), 2 u rep (ploča konektora).
+   6 u spojeve trupa, 1 za klizač A, 1 za klizač B, 2 u rep (ploča konektora). ASA prima umetak
+   lakše od PETG-a — grej lemilicu na 220 °C i ne guraj preduboko.
 2. **Cevi.** Dve Al cevi 10×10×1 mm, dužine 200 mm, izbuši po šablonu `sablon_busenje`
    (⌀3,2 mm: jedna na sredini, dve na ±46 mm). Buši sporo, cev stegnuta u stegi.
 3. **Glavčina.** Provuci cev A kroz kanal na +8 mm, cev B kroz kanal na −6 mm, stegni centralnim
@@ -271,8 +316,8 @@ FC/ESC steka i izlazi kroz repni otvor ⌀40 mm pored ploče konektora (izlaz ~2
    pričvrsti sa 2× M3×10 iz dna.
 7. **Zatvaranje.** Gornji trup na glavčinu (3× M3×10), nos na gornji trup (3× M3×10), donji trup
    na glavčinu (3× M3×10). Rep ide bajonetom: nasloni i okreni 25° dok zub ne upadne.
-8. **Noge i klizači.** 4 TPU noge M3×12 u rep; klizači M3×12 u trup — `klizac_A/B` za 2020 ili
-   `klizac_din_A/B` za DIN šinu.
+8. **Klizači.** M3×12 u trup — `klizac_A/B` za 2020 ili `klizac_din_A/B` za DIN šinu.
+   Nogu nema: stabilizatori na repu su štampani u komadu sa repom i oni nose dron pri sletanju.
 
 Baterija: paket do **45×38 mm** poprečno (dijagonala ≤ 64 mm) i do **95 mm** dužine. Pena 3 mm
 ispod i iznad drži paket i daje pritisak koji blokira bajonet repa.
@@ -338,7 +383,7 @@ MAVLink-a radi i sa VVTECH zemaljskom stanicom.
 
 1. Bez elisa: smer motora, kalibracija žiroskopa, domet ELRS-a, OSD, GPS fix.
 2. Sa elisama, dron vezan: 20 % gasa, slušaj vibracije.
-3. Rampa 60°, lebdenje 2 m / 10 s, sletanje na noge, proveri temperaturu motora.
+3. Rampa 60°, lebdenje 2 m / 10 s, sletanje na stabilizatore, proveri temperaturu motora.
 4. Rampa 75–90°, prolaz pravo gore 50 m, pa horizontalni let i krug.
 5. Tek onda brzinski prolazi — u pravcu bez ljudi, sa posmatračem.
 
@@ -347,7 +392,7 @@ MAVLink-a radi i sa VVTECH zemaljskom stanicom.
 ## Pravila u Srbiji
 
 * **Do 28. 2. 2027.** važi Pravilnik o bespilotnim vazduhoplovima (Sl. glasnik RS 1/2020). Dron od
-  ~950 g je klasa 2 (500 g – 5 kg): upis u evidenciju Direktorata civilnog vazduhoplovstva,
+  ~877 g je klasa 2 (500 g – 5 kg): upis u evidenciju Direktorata civilnog vazduhoplovstva,
   osiguranje i odobrenje leta za većinu scenarija.
 * **Od 1. 3. 2027.** primenjuju se pravila usklađena sa EU 2019/947: registracija operatora,
   online obuka i ispit A1/A3, oznaka operatora na dronu. Ovaj dron bez prepravki spada u **A3** —
@@ -355,8 +400,9 @@ MAVLink-a radi i sa VVTECH zemaljskom stanicom.
 * **Visina** do 120 m, u vidnom polju, dalje od aerodroma, nikad nad skupom ljudi.
 * **RATEL:** 5,8 GHz video do **25 mW EIRP**; 2,4 GHz do 10 mW (do 100 mW uz prijavu). Predajnici
   od 600 mW–1,6 W koji se prodaju za FPV **nisu** dozvoljeni — drži izlaz na 25 mW u OSD-u.
-* Ako ti treba ispod 900 g (klasa C1 po EU pravilima): karbonske cevi 10×10 umesto aluminijumskih
-  (−19 g), ispuna krakova 18 % (−16 g) i 4S paket.
+* Poletna masa od ~877 g je **ispod 900 g**, pa dron po EU pravilima spada u klasu C1. Rezerva je
+  mala: svaka dodata kamera ili veći paket je vraća preko granice. Karbonske cevi 10×10 umesto
+  aluminijumskih skidaju još 19 g, ispuna krakova 18 % još 16 g.
 
 Pravila se menjaju — pre leta proveri aktuelni tekst na sajtu CAD-a i RATEL-a. Ovo je sažetak za
 orijentaciju, ne pravni savet.
@@ -376,9 +422,12 @@ Sve mere su parametri na vrhu `cad/strelica.py`:
 | `CAM_TAUS` | uglovi nagiba kamere (štampaju se dve varijante nosa) |
 | `BATT`, `BATT_Z0` | gabarit i položaj baterije |
 | `TUBE`, `TUBE_LEN` | presek i dužina Al cevi |
+| `FIN_R_TIP`, `FIN_T` | raspon i debljina stabilizatora na repu |
+| `FIN_Z0`, `FIN_Z1` | gde peraje počinje i gde se oslanja pri sletanju |
 | `RAIL_LEN`, `LOCK_ANGLES` | dužina šine i uglovi rampe |
 | `DIN_W`, `DIN_DEPTH` | geometrija DIN šine (35×7,5 ili 35×15) |
 | `PRINTER` | radni prostor štampača za proveru |
 
 Posle izmene pokreni `python strelica.py --check` — ako su `sudari_dron` prazni i svi delovi
-`staje: true`, model je i dalje ispravan.
+`staje: true`, model je i dalje ispravan. Izveštaj sadrži i `stabilnost`: centar pritiska i rezervu
+sa perajima i bez njih, pa se efekat svake promene `FIN_*` odmah vidi u brojkama.
