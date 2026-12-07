@@ -36,14 +36,17 @@ SCREW_ANG = (0.0, 120.0, 240.0)   # uglovi radijalnih M3 zavrtanja na spojevima
 HUB_R = 36.0              # glavcina u ravni sa trupom (bez stepenice u struji)
 HUB_Z0, HUB_Z1 = -30.0, 20.0
 
-TUBE = 10.0               # Al kvadratna cev 10 x 10 x 1 mm
-TUBE_WALL = 1.0
-TUBE_CH = 10.3            # kanal za cev u stampanim delovima
-TUBE_LEN = 200.0          # duzina svake od dve cevi
-ZA, ZB = 8.0, -6.0        # visine osa cevi A (45/225 st.) i B (135/315 st.)
-ANG_A, ANG_B = 45.0, 135.0
-BR_WALL = 2.5
-BR_H = TUBE_CH / 2 + BR_WALL      # 7.65 polu-visina "mosta" u glavcini
+ARM_ANG = (45.0, 135.0, 225.0, 315.0)   # sva cetiri kraka u ISTOJ ravni (w = 0)
+# Nema vise Al cevi: krak je nosac. U glavcini su cetiri radijalna lezista
+# ("sockets") u koja ulazi stampani cep (tenon) kraka, pa se zakljucava
+# sa dva M3 odozdo u mesingane umetke u cepu.
+SOCK_W = 24.0             # visina lezista (duz w = ose trupa)
+SOCK_V = 9.4              # sirina lezista (tangencijalno)
+SOCK_R0 = 14.0            # unutrasnji kraj lezista
+SOCK_CLR = 0.15           # zazor po strani
+TEN_BOLT_R = (22.0, 32.0) # dva M3 kroz dno glavcine u cep kraka
+SPOKE_V = 10.0            # polu-sirina pune radijalne grede u glavcini
+BR_H = SOCK_W / 2 + 2.5   # polu-visina grede
 
 STACK = 30.5              # raspored rupa FC/ESC (30.5 x 30.5 M3)
 INS_D = 4.0               # rupa za M3 mesingani umetak (spoljni precnik umetka 4.5-4.6)
@@ -55,18 +58,23 @@ NAC_R = 16.0              # poluprecnik gondole motora
 NAC_W0 = -24.0            # motorska ravan gondole (u odnosu na osu cevi)
 NAC_W1 = -6.0             # kraj valjka gondole (duza, vitkija kapa napred)
 NAC_TIP = 24.0            # vrh kape gondole
+SOCK_Z0 = NAC_W0 + 4.0    # -20.0 dno lezista kraka (4 mm police nosi glave M3)
+SOCK_Z1 = SOCK_Z0 + SOCK_W
 # presek kraka: simetrican profil, raspored debljine NACA 4-cifrenog niza,
 # max debljina na 30 % tetive, tetiva lezi duz ose leta (w)
 FAIR_C = 42.0             # tetiva preseka kraka
-FAIR_T = 13.6             # max debljina (kanal za cev 10.3 + zidovi)
+FAIR_T = 13.6             # max debljina
 FAIR_TE_T = 1.4           # debljina izlazne ivice (dva zida)
-FAIR_LE = 13.0            # napadna ivica u lokalnom w (max debljina pada blizu w = 0)
-ROOT_C_K = 1.30           # tetiva u korenu / tetiva (korensko zaobljenje uz trup)
+# izlazna ivica lezi TACNO u motorskoj ravni (w = NAC_W0): tako krak stoji
+# izlaznom ivicom na podlozi i stampa se bez ijedne podrske
+FAIR_LE = FAIR_C + NAC_W0         # 18.0 napadna ivica u lokalnom w
+ARM_RIB_T = 1.2           # rebra u kraku
+ARM_RIB_N = 7             # broj rebara po kraku
 WIRE_V = 3.6              # polu-sirina kanala za kablove motora
-WIRE_W = (-15.0, -5.0)    # kanal za kablove (iza cevi)
-FLARE_T = 20.0            # debljina kraka uz trup (za zavrtanj M3)
+WIRE_W = (-21.0, -11.0)   # kanal za kablove (uz izlaznu ivicu)
+ROOT_C_K = 1.22           # tetiva u korenu / tetiva (korensko zaobljenje uz trup)
+FLARE_T = 19.0            # debljina kraka uz trup
 FLARE_U1 = 50.0
-ROOT_BOLT_U = 46.0        # polozaj M3 zavrtnja koji drzi krak na cevi
 WIRE_EXIT_U = (94.0, 100.5)
 
 MOTOR_D, MOTOR_H = 28.0, 19.5     # model motora 2207 (samo za sklop i proveru)
@@ -88,8 +96,8 @@ CAM_TAUS = (25.0, 40.0)   # nagib kamere od ose trupa ka +X (dve varijante nosa)
 
 USB_ANG, USB_Z = 270.0, 38.0      # otvor za USB kontrolera leta (prilagodi svom FC)
 VENT_Z = 47.0
-SMA_Z = 72.0              # rupa za SMA antenu VTX-a (na -X)
-SMA_SWEEP = 55.0          # nagib rupe unazad: antena lezi niz trup, a ne popreko
+ANT_Z = 66.0              # osa unutrasnje antene 5.8 GHz (na -X)
+SMA_Z = ANT_Z             # zadrzano ime za budzet otpora (antena je unutra)
 
 LS_Z0 = -145.0            # donji kraj donjeg dela trupa
 BAND_H, BAND_W = 14.0, 4.9        # ojacani pojas za bajonet (nosi i lezaj suknje)
@@ -115,6 +123,41 @@ FIN_Z0 = -131.0           # pocetak napadne ivice (na suknji repa)
 FIN_Z_KNEE = -184.0       # gde napadna ivica stize do vrha
 FIN_Z1 = -209.0           # izlazna ivica (i tacka oslonca pri sletanju)
 FIN_R_IN = 24.0           # unutrasnji kraj izlazne ivice
+
+# ---- KRILA (varijanta "Strelica-K": tailsitter sa nosecim krilom) -----------
+# U krstarenju trup lezi vodoravno, +Z je napred, nosenje ide ka -X (trbuh +X
+# je dole), raspon duz +-Y. Krilo prolazi izmedju diskova elisa: diskovi su
+# centrirani na 45 st., pa im je najmanje |x| = 81.3 - 63.5 = 17.8 mm.
+WING = True               # False = samo stabilizatori (varijanta "Strelica-Q")
+WING_B = 500.0            # ukupan raspon
+WING_C = 90.0             # tetiva (pravougaono krilo)
+WING_LE = -38.0           # napadna ivica u z drona
+WING_T = 0.12             # relativna debljina
+WING_CAMB = 0.035         # relativno nadvisenje (ravno dno: stampa bez podrske)
+WING_WALL = 1.2
+WING_SPAR_XC = 0.20       # ramenjaca na 20 % tetive
+WING_SPAR_H = 11.0        # visina kanala ramenjace (duz z)
+WING_SPAR_V = 7.0         # debljina ramenjace (duz x)
+WING_SPAR_IN = 46.0       # koliko ramenjaca ulazi u trup (preko ose: 2 x 46 > 72)
+WING_RIB_N = 9
+WING_ROOT = 36.0          # koren krila na povrsini trupa
+ELEV_C = 0.26             # dubina elevona (deo tetive)
+ELEV_Y = (118.0, 246.0)   # raspon elevona po |y|
+ELEV_GAP = 0.6
+SERVO = (23.2, 12.2, 22.8)        # SG90/MG90S kutija (duz y, x, z)
+SERVO_Y = 104.0           # osa servo kutije po |y|
+
+# ---- ANTENE: sve unutra, nista ne izlazi u struju ---------------------------
+GNSS_P = 28.0             # keramicki aktivni patch 28 x 28 x 7.2 (u.FL)
+GNSS_P_T = 7.2
+GNSS_GND = 42.0           # strana bakarne mase pod patchem (vise ne ulazi u trup fi 72)
+GNSS_TILT = 50.0          # nagib lezista od ose trupa ka -X
+ANT58_LAM = 51.69         # talasna duzina na 5.8 GHz (mm)
+ANT24_LAM = 124.9         # talasna duzina na 2.4 GHz (mm)
+ANT_WIRE = 0.8            # zica 0.5 mm2 -> precnik 0.8 mm
+JIG_PETALS = 3            # trolisna ("cloverleaf") antena
+PCB_ANT = (40.0, 10.0, 1.0)       # flat PCB antena 2.4 GHz sa u.FL
+PCB_Z = 54.0              # visina lezista flat antena (iznad cepa glavcine)
 
 # repna ploca sa konektorima (donja strana drona)
 PLATE_W = 26.0            # sirina ploce (duz X drona)
@@ -252,41 +295,41 @@ def cone_r(z):
 # DELOVI DRONA (stampani)
 # ----------------------------------------------------------------------------
 def hub():
-    """Glavcina: nosi obe Al cevi, FC/ESC stek i oba dela trupa."""
+    """Glavcina: cetiri lezista krakova u istoj ravni, FC/ESC stek, oba dela trupa.
+    Bez Al cevi - sav moment krakova prenose puna radijalna greda i dva M3."""
     prof = [(SPIG_RI, HUB_Z0 - SPIG_L), (SPIG_RO, HUB_Z0 - SPIG_L), (SPIG_RO, HUB_Z0),
             (HUB_R, HUB_Z0), (HUB_R, HUB_Z1), (SPIG_RO, HUB_Z1), (SPIG_RO, HUB_Z1 + SPIG_L),
             (SPIG_RI, HUB_Z1 + SPIG_L)]
     body = revolve_rz(prof)
-    # mostovi preko unutrasnjosti, sa V-dnom (stampa bez podrske)
-    c, flat = TUBE_CH / 2, 3.15
-    for ang, zt in ((ANG_A, ZA), (ANG_B, ZB)):
-        pr = [(-BR_H, BR_H), (BR_H, BR_H), (BR_H, -c), (flat, -(c + BR_H - flat)),
-              (-flat, -(c + BR_H - flat)), (-BR_H, -c)]
-        beam = wp("YZ", (-(SPIG_RI + 3), 0, zt)).polyline(pr).close().extrude(2 * (SPIG_RI + 3))
-        body = body.union(rot_z(beam, ang))
-    # stubici za FC/ESC stek (izlaze iz mostova)
+    # cetiri pune radijalne grede (nose lezista krakova) + centralni disk
+    zb0, zb1 = SOCK_Z0 - 4.0, SOCK_Z1 + 4.0
+    zbm = (zb0 + zb1) / 2
+    body = body.union(cyl_z(SOCK_R0 + 4.0, zb0, zb1))
+    for ang in ARM_ANG:
+        body = body.union(radial_box(ang, zbm, 2 * SPOKE_V, zb1 - zb0, 0, HUB_R)
+                          .intersect(cyl_z(HUB_R, zb0, zb1)))
+    for ang in (0.0, 90.0, 180.0, 270.0):       # rebra izmedju greda (uvijanje)
+        body = body.union(radial_box(ang, zbm, 5.0, zb1 - zb0, 0, SPIG_RI))
+    # stubici za FC/ESC stek
     for sx in (-1, 1):
         for sy in (-1, 1):
-            x, y = sx * STACK / 2, sy * STACK / 2
-            a = math.degrees(math.atan2(y, x)) % 180.0
-            zt = ZA if abs(a - ANG_A) < 1 else ZB
-            body = body.union(cyl_z(4.0, zt + BR_H - 0.5, HUB_Z1, x, y))
+            body = body.union(cyl_z(4.0, zb1 - 0.5, HUB_Z1, sx * STACK / 2, sy * STACK / 2))
     # ojacanja za umetke na cepovima
     for a in SCREW_ANG:
         body = body.union(boss_gusset(a, HUB_Z1 + SPIG_L / 2, SPIG_RI, 4.0))
         body = body.union(rot_z(box(SPIG_RI - 4.0, SPIG_RI + 0.5, -4, 4, HUB_Z0 - SPIG_L,
                                     HUB_Z0 - SPIG_L / 2 + 4), a))
     body = body.union(boss_gusset(0, BTN_A_Z, SPIG_RI, 3.0, 4.5, 4.5))
-    # kanali za cevi
-    for ang, zt in ((ANG_A, ZA), (ANG_B, ZB)):
-        body = body.cut(rot_z(wp("YZ", (-60, 0, zt)).rect(TUBE_CH, TUBE_CH).extrude(120), ang))
-    # otvori za kablove motora (u nivou kanala u kraku)
-    for ang, zt in ((45, ZA), (225, ZA), (135, ZB), (315, ZB)):
-        zc = zt + (WIRE_W[0] + WIRE_W[1]) / 2
-        body = body.cut(radial_box(ang, zc, 2 * WIRE_V, WIRE_W[1] - WIRE_W[0],
-                                   SPIG_RI - 3, HUB_R + 1))
-    # centralni zavrtanj M3 kroz obe cevi
-    body = body.cut(cyl_z(1.65, ZB - BR_H - 5, ZA + BR_H + 1))
+    # lezista krakova (kablovi motora izlaze kroz suplji cep, pa nema bocnih proreza)
+    for ang in ARM_ANG:
+        body = body.cut(radial_box(ang, (SOCK_Z0 + SOCK_Z1) / 2,
+                                   SOCK_V + 2 * SOCK_CLR, SOCK_W + 2 * SOCK_CLR,
+                                   SOCK_R0, HUB_R + 1))
+    # dva M3 odozdo u mesingane umetke u cepu kraka
+    for ang in ARM_ANG:
+        for rb in TEN_BOLT_R:
+            body = body.cut(rot_z(cyl_z(1.75, zb0 - 1, zb1 + 1, rb, 0), ang))
+            body = body.cut(rot_z(cyl_z(3.3, zb0 - 1, zb0 + 2.4, rb, 0), ang))
     # umetci: stek, spojevi, klizac A
     for sx in (-1, 1):
         for sy in (-1, 1):
@@ -302,14 +345,18 @@ def upper_shell():
     """Gornji deo trupa (elektronika)."""
     z0, z1 = HUB_Z1, NOSE_Z0
     s = ring_z(R, R - WALL, z0, z1)
-    s = s.union(radial_cyl(180, SMA_Z, 20, R - WALL - 3.2, R - 0.5))
+    # nema vise SMA rupe: antena 5.8 GHz je unutra (ASA je prozirna za RF)
+    for sgn in (-1, 1):                    # umetci za nosac antene
+        s = s.union(boss_gusset(180, ANT_Z + sgn * 10.0, R - WALL, 3.4, 4.5, 4.5))
+        s = s.cut(radial_cyl(180, ANT_Z + sgn * 10.0, INS_D, R - INS_L, R + 1))
+    for a in (60.0, 300.0):                # ravna lezista za flat PCB antene 2.4 GHz
+        s = s.union(radial_box(a, PCB_Z, 14.0, 46.0, R - WALL - 1.6, R - WALL + 0.1))
     for zz in (z0 + SPIG_L / 2, z1 - SPIG_L / 2):
         for a in SCREW_ANG:
             s = s.cut(radial_cyl(a, zz, 3.4, R - WALL - 1, R + 1))
     s = s.cut(radial_slot(USB_ANG, USB_Z, 13, 7, R - WALL - 2, R + 1))
     for a in (30, 330, 150, 210):          # ulaz vazduha na +X, izlaz na -X
         s = s.cut(radial_slot(a, VENT_Z, 16, 3.5, R - WALL - 2, R + 1, axial=True))
-    s = s.cut(swept_cyl(180, SMA_Z, 6.6, R - WALL - 4, R + 1, SMA_SWEEP))
     return s
 
 
@@ -325,6 +372,12 @@ def lower_shell():
     for a, w in LUGS:
         s = s.union(sector_rz(lug, a, w))
     s = s.union(boss_gusset(0, BTN_B_Z, R - WALL, 4.6, 5.0, 5.0))
+    if WING:
+        # prolaz za ramenjacu krila: ojacan okvir, iznad gornje ivice baterije
+        s = s.union(box(SP_X0 - 3.0, SP_X1 + 3.0, -R, R, SP_Z0 - 3.0, SP_Z1 + 3.0)
+                    .intersect(ring_z(R - 0.01, R - 4.6, SP_Z0 - 3.5, SP_Z1 + 3.5)))
+        s = s.union(ring_z(R - WALL, R - WALL - 1.6, SP_Z0 - 3.0, SP_Z1 + 3.0))
+        s = s.cut(box(SP_X0 - 0.2, SP_X1 + 0.2, -R - 1, R + 1, SP_Z0 - 0.2, SP_Z1 + 0.2))
     for a in SCREW_ANG:
         s = s.cut(radial_cyl(a, z1 - SPIG_L / 2, 3.4, R - WALL - 1, R + 1))
     s = s.cut(radial_cyl(0, BTN_B_Z, INS_D, R - INS_L, R + 1))
@@ -462,12 +515,156 @@ def naca_yt(xc):
             + 0.2843 * xc ** 3 - 0.1036 * xc ** 4)
 
 
-def fairing_profile(t=None, c=None, n=32):
+# ----------------------------------------------------------------------------
+# KRILO (varijanta "Strelica-K")
+# ----------------------------------------------------------------------------
+Z_SPAR = WING_LE - WING_SPAR_XC * WING_C      # -57 osa ramenjace u z drona
+SP_X0, SP_X1 = -WING_SPAR_V - WING_WALL, -WING_WALL
+SP_Z0, SP_Z1 = Z_SPAR - WING_SPAR_H / 2, Z_SPAR + WING_SPAR_H / 2
+SPAR_Y = 90.0                                 # polu-duzina prolazne ramenjace
+WING_Y0 = 26.0                                # krilo zalazi na trup (sedlo)
+WING_TIP = WING_B / 2
+WING_BOLT_Y = (48.0, 78.0)
+HINGE_Z = WING_LE - (1.0 - ELEV_C) * WING_C   # osa obrtanja elevona
+HINGE_Y = (ELEV_Y[0] + 6.0, (ELEV_Y[0] + ELEV_Y[1]) / 2, ELEV_Y[1] - 6.0)
+HORN_Y = ELEV_Y[0] + 16.0         # rog elevona - izmedju dve usice
+BLIS_X = 6.0              # koliko blister (kapak servo lezista) izlazi iz trbuha
+COV_T = 1.3               # prirubnica kapka, ulazi u upust u trbuhu krila
+SERVO_X0 = -9.2           # unutrasnja strana servo kutije (ostavlja 1.6 mm opne)
+COV_Y = (SERVO_Y - 5.0, SERVO_Y + SERVO[0] + 5.0)
+COV_HZ = SERVO[2] / 2 + 7.0
+COV_RIM = 5.5             # prirubnica kapka oko kupole
+COV_SCREW = 3.0           # polozaj dva vijka kapka, od ivice kupole
+
+
+def wing_section(c=None, n=28, th=None, le=None, x0=0.0):
+    """Presek krila (x, z): RAVNO DNO na x = x0 (stampa bez podrske), nadvisena
+    gornjaka ka -x. Nosenje u krstarenju ide ka -X, trbuh (+X) je dole."""
+    c = WING_C if c is None else c
+    th = WING_T * WING_C if th is None else th
+    le = WING_LE if le is None else le
+    xs = [0.5 * (1.0 - math.cos(math.pi * i / n)) for i in range(n + 1)]
+    return [(x0 - 10.0 * th * naca_yt(s), le - s * c) for s in xs]
+
+
+def wing_half():
+    """Polovina krila za +Y (druga je ogledalo). Jedan deo, bez podrske:
+    ravno dno lezi na podlozi, gornjaka je kupola najveceg nagiba ~20 st."""
+    sec = wing_section()
+    tip = wing_section(c=WING_C * 0.88, le=WING_LE - 0.055 * WING_C,
+                       th=WING_T * WING_C * 0.50)
+    body = (wp("XZ", (0, WING_TIP, 0)).polyline(tip).close()
+            .workplane(offset=18.0).polyline(sec).close().loft(ruled=True))
+    body = body.union(wp("XZ", (0, WING_TIP - 18.0, 0)).polyline(sec).close()
+                      .extrude(WING_TIP - 18.0 - WING_Y0))
+    sy, sx, sz = SERVO
+    # supljina: dva zida + rebra
+    cav = wing_section(c=WING_C - 4 * WING_WALL, le=WING_LE - 2 * WING_WALL,
+                       th=WING_T * WING_C - 2 * WING_WALL, x0=-WING_WALL)
+    body = body.cut(wp("XZ", (0, WING_TIP - 14.0, 0)).polyline(cav).close()
+                    .extrude(WING_TIP - 14.0 - WING_Y0 + 20.0))
+    for i in range(WING_RIB_N):
+        y = WING_Y0 + 14.0 + i * (WING_TIP - 20.0 - WING_Y0 - 14.0) / max(WING_RIB_N - 1, 1)
+        body = body.union(wp("XZ", (0, y + 0.6, 0)).polyline(sec).close().extrude(1.2)
+                          .intersect(wp("XZ", (0, WING_TIP, 0)).polyline(sec).close()
+                                     .extrude(WING_TIP - WING_Y0)))
+    # kanal prolazne ramenjace (do y = SPAR_Y) i vijci kroz ravno dno
+    body = body.cut(box(SP_X0 - 0.15, SP_X1 + 0.15, WING_Y0 - 1, SPAR_Y + 0.2,
+                        SP_Z0 - 0.15, SP_Z1 + 0.15))
+    for yb in WING_BOLT_Y:
+        body = body.cut(box(SP_X1 - 0.1, 1, yb - 1.75, yb + 1.75, SP_Z0, SP_Z1))
+        body = body.cut(cyl_y(3.2, -0.6, Z_SPAR, -1, yb - 1.9))   # upust glave (sa trbuha)
+    # sedlo: koren prati trup
+    body = body.cut(cyl_z(R + 0.3, WING_LE - WING_C - 5, WING_LE + 5))
+    # leziste servo kutije: prolazni dzep kroz ravno dno, 2.2 mm gornje opne
+    body = body.cut(box(SERVO_X0 - 0.4, 0.2, SERVO_Y - 0.5, SERVO_Y + sy + 0.5,
+                        Z_SPAR - sz / 2 - 0.5, Z_SPAR + sz / 2 + 0.5))
+    body = body.cut(box(SERVO_X0 - 0.4, 0.2, SERVO_Y - 5.4, SERVO_Y + sy + 5.4,
+                        Z_SPAR - sz / 2 + 3.6, Z_SPAR - sz / 2 + 6.8))   # flanse kutije
+    # upust za prirubnicu kapka (kapak je zaseban deo, pa krilo stampa ravno)
+    body = body.cut(box(-COV_T - 0.15, 0.15, COV_Y[0] - COV_RIM - 0.15,
+                        COV_Y[1] + COV_RIM + 0.15, Z_SPAR - COV_HZ - COV_RIM - 0.15,
+                        Z_SPAR + COV_HZ + COV_RIM + 0.15))
+    for yy in (COV_Y[0] - COV_SCREW, COV_Y[1] + COV_SCREW):   # dva M2.5 x 8 samourezna
+        body = body.cut(box(-5.4, -1.2, yy - 1.05, yy + 1.05, Z_SPAR - 1.05, Z_SPAR + 1.05))
+    body = body.cut(box(-10.0, -1.0, SERVO_Y + sy - 4.0, HORN_Y + 4.0,
+                        HINGE_Z - 1.0, Z_SPAR - sz / 2))                 # kanal sipke
+    # proreze za elevon
+    body = body.cut(box(-40, 1, ELEV_Y[0] - ELEV_GAP, ELEV_Y[1] + ELEV_GAP,
+                        WING_LE - WING_C - 1, HINGE_Z))
+    for yl in HINGE_Y:
+        body = body.union(box(-5.2, -0.8, yl - 3.0, yl + 3.0, HINGE_Z - 5.0, HINGE_Z))
+    body = body.cut(cyl_y(1.0, -3.0, HINGE_Z - 2.6, ELEV_Y[0] - 10, ELEV_Y[1] + 10))
+    return body
+
+
+def elevon():
+    """Elevon: ploca sa zaobljenom napadnom ivicom i tri usice za osovinu
+    od komada filamenta 1.75 mm. Stampa se ravnom stranom na podlozi."""
+    c = WING_C * ELEV_C - ELEV_GAP
+    z0 = HINGE_Z - ELEV_GAP
+    th = 10.0 * WING_T * WING_C * naca_yt(1.0 - ELEV_C) - 0.4
+    y0, y1 = ELEV_Y[0], ELEV_Y[1]
+    sec = [(0.0, z0)]
+    n = 16
+    for i in range(n + 1):                      # gornjaka: od debljine u zglobu do ivice
+        s = i / n
+        sec.append((-th * (1.0 - s) ** 0.72, z0 - s * c))
+    e = wp("XZ", (0, y1, 0)).polyline(sec).close().extrude(y1 - y0)
+    e = e.union(cyl_y(th / 2, -th / 2, z0 - th / 2, y0, y1))      # zaobljena nap. ivica
+    e = e.cut(box(-40, 40, y0 - 1, y1 + 1, z0 + 1, z0 - th / 2))
+    for yl in HINGE_Y:                                           # prostor za usice krila
+        e = e.cut(box(-6.0, 0.4, yl - 3.0 - ELEV_GAP, yl + 3.0 + ELEV_GAP,
+                      z0 - 6.0, z0 + 1))
+    for yl in HINGE_Y:                                           # usice elevona
+        for sgn in (-1, 1):
+            yc = yl + sgn * (3.0 + ELEV_GAP + 1.7)
+            e = e.union(box(-4.85, -1.15, yc - 1.6, yc + 1.6, z0 - 4.85, z0))
+    e = e.cut(cyl_y(1.05, -3.0, HINGE_Z - 2.6, y0 - 2, y1 + 2))   # ista osa kao u krilu
+    e = e.union(box(-9.5, -2.0, HORN_Y - 2.0, HORN_Y + 2.0,
+                    z0 - 4.0, z0 - 1.0))                          # rog za potisnu sipku
+    e = e.cut(cyl_y(0.8, -8.0, z0 - 2.5, HORN_Y - 3, HORN_Y + 3))
+    return e
+
+
+def wing_spar():
+    """Prolazna ramenjaca: jedan stampani nosac kroz trup, oba krila na njemu.
+    Stampa se lezeci; opterecenje na savijanje je duz sloja."""
+    s = box(SP_X0, SP_X1, -SPAR_Y, SPAR_Y, SP_Z0, SP_Z1)
+    for sg in (-1, 1):                 # umetci M3 za oba krila (ulaz sa trbuha)
+        for yb in WING_BOLT_Y:
+            s = s.cut(box(SP_X1 - INS_L, SP_X1 + 0.1, sg * yb - INS_D / 2,
+                          sg * yb + INS_D / 2, Z_SPAR - INS_D / 2, Z_SPAR + INS_D / 2))
+    s = s.cut(box(SP_X1 - 1.2, SP_X1 + 0.1, -1.0, 1.0,          # zljeb za kablove servo/elevon
+                  SP_Z0 + 1.5, SP_Z1 - 1.5))
+    return s
+
+
+def servo_cover():
+    """Kapak servo lezista na trbuhu krila (dva M3 x 8 u umetke u krilu)."""
+    sy, sx, sz = SERVO
+    y0, y1 = COV_Y
+    dome = (wp("XZ", (0, y1, Z_SPAR)).ellipse(BLIS_X, COV_HZ).extrude(y1 - y0)
+            .intersect(box(-0.01, BLIS_X + 1, y0, y1, -400, 400)))
+    c = dome.cut(wp("XZ", (0, y1 - 1.3, Z_SPAR)).ellipse(BLIS_X - 1.3, COV_HZ - 1.3)
+                 .extrude(y1 - y0 - 2.6)
+                 .intersect(box(-1, BLIS_X, y0, y1, -400, 400)))
+    c = c.union(box(-COV_T, 0.0, y0 - COV_RIM, y1 + COV_RIM,
+                    Z_SPAR - COV_HZ - COV_RIM, Z_SPAR + COV_HZ + COV_RIM)
+                .cut(box(-COV_T - 1, 1, SERVO_Y - 5.6, SERVO_Y + sy + 5.6,
+                         Z_SPAR - sz / 2 - 0.8, Z_SPAR + sz / 2 + 0.8)))
+    for yy in (y0 - COV_SCREW, y1 + COV_SCREW):
+        c = c.cut(box(-COV_T - 1, BLIS_X + 1, yy - 1.3, yy + 1.3,
+                      Z_SPAR - 1.3, Z_SPAR + 1.3))
+    return c
+
+
+def fairing_profile(t=None, c=None, n=32, le=None):
     """Presek kraka (v, w): simetrican profil, max debljina na 30 % tetive.
     v = debljina (duz Y drona), w = duz ose trupa; napadna ivica je na +w."""
     t = FAIR_T if t is None else t
     c = FAIR_C if c is None else c
-    le = FAIR_LE * (c / FAIR_C)
+    le = (NAC_W0 + c) if le is None else le      # izlazna ivica uvek u motorskoj ravni
     xs = [0.5 * (1.0 - math.cos(math.pi * i / n)) for i in range(n + 1)]   # gusce uz ivice
     hf = [5.0 * t * naca_yt(x) + (FAIR_TE_T / 2.0) * x for x in xs]
     pts = [(h, le - x * c) for x, h in zip(xs, hf)]                        # gornja povrsina
@@ -486,44 +683,65 @@ def nacelle():
 
 
 def arm():
-    """Krak sa gondolom motora. Lokalno: u = X (od ose trupa), v = Y, w = Z (osa cevi u w = 0).
-    Sva 4 kraka su ista; stampa se motorskom ravni na podlozi."""
-    u0, u_t = 30.0, 98.0
-    body = wp("YZ", (u0, 0, 0)).polyline(fairing_profile()).close().extrude(u_t - u0)
-    k_tip = -NAC_W0 / (FAIR_C - FAIR_LE)              # izlazna ivica tacno u motorskoj ravni
+    """Krak sa gondolom motora i stampanim cepom koji ulazi u glavcinu.
+    Lokalno: u = X (od ose trupa), v = Y, w = Z. Izlazna ivica profila lezi
+    u motorskoj ravni (w = NAC_W0), pa krak stoji na njoj i stampa se bez podrske.
+    Sva cetiri kraka su ISTI deo i leze u istoj ravni."""
+    u_t = 98.0
+    # cep (tenon) u glavcinu: pun zid, unutra kanal za kablove
+    ten = box(SOCK_R0 + 0.3, HUB_R + 0.2, -SOCK_V / 2, SOCK_V / 2, SOCK_Z0 + SOCK_CLR,
+              SOCK_Z1 - SOCK_CLR)
+    body = ten.union(wp("YZ", (HUB_R - 0.2, 0, 0)).polyline(fairing_profile()).close()
+                     .extrude(u_t - HUB_R + 0.2))
+    k_tip = 0.84
     body = body.union(wp("YZ", (u_t, 0, 0)).polyline(fairing_profile()).close()
                       .workplane(offset=R_MOT - u_t)
-                      .polyline(fairing_profile(FAIR_T * 0.92, FAIR_C * k_tip)).close()
+                      .polyline(fairing_profile(FAIR_T * 0.92, FAIR_C * k_tip,
+                                                le=FAIR_LE - FAIR_C * (1 - k_tip))).close()
                       .loft(ruled=True))
-    # koren: deblji I duzi presek, pa se prelaz na trup odvija postepeno (manji otpor spoja)
-    flare = (wp("YZ", (33.0, 0, 0)).polyline(fairing_profile(FLARE_T, FAIR_C * ROOT_C_K)).close()
-             .workplane(offset=FLARE_U1 - 33.0).polyline(fairing_profile()).close()
+    # koren: deblji i duzi presek, pa se prelaz na trup odvija postepeno
+    flare = (wp("YZ", (HUB_R - 0.2, 0, 0))
+             .polyline(fairing_profile(FLARE_T, FAIR_C * ROOT_C_K,
+                                       le=FAIR_LE + FAIR_C * (ROOT_C_K - 1))).close()
+             .workplane(offset=FLARE_U1 - HUB_R + 0.2).polyline(fairing_profile()).close()
              .loft(ruled=True))
     body = body.union(flare)
-    body = body.union(box(86.0, 105.0, -FAIR_T / 2, FAIR_T / 2, NAC_W0, 0.5))
+    body = body.union(box(86.0, 105.0, -FAIR_T / 2, FAIR_T / 2, NAC_W0, NAC_W0 + 24.5))
     body = body.union(nacelle())
     body = body.cut(cyl_z(NAC_R + 2.0, NAC_W0 - 200, NAC_W0, R_MOT, 0))
-    body = body.cut(cyl_z(HUB_R + 0.1, -60, 60))                        # koren prati glavcinu
-    body = body.cut(wp("YZ", (20, 0, 0)).rect(TUBE_CH, TUBE_CH).extrude(TUBE_LEN / 2 + 0.5 - 20))
+    # supljina: dva zida + rebra; kablovi idu kroz nju i izlaze iz cepa u glavcinu
+    cav = (wp("YZ", (SOCK_R0 + 2.4, 0, 0))
+           .polyline(fairing_profile(FAIR_T - 2 * WALL, FAIR_C - 2.2 * WALL,
+                                     le=FAIR_LE - 1.1 * WALL)).close()
+           .extrude(u_t - SOCK_R0 - 2.4))
+    cav = cav.intersect(box(SOCK_R0 + 2.4, u_t, -40, 40, SOCK_Z0 + 2.0, FAIR_LE))
+    body = body.cut(cav)
+    for i in range(ARM_RIB_N):                      # rebra svedu supljinu na kratka polja
+        u = HUB_R + 6.0 + i * (u_t - HUB_R - 12.0) / max(ARM_RIB_N - 1, 1)
+        body = body.union(box(u - ARM_RIB_T / 2, u + ARM_RIB_T / 2, -20, 20,
+                              SOCK_Z0, FAIR_LE).intersect(
+            wp("YZ", (SOCK_R0, 0, 0)).polyline(fairing_profile()).close().extrude(u_t)))
+    body = body.cut(cyl_z(HUB_R + 0.1, -60, 60).cut(                     # koren prati glavcinu
+        box(SOCK_R0 - 1, HUB_R + 1, -SOCK_V / 2, SOCK_V / 2, SOCK_Z0, SOCK_Z1)))
+    # kanal za kablove motora uz izlaznu ivicu
     wc = (WIRE_W[0] + WIRE_W[1]) / 2
-    body = body.cut(wp("YZ", (20, 0, wc)).rect(2 * WIRE_V, WIRE_W[1] - WIRE_W[0])
-                    .extrude(WIRE_EXIT_U[1] - 20))
+    body = body.cut(wp("YZ", (SOCK_R0 + 2.4, 0, wc)).rect(2 * WIRE_V, WIRE_W[1] - WIRE_W[0])
+                    .extrude(WIRE_EXIT_U[1] - SOCK_R0 - 2.4))
     body = body.cut(box(WIRE_EXIT_U[0], WIRE_EXIT_U[1], -3.5, 3.5, NAC_W0 - 1, WIRE_W[1] - 1))
     for du in (-MOT_PAT / 2, MOT_PAT / 2):
         for dv in (-MOT_PAT / 2, MOT_PAT / 2):
             body = body.cut(cyl_z(1.65, NAC_W0 - 1, NAC_W0 + 4.01, R_MOT + du, dv))
             body = body.cut(cyl_z(3.2, NAC_W0 + 4.0, NAC_TIP + 5, R_MOT + du, dv))
     body = body.cut(cyl_z(4.5, NAC_W0 - 1, NAC_W0 + 5, R_MOT, 0))      # vratilo/osigurac motora
-    # M3 x 16 kroz krak i cev: upust za glavu (+v) i sestougaono lezista navrtke (-v)
-    body = body.cut(wp("XZ", (ROOT_BOLT_U, 20, 0)).circle(1.65).extrude(40))
-    body = body.cut(wp("XZ", (ROOT_BOLT_U, 20, 0)).circle(3.1).extrude(20 - 6.5))
-    body = body.cut(wp("XZ", (ROOT_BOLT_U, -6.6, 0)).polygon(6, 6.5).extrude(14))
+    # dva M3: ulaze odozdo iz glavcine u mesingane umetke u cepu
+    for rb in TEN_BOLT_R:
+        body = body.cut(cyl_z(INS_D / 2, SOCK_Z0 + SOCK_CLR - 0.5,
+                              SOCK_Z0 + SOCK_CLR + INS_L, rb, 0))
     return body
 
 
 def place_arm(obj, ang):
-    zt = ZA if (ang % 180.0) == ANG_A else ZB
-    return rot_z(obj.translate((0, 0, zt)), ang)
+    return rot_z(obj, ang)
 
 
 def rail_button(base_t, saddle_r):
@@ -595,10 +813,17 @@ def nose(tau=25.0):
         z += 1.5
     cav.append((0, NOSE_ROOF))                            # ... pa jedan konus 45 st. do vrha
     body = body.cut(revolve_rz(cav))
-    # GPS lezista (45 st.) na -X i otvor za kablove u ploci
-    wedge = wp("XZ").polyline([(-26, z_deck - 0.5), (-8, z_deck - 0.5), (-8, z_deck + 18)]).close()
-    body = body.union(wedge.extrude(12, both=True))
-    body = body.cut(cyl_z(13, z_deck - DECK_T - 1, z_deck + 1, 6, 0))
+    # leziste keramickog aktivnog GNSS patcha (28 x 28 x 7.2, u.FL) sa masom
+    # ispod: ravan je nagnut GNSS_TILT od ose ka -X, tj. polovi zenit u visenju
+    # i zenit u krstarenju. Sve je UNUTRA, nista ne izlazi u struju.
+    g, gz = GNSS_GND, 4.0
+    cx, cz = -9.0, z_deck + 13.0                  # sredina mase i patcha
+    tilt = lambda s: s.rotate((0, 0, 0), (0, 1, 0), -GNSS_TILT).translate((cx, 0, cz))
+    sup = tilt(box(-g / 2 - 2, g / 2 + 2, -g / 2 - 2, g / 2 + 2, -gz, 0.0))
+    body = body.union(sup.intersect(cyl_z(SPIG_RI - 0.8, z_deck, NOSE_ROOF - 4)))
+    body = body.cut(tilt(box(-g / 2, g / 2, -g / 2, g / 2, -2.2, 0.6)))   # dzep za masu
+    body = body.cut(cyl_z(4.0, z_deck - DECK_T - 1, cz + 2.0, cx + 15.0, 0))   # u.FL kabl
+    body = body.cut(cyl_z(13, z_deck - DECK_T - 1, z_deck + 1, 8, 0))
     # ojacanja i umetci za spoj sa gornjim delom trupa
     for a in SCREW_ANG:
         body = body.union(rot_z(box(SPIG_RI - 4.0, SPIG_RI + 0.5, -4, 4, z_deck - 0.5,
@@ -619,19 +844,41 @@ def nose(tau=25.0):
     return body, c
 
 
-def drill_jig():
-    """Sablon za busenje Al cevi: centralna rupa (kroz gornju/donju stranu) i dve bocne na +-46 mm."""
-    L, t = TUBE_LEN, 2.8
-    o = TUBE_CH + 2 * t
-    j = box(-L / 2 - 3, L / 2, -o / 2, o / 2, 0, o)
-    j = j.union(cyl_z(4.5, o - 0.1, o + 8, 0, 0))
-    for x in (-ROOT_BOLT_U, ROOT_BOLT_U):
-        j = j.union(box(x - 4.5, x + 4.5, o / 2 - 0.1, o / 2 + 8, 0, o))
-    j = j.cut(box(-L / 2, L / 2 + 1, -TUBE_CH / 2, TUBE_CH / 2, t, t + TUBE_CH))
-    j = j.cut(cyl_z(1.6, -1, o + 9, 0, 0))
-    for x in (-ROOT_BOLT_U, ROOT_BOLT_U):
-        j = j.cut(cyl_y(1.6, x, o / 2, -o, o / 2 + 9))
+def ant_jig(lam, petals=JIG_PETALS):
+    """Kalup za motanje antene od zice 0.5 mm2 (fi 0.8). Trolisna ("cloverleaf"):
+    obim jedne petlje = jedna talasna duzina, pa je precnik trna lam/pi.
+    Stampa se bez podrske; kapa trna je 1.2 mm prepust (premosti se)."""
+    d = lam / math.pi
+    rc = d / (2.0 * math.sin(math.pi / petals)) if petals > 1 else 0.0
+    rb = rc + d / 2.0 + 5.0
+    z0, zw = 3.0, ANT_WIRE + 0.6
+    j = cyl_z(rb, 0, z0)
+    for k in range(petals):
+        a = math.radians(360.0 * k / petals)
+        x, y = rc * math.cos(a), rc * math.sin(a)
+        j = j.union(cyl_z(d / 2, z0, z0 + zw, x, y))                   # trn
+        j = j.union(cyl_z(d / 2 + 1.2, z0 + zw, z0 + zw + 1.6, x, y))  # kapa drzi zicu
+    j = j.cut(cyl_z(2.2, -1, z0 + zw + 3, 0, 0))            # prolaz koaksa (RG178 / u.FL)
+    j = j.cut(box(-1.0, 1.0, rc, rb + 1, -1, 1.4))          # ureze: pocetak i kraj zice
+    j = j.cut(box(-1.0, 1.0, -rb - 1, -rc, -1, 1.4))
+    for k in range(petals):                                  # oznaka: 3 ili 4 tackice
+        j = j.cut(cyl_z(1.0, -1, 0.8, rb - 2.5 - 2.6 * k, 0))
     return j
+
+
+def ant_mount():
+    """Nosac trolisne antene UNUTAR gornjeg dela trupa: osa antene je duz X,
+    pa nuli gledaju gore i dole, a "krofna" pokriva horizont (i pilota)."""
+    ri = R - WALL - 0.15
+    m = ring_z(ri, ri - 2.4, ANT_Z - 11.0, ANT_Z + 11.0).intersect(
+        box(-R - 1, -13.0, -20.0, 20.0, ANT_Z - 20, ANT_Z + 20))
+    m = m.union(box(-ri, -ri + 5.0, -9.0, 9.0, ANT_Z - 6.0, ANT_Z + 6.0)
+                .intersect(cyl_z(ri, ANT_Z - 20, ANT_Z + 20)))
+    m = m.cut(radial_cyl(180, ANT_Z, 4.4, 0, ri + 1))      # koaks i stablo antene
+    for sgn in (-1, 1):                                    # dva M3 kroz nosac u umetke
+        m = m.cut(radial_cyl(180, ANT_Z + sgn * 10.0, 3.4, ri - 8, ri + 1))
+        m = m.cut(boss_gusset(180, ANT_Z + sgn * 10.0, R - WALL + 0.2, 3.8, 5.4, 5.4))
+    return m
 
 
 # ----------------------------------------------------------------------------
@@ -738,11 +985,27 @@ def din_rail_model(length):
     return r
 
 
-def tube_bar():
-    t = box(-TUBE_LEN / 2, TUBE_LEN / 2, -TUBE / 2, TUBE / 2, -TUBE / 2, TUBE / 2)
-    t = t.cut(box(-TUBE_LEN / 2 - 1, TUBE_LEN / 2 + 1, -TUBE / 2 + TUBE_WALL, TUBE / 2 - TUBE_WALL,
-                  -TUBE / 2 + TUBE_WALL, TUBE / 2 - TUBE_WALL))
-    return t
+def servo_model():
+    """Servo SG90/MG90S, postavljen u leziste u krilu (+Y strana)."""
+    sy, sx, sz = SERVO
+    s = box(SERVO_X0, SERVO_X0 + sx, SERVO_Y, SERVO_Y + sy,
+            Z_SPAR - sz / 2, Z_SPAR + sz / 2)
+    s = s.union(box(SERVO_X0, 0.0, SERVO_Y - 4.6, SERVO_Y + sy + 4.6,
+                    Z_SPAR - sz / 2 + 4.0, Z_SPAR - sz / 2 + 6.4))
+    return s
+
+
+def ant_model(lam=ANT58_LAM, petals=JIG_PETALS):
+    """Trolisna antena od zice: samo za sklop i proveru (osa duz X)."""
+    d = lam / math.pi
+    rc = d / 2.0 * math.sin(math.radians(45.0))      # listovi se preklapaju
+    a = cyl_z(1.1, -26.0, 0.0)
+    for k in range(petals):
+        th = 360.0 * k / petals
+        loop = ring_z(d / 2 + 0.4, d / 2 - 0.4, -0.4, 0.4)
+        loop = loop.rotate((0, 0, 0), (0, 1, 0), 45).translate((rc, 0, 0))
+        a = a.union(rot_z(loop, th))
+    return a.rotate((0, 0, 0), (0, 1, 0), 90)
 
 
 def motor_model():
@@ -788,18 +1051,26 @@ def camera_model(tau, c):
 
 
 def gps_model():
+    """Keramicki aktivni GNSS patch 28 x 28 x 7.2 (u.FL) na bakarnoj masi 42 x 42."""
     z_deck = NOSE_Z0 - SPIG_L + DECK_T
-    g = box(-10, 10, -10, 10, 0, 7)
-    # na kosoj povrsini lezista: normala (-1, 0, 1)/sqrt2
-    g = g.rotate((0, 0, 0), (0, 1, 0), -45)
-    return g.translate((-17.0 - 0.3, 0, z_deck + 9.0 + 0.3))
+    g = GNSS_GND
+    m = box(-g / 2, g / 2, -g / 2, g / 2, -2.0, 0.0)
+    m = m.union(box(-GNSS_P / 2, GNSS_P / 2, -GNSS_P / 2, GNSS_P / 2, 0.0, GNSS_P_T))
+    m = m.rotate((0, 0, 0), (0, 1, 0), -GNSS_TILT)
+    return m.translate((-9.0, 0, z_deck + 13.0))
+
+
+def pcb_ant_model(ang):
+    w, h, t = PCB_ANT
+    return radial_box(ang, PCB_Z, h, w, R - WALL - 1.6 - t, R - WALL - 1.6)
 
 
 # ----------------------------------------------------------------------------
 # SKLOPOVI
 # ----------------------------------------------------------------------------
-OLIVE = (0.42, 0.47, 0.26)
-OLIVE_D = (0.30, 0.34, 0.19)
+# stampani delovi: siva ASA (Nature3D "siva"), tamnija nijansa za manje delove
+OLIVE = (0.56, 0.57, 0.58)
+OLIVE_D = (0.42, 0.43, 0.45)
 YELLOW = (0.98, 0.78, 0.05)
 BLACK = (0.08, 0.08, 0.08)
 ALU = (0.76, 0.77, 0.80)
@@ -823,19 +1094,30 @@ def build_parts():
         "kapica_porta": port_cap(),
         "klizac_din_A": din_shoe(HUB_R),
         "klizac_din_B": din_shoe(R),
-        "sablon_busenje": drill_jig(),
+        "nosac_antene": ant_mount(),
+        "kalup_antene_58": ant_jig(ANT58_LAM),
+        "kalup_antene_24": ant_jig(ANT24_LAM),
         "rampa_zglob": ramp_hinge(),
         "rampa_stopa": ramp_foot(),
         "rampa_granicnik": ramp_stop(),
         "rampa_granicnik_din": din_stop(),
         "rampa_kapa_profila": ramp_endcap(),
     }
+    if WING:
+        parts["krilo"] = wing_half()
+        parts["elevon"] = elevon()
+        parts["ramenjaca"] = wing_spar()
+        parts["kapak_servo"] = servo_cover()
     facets = {}
     for tau in CAM_TAUS:
         n, c = nose(tau)
         parts["nos_kamera%d" % int(tau)] = n
         facets[tau] = c
     return parts, facets
+
+
+def mirror_y(obj):
+    return obj.mirror("XZ")
 
 
 def drone_items(parts, facets, tau=25.0, with_cots=True):
@@ -850,29 +1132,41 @@ def drone_items(parts, facets, tau=25.0, with_cots=True):
     it.append(("klizac_A", place_button(parts["klizac_A"], HUB_R, BTN_A_Z), BLACK, "print"))
     it.append(("klizac_B", place_button(parts["klizac_B"], R, BTN_B_Z), BLACK, "print"))
     it.append(("ploca_konektora", parts["ploca_konektora"], OLIVE_D, "print"))
+    it.append(("nosac_antene", parts["nosac_antene"], OLIVE_D, "print"))
+    if WING:
+        for sg, nm in ((1, "L"), (-1, "D")):
+            w = parts["krilo"] if sg > 0 else mirror_y(parts["krilo"])
+            e = parts["elevon"] if sg > 0 else mirror_y(parts["elevon"])
+            k = parts["kapak_servo"] if sg > 0 else mirror_y(parts["kapak_servo"])
+            it.append(("krilo_" + nm, w, OLIVE, "print"))
+            it.append(("elevon_" + nm, e, OLIVE_D, "print"))
+            it.append(("kapak_servo_" + nm, k, OLIVE_D, "print"))
+        it.append(("ramenjaca", parts["ramenjaca"], OLIVE_D, "print"))
     if with_cots:
         it.append(("xt60_ugradni", xt60_panel_model(), YELLOW, "cots"))
         it.append(("gnezdo_balans_xh", xh_socket_model(), BLACK, "cots"))
-        for ang, zt in ((ANG_A, ZA), (ANG_B, ZB)):
-            it.append(("cev_%d" % ang, rot_z(tube_bar().translate((0, 0, zt)), ang), ALU, "cots"))
-        for a in (45.0, 135.0, 225.0, 315.0):
-            zt = ZA if (a % 180.0) == ANG_A else ZB
-            zm = zt + NAC_W0
+        for a in ARM_ANG:
+            zm = NAC_W0
             it.append(("motor_%d" % a, rot_z(motor_model().translate((R_MOT, 0, zm)), a), BLACK, "cots"))
             zp = zm - MOTOR_H - PROP_GAP
             it.append(("elisa_%d" % a, rot_z(prop_model().translate((R_MOT, 0, zp)), a), GREY, "prop"))
         it.append(("baterija", battery_model(), BLUE, "cots"))
         it.append(("stek", stack_model(), PCB, "cots"))
         it.append(("kamera", camera_model(tau, facets[tau]), BLACK, "cots"))
-        it.append(("gps", gps_model(), BLUE, "cots"))
+        it.append(("gnss_patch", gps_model(), BLUE, "cots"))
+        it.append(("antena_58", ant_model().translate((-5.0, 0, ANT_Z)), ORANGE, "cots"))
+        for a in (60.0, 300.0):
+            it.append(("antena_24_%d" % a, pcb_ant_model(a), PCB, "cots"))
+        if WING:
+            it.append(("servo_L", servo_model(), BLACK, "cots"))
+            it.append(("servo_D", mirror_y(servo_model()), BLACK, "cots"))
     return it
 
 
 def prop_discs():
     out = []
-    for a in (45.0, 135.0, 225.0, 315.0):
-        zt = ZA if (a % 180.0) == ANG_A else ZB
-        zp = zt + NAC_W0 - MOTOR_H - PROP_GAP
+    for a in ARM_ANG:
+        zp = NAC_W0 - MOTOR_H - PROP_GAP
         out.append(("disk_%d" % a, rot_z(prop_disc().translate((R_MOT, 0, zp)), a)))
     return out
 
@@ -954,7 +1248,7 @@ def fits_printer(bb):
 # gustina g/cm3, ispuna, broj kopija
 # ASA (Nature3D siva) za sve delove: gustina 1.07 g/cm3
 PRINT_SPEC = {
-    "glavcina": ("ASA", 1.07, 0.35, 1),
+    "glavcina": ("ASA", 1.07, 0.25, 1),
     "ploca_konektora": ("ASA", 1.07, 0.60, 1),
     "trup_gornji": ("ASA", 1.07, 0.22, 1),
     "trup_donji": ("ASA", 1.07, 0.22, 1),
@@ -963,6 +1257,11 @@ PRINT_SPEC = {
     "krak": ("ASA", 1.07, 0.30, 4),
     "klizac_A": ("ASA", 1.07, 1.00, 1),
     "klizac_B": ("ASA", 1.07, 1.00, 1),
+    "nosac_antene": ("ASA", 1.07, 0.40, 1),
+    "krilo": ("ASA", 1.07, 0.12, 2),
+    "elevon": ("ASA", 1.07, 0.30, 2),
+    "ramenjaca": ("ASA", 1.07, 1.00, 1),
+    "kapak_servo": ("ASA", 1.07, 0.60, 2),
 }
 SHELL_T = 1.2   # 3 perimetra x 0.4
 
@@ -977,12 +1276,14 @@ COTS = [
     ("XT60 i kablovi 14AWG", 22.0, -15.0),
     ("ugradni XT60 + XH gnezdo + 2 kabla", 14.0, TC_END_Z + 10),
     ("kamera micro analogna", 6.0, None),
-    ("GPS M10 modul", 8.0, NOSE_Z0 + 4),
-    ("zavrtnji, umetci, navrtke", 16.0, -10.0),
-    ("Al cevi 2 x 200 mm 10x10x1", 2 * TUBE_LEN * (TUBE ** 2 - (TUBE - 2 * TUBE_WALL) ** 2) * 2.7e-3, 1.0),
+    ("GNSS modul (u.FL)", 8.0, NOSE_Z0 + 4),
+    ("keramicki aktivni GNSS patch + masa", 14.0, NOSE_Z0 + 12),
+    ("antena 5.8 GHz od zice + RG178", 5.0, SMA_Z),
+    ("2 x flat PCB antena 2.4 GHz", 3.0, SMA_Z - 26),
+    ("zavrtnji, umetci, navrtke", 22.0, -10.0),
     ("baterija 6S 1300 mAh", 210.0, BATT_Z0 + BATT[2] / 2),
     ("pena za bateriju", 4.0, BATT_Z0),
-]
+] + ([("2 x servo 9 g + sipke i rogovi", 26.0, Z_SPAR)] if WING else [])
 
 
 def printed_mass(shape, rho, infill):
@@ -995,8 +1296,11 @@ def printed_mass(shape, rho, infill):
 def mass_report(parts, facets, tau=25.0):
     rows, mtot, mz = [], 0.0, 0.0
     for name, shape, _, kind in drone_items(parts, facets, tau, with_cots=False):
-        key = name.split("_")[0] if name.split("_")[0] == "krak" else name
-        key = {"krak": "krak"}.get(key, key)
+        key = name
+        for pre in ("krak", "krilo", "elevon", "kapak_servo"):
+            if name == pre or name.startswith(pre + "_"):
+                key = pre
+                break
         mat, rho, inf, _ = PRINT_SPEC[key]
         m = printed_mass(shape, rho, inf)
         z = shape.val().Center().z
@@ -1004,8 +1308,8 @@ def mass_report(parts, facets, tau=25.0):
         mtot += m
         mz += m * z
     m_print = mtot
-    zm_mot = (ZA + ZB) / 2 + NAC_W0 - MOTOR_H / 2
-    zp = (ZA + ZB) / 2 + NAC_W0 - MOTOR_H - PROP_T
+    zm_mot = NAC_W0 - MOTOR_H / 2
+    zp = NAC_W0 - MOTOR_H - PROP_T
     d, e1 = cam_frame(tau)
     zcam = CAM_Z0 + (facets[tau] - 10) * d[2]
     for name, m, z in COTS:
@@ -1040,7 +1344,11 @@ def side_areas(with_fins=True):
     out.append(("rep", a, az / a))
     # krakovi i gondole: 4 kom pod 45 st. -> projekcija x cos45
     arm = (R_MOT - HUB_R) * FAIR_T + math.pi * NAC_R * NAC_R / 2
-    out.append(("krakovi", 4 * arm * math.cos(math.radians(45)), (ZA + ZB) / 2 + NAC_W0 / 2))
+    out.append(("krakovi", 4 * arm * math.cos(math.radians(45)), NAC_W0 / 2 + FAIR_LE / 2))
+    if WING:
+        # krilo lezi u ravni +-Y: u ravni propinjanja radi kao horizontalni
+        # stabilizator, pa ulazi SVOJOM TLOCRTNOM povrsinom (Barrowman)
+        out.append(("krilo", WING_B * WING_C, WING_LE - 0.42 * WING_C))
     if with_fins:
         fa, fz = fin_area()
         out.append(("stabilizatori", 4 * fa * math.cos(math.radians(45)), fz))
@@ -1215,16 +1523,31 @@ def drag_report(v=None, alfa=None):
     d_btn = 2 * q * cd_btn * (BTN_BASE_D * h_btn) * 1e-6
     stavke.append(("klizaci za sinu", d_btn))
 
-    # antena
-    d_ant = q * 1.10 * (ANT_D * ANT_L) * math.cos(math.radians(SMA_SWEEP)) ** 3 * 1e-6
-    stavke.append(("antena 5.8 GHz", d_ant))
+    # antene: sve su unutra (ASA je prozirna za RF) -> nula otpora
+    stavke.append(("antene (unutra)", 0.0))
+
+    # krilo (varijanta Strelica-K)
+    if WING:
+        cw, tw, tew, perw = section_stats(wing_section())
+        cfw = cf_turb(v * (cw / 1000.0) / NU)
+        swet_w = perw * (WING_B - 2 * WING_ROOT)
+        d_w = q * cfw * ff_strut(tw / cw) * swet_w * 1.08 * 1e-6
+        d_w += q * CD_BASE * (tew * (WING_B - 2 * WING_ROOT)) * 1e-6
+        d_w += 2 * q * 0.055 * (tw * cw) * 1e-6              # otpor spoja krilo/trup
+        stavke.append(("krilo - trenje, oblik i spoj", d_w))
+        d_sv = 2 * q * 0.35 * (BLIS_X * 2 * COV_HZ) * 1e-6
+        stavke.append(("blisteri servo", d_sv))
 
     f_ax = sum(d for _, d in stavke) * (1.0 + MISC)
 
     # poprecni otpor pri napadnom uglu (vitko telo): bocna projekcija
-    s_side = sum(a for _, a, _ in side_areas(True))
+    s_side = sum(a for n, a, _ in side_areas(True) if n != "krilo")
     sa = math.radians(alfa)
     d_cross = q * CD_CROSS * s_side * math.sin(sa) ** 3 * 1e-6
+    if WING:                              # krilo pri uglu daje indukovani otpor
+        ar_w = WING_B / WING_C
+        cl = (2 * math.pi / (1 + 2 / ar_w)) * sa
+        d_cross += q * (cl * cl / (math.pi * ar_w * 0.85)) * (WING_B * WING_C) * 1e-6
     d_tot = f_ax * math.cos(sa) ** 3 + d_cross
 
     stavke.sort(key=lambda s: -s[1])
@@ -1241,6 +1564,189 @@ def drag_report(v=None, alfa=None):
                      "trenje+oblik+baza, poprecni je otpor vitkog tela pri napadnom uglu"
                      .format(v * 3.6)),
     }
+
+# ----------------------------------------------------------------------------
+# UCINAK: procena brzine. Dve granice rade jedna protiv druge - raspolozivA
+# snaga i korak elise (vrh lopatice ne sme preci ~0.80 Maha).
+# ----------------------------------------------------------------------------
+PROP_PITCH_IN = 4.8       # korak elise u incima (5 x 4.8)
+KV = 2000.0               # Kv motora 2207 na 6S
+CELLS = 6
+I_MAX = 28.0              # A po motoru, kratkotrajno (ESC 45-50 A; 4 x 28 = 112 A)
+U_CELL = 3.55             # napon celije POD opterecenjem (6S 1300 na ~110 A)
+ETA_ESC, ETA_MOT, ETA_PROP = 0.95, 0.82, 0.70
+E_OSW = 0.85              # Osvaldov faktor krila
+A_SOUND = 340.0
+TIP_MACH = 0.80
+SLIP = 0.85               # elisa ne stize do 100 % brzine koraka dok vuce
+
+
+def with_wing(flag, fn, *a, **k):
+    """Pozovi fn u drugoj konfiguraciji (sa krilom / bez krila)."""
+    global WING
+    old = WING
+    WING = flag
+    try:
+        return fn(*a, **k)
+    finally:
+        WING = old
+
+
+def drag_coeffs():
+    """(ekvivalentna ploca osnog otpora m2 na V_REF, bocna povrsina m2)."""
+    r = drag_report(V_REF, 0.0)
+    f_ax = r["ekvivalentna_ploca_cm2"] * 1e-4
+    s_side = sum(a for _, a, _ in side_areas(True)) * 1e-6
+    return f_ax, s_side
+
+
+def perf_report(mass_g, pitch_in=None, kv=None, cells=None, i_max=None,
+                prop_d=None):
+    """Prva procena ucinka: ravnotezna brzina, domet granica, i sta bi trebalo
+    za 300 km/h. Model je prvog reda - ne zamenjuje merenje na stazi."""
+    m = mass_g / 1000.0
+    w = m * 9.81
+    cells = CELLS if cells is None else cells
+    i_max = I_MAX if i_max is None else i_max
+    kv = KV if kv is None else kv
+    pitch = (PROP_PITCH_IN if pitch_in is None else pitch_in) * 25.4e-3
+    d_prop = (PROP_D if prop_d is None else prop_d) * 1e-3
+    u = cells * U_CELL
+    p_shaft = 4.0 * u * i_max * ETA_ESC * ETA_MOT
+    f_ax, s_side = drag_coeffs()
+    b = WING_B * 1e-3
+    s_w = WING_B * WING_C * 1e-6
+    ar = WING_B / WING_C
+    a_rot = 4.0 * math.pi * (d_prop / 2.0) ** 2
+
+    def f_v(v):                                   # Cf opada sa Re ~ v^-0.18
+        return f_ax * (max(v, 5.0) / V_REF) ** -0.18
+
+    def drag_alfa(v):
+        """(otpor N, napadni ugao trupa st.). Sa krilom nosi krilo, bez krila
+        se trup mora nakloniti pa poprecni otpor eksplodira."""
+        q = 0.5 * RHO * v * v
+        if WING:
+            cl = w / max(q * s_w, 1e-6)
+            d = q * f_v(v) + w * w / (q * math.pi * b * b * E_OSW)
+            return d, math.degrees(math.asin(min(cl / 5.2, 0.99))), cl
+        al = 15.0
+        for _ in range(60):
+            sa, ca = math.sin(math.radians(al)), math.cos(math.radians(al))
+            d = q * f_v(v) * ca ** 3 + q * CD_CROSS * s_side * sa ** 3
+            al_n = math.degrees(math.atan2(d, w))
+            if abs(al_n - al) < 0.02:
+                al = al_n
+                break
+            al = 0.6 * al + 0.4 * al_n
+        sa, ca = math.sin(math.radians(al)), math.cos(math.radians(al))
+        return q * f_v(v) * ca ** 3 + q * CD_CROSS * s_side * sa ** 3, al, None
+
+    def p_req(v):
+        d, al, _ = drag_alfa(v)
+        thrust = math.hypot(w, d) if not WING else math.hypot(d, w / max(1.0, 1e9))
+        p = d * v / ETA_PROP
+        p += (thrust ** 2) / (2.0 * RHO * a_rot * max(v, 3.0)) / 0.85   # indukovani rotora
+        return p, d, al
+
+    def n_tip(v):
+        lim = (TIP_MACH * A_SOUND) ** 2 - v * v
+        return math.sqrt(max(lim, 0.0)) / (math.pi * d_prop)
+
+    n_el = kv * u * 0.90 / 60.0                   # rev/s pod opterecenjem
+    # granica koraka: v = SLIP * n * pitch, n = min(n_el, n_tip(v))
+    v_p = 10.0
+    for _ in range(200):
+        n = min(n_el, n_tip(v_p))
+        v_n = SLIP * n * pitch
+        if abs(v_n - v_p) < 0.01:
+            v_p = v_n
+            break
+        v_p = 0.5 * v_p + 0.5 * v_n
+    # granica snage
+    lo, hi = 5.0, 160.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if p_req(mid)[0] < p_shaft:
+            lo = mid
+        else:
+            hi = mid
+    v_pow = lo
+    v_max = min(v_pow, v_p)
+    p300, d300, a300 = p_req(300.0 / 3.6)
+    n300 = min(n_el, n_tip(300.0 / 3.6))
+    out = {
+        "masa_g": round(mass_g, 1),
+        "konfiguracija": "sa krilom (Strelica-K)" if WING else "bez krila (Strelica-Q)",
+        "snaga_na_vratilima_W": round(p_shaft),
+        "obrti_elektricni_rpm": round(n_el * 60),
+        "obrti_granica_vrha_rpm": round(n_tip(0.0) * 60),
+        "granica_snage_km_h": round(v_pow * 3.6, 1),
+        "granica_koraka_km_h": round(v_p * 3.6, 1),
+        "procena_max_km_h": round(v_max * 3.6, 1),
+        "otpor_na_max_N": round(p_req(v_max)[1], 2),
+        "napadni_ugao_na_max_deg": round(p_req(v_max)[2], 1),
+        "za_300_km_h": {
+            "potreban_otpor_N": round(d300, 2),
+            "potrebna_snaga_na_vratilima_W": round(p300),
+            "potrebna_snaga_iz_baterije_W": round(p300 / (ETA_ESC * ETA_MOT)),
+            "potrebna_struja_6S_A": round(p300 / (ETA_ESC * ETA_MOT) / u, 1),
+            "potreban_korak_inca": round(83.333 / (SLIP * n300 * 25.4e-3), 2),
+            "obrti_koji_bi_bili_potrebni_rpm": round(83.333 / (SLIP * pitch) * 60),
+        },
+        "napomena": ("procena prvog reda: osni otpor po budzetu komponenti, "
+                     "indukovani po Osvaldu, elisa po koraku i Mahu na vrhu; "
+                     "efikasnosti ESC {:.2f} / motor {:.2f} / elisa {:.2f}"
+                     .format(ETA_ESC, ETA_MOT, ETA_PROP)),
+    }
+    if WING:
+        q = 0.5 * RHO * v_max * v_max
+        cl = w / (q * s_w)
+        out["krilo"] = {
+            "povrsina_dm2": round(s_w * 100, 2),
+            "vitkost": round(ar, 2),
+            "opterecenje_g_dm2": round(mass_g / (s_w * 100), 1),
+            "cl_na_max": round(cl, 3),
+            "brzina_prevlacenja_km_h": round(math.sqrt(2 * w / (RHO * s_w * 1.05)) * 3.6, 1),
+        }
+        # najbolja finesa: CD0 = f/S, CDi = CL^2/(pi AR e)
+        cd0 = f_ax / s_w
+        cl_opt = math.sqrt(cd0 * math.pi * ar * E_OSW)
+        out["krilo"]["najbolja_finesa"] = round(cl_opt / (2 * cd0), 2)
+        out["krilo"]["brzina_najbolje_finese_km_h"] = round(
+            math.sqrt(2 * w / (RHO * s_w * cl_opt)) * 3.6, 1)
+    return out
+
+
+def np_report(z_cg, mass_g):
+    """Neutralna tacka u krstarenju (krilo + X-rep), po nagibima uzgona."""
+    if not WING:
+        return {"napomena": "varijanta bez krila: vidi 'stabilnost' (bocna projekcija)"}
+    s_w = WING_B * WING_C * 1e-6
+    ar_w = WING_B / WING_C
+    a_w = 2 * math.pi / (1 + 2 / ar_w)
+    z_ac = WING_LE - 0.25 * WING_C
+    fa, fz = fin_area()
+    s_t = 4 * fa * 1e-6 * math.cos(math.radians(45)) ** 2     # deo u ravni propinjanja
+    c_t = (FIN_Z0 - FIN_Z1) * 0.75
+    ar_t = (FIN_R_TIP - FIN_R_IN) ** 2 / max(fa, 1.0)
+    a_t = 2 * math.pi / (1 + 2 / max(ar_t, 0.6))
+    l_t = z_ac - fz
+    dz = (a_t / a_w) * (s_t / s_w) * l_t * 0.90
+    z_np = z_ac - dz
+    return {
+        "centar_uzgona_krila_z_mm": round(z_ac, 1),
+        "nagib_uzgona_krila_1_rad": round(a_w, 2),
+        "povrsina_repa_u_ravni_propinjanja_dm2": round(s_t * 100, 2),
+        "krak_repa_mm": round(l_t, 1),
+        "neutralna_tacka_z_mm": round(z_np, 1),
+        "teziste_z_mm": round(z_cg, 1),
+        "rezerva_stabilnosti_mm": round(z_cg - z_np, 1),
+        "rezerva_u_procentima_tetive": round(100 * (z_cg - z_np) / WING_C, 1),
+        "napomena": ("rezerva 5-15 % tetive je zdrava; rezerva < 0 znaci "
+                     "nestabilan avion u krstarenju"),
+    }
+
 
 # ----------------------------------------------------------------------------
 # PROVERE
@@ -1358,8 +1864,19 @@ def main():
               "teziste_z_mm": round(z_cg, 1), "stavke": rows,
               "ravan_kamere_c_mm": {str(k): v for k, v in facets.items()}}
     report["stabilnost"] = cp_report(z_cg)
+    report["neutralna_tacka"] = np_report(z_cg, m_tot)
+    report["ucinak"] = perf_report(m_tot)
+    report["ucinak_5x6.5"] = perf_report(m_tot, pitch_in=6.5)
     report["aerodinamika"] = {"osno_0_deg": drag_report(V_REF, 0.0),
-                              "u_letu_30_deg": drag_report(V_REF, 30.0)}
+                              "manevar_8_deg": drag_report(V_REF, 8.0)}
+    if WING:
+        report["aerodinamika"]["uporedjenje_162_km_h"] = {
+            "sa_krilom_N": drag_report(V_REF, 1.0)["otpor_ukupno_N"],
+            "bez_krila_N": with_wing(False, drag_report, V_REF, 30.0)["otpor_ukupno_N"],
+            "napomena": ("bez krila trup mora da se nakloni ~30 st. da bi nosio, "
+                         "pa poprecni otpor nosi vecinu; sa krilom trup leti na ~1 st."),
+        }
+        report["ucinak_bez_krila"] = with_wing(False, perf_report, m_tot - 175.0)
     report.update(run_checks(parts, facets))
     if "--check" not in sys.argv:
         export_all(parts, facets)

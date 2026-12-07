@@ -121,13 +121,16 @@
     <div>
       <div class="mark">VVTECH · Pančevo · radni naziv projekta</div>
       <h1>STRELICA <span>/ brzi FPV dron sa lansirne rampe</span></h1>
-      <p class="sub">Trup u obliku metka, 4 kraka, poleće sa repa (tail-sitter) sa šine od 2020 profila
-        ili klasične DIN šine. Sve je parametarski CAD (CadQuery) — štampa se na QIDI Q2C.</p>
+      <p class="sub">Trup u obliku metka, 4 kraka u istoj ravni, krilo raspona 500 mm, poleće sa repa
+        (tail-sitter) sa šine od 2020 profila ili klasične DIN šine. <b>Sve je 3D štampa — nema
+        nijedne aluminijumske cevi.</b> Parametarski CAD (CadQuery), QIDI Q2C.</p>
     </div>
     <div class="badges">
       <span class="badge">230 mm dijagonala</span>
+      <span class="badge">krilo 500 mm</span>
       <span class="badge">elise 5″ · 6S</span>
-      <span class="badge">~950 g</span>
+      <span class="badge">~1045 g</span>
+      <span class="badge">238 km/h</span>
       <span class="badge">civilna izvedba</span>
     </div>
   </div>
@@ -138,6 +141,7 @@
   <button class="tab" role="tab" aria-selected="false" data-t="delovi">Štampani delovi</button>
   <button class="tab" role="tab" aria-selected="false" data-t="komponente">Komponente</button>
   <button class="tab" role="tab" aria-selected="false" data-t="rampa">Rampa</button>
+  <button class="tab" role="tab" aria-selected="false" data-t="krila">Krila i brzina</button>
   <button class="tab" role="tab" aria-selected="false" data-t="sistem">Sistem i elektrika</button>
   <button class="tab" role="tab" aria-selected="false" data-t="montaza">Montaža i podešavanje</button>
   <button class="tab" role="tab" aria-selected="false" data-t="pravila">Granice i pravila</button>
@@ -170,18 +174,24 @@
     <div class="spec"><span>dijagonala</span><b>230 <em>mm</em></b></div>
     <div class="spec"><span>trup</span><b>⌀72 <em>mm</em></b></div>
     <div class="spec"><span>preko elisa</span><b>357 <em>mm</em></b></div>
+    <div class="spec"><span>raspon krila</span><b>500 <em>mm</em></b></div>
     <div class="spec"><span>raspon stabilizatora</span><b>140 <em>mm</em></b></div>
-    <div class="spec"><span>masa štampanog</span><b>373 <em>g</em></b></div>
-    <div class="spec"><span>poletna masa</span><b>~872 <em>g</em></b></div>
-    <div class="spec"><span>težište od repa</span><b>164 <em>mm</em></b></div>
-    <div class="spec"><span>ekv. ravna ploča</span><b>25,2 <em>cm²</em></b></div>
+    <div class="spec"><span>masa štampanog</span><b>531 <em>g</em></b></div>
+    <div class="spec"><span>poletna masa</span><b>~1045 <em>g</em></b></div>
+    <div class="spec"><span>težište od repa</span><b>163 <em>mm</em></b></div>
+    <div class="spec"><span>ekv. ravna ploča</span><b>33,9 <em>cm²</em></b></div>
+    <div class="spec"><span>procena max</span><b>238 <em>km/h</em></b></div>
   </div>
 
   <h2>Šta je ovo</h2>
-  <p>Kompaktan kvadkopter velike brzine, oblika metka, koji poleće vertikalno sa šine i leti kao
-    „speed quad”: trup nosi bateriju i elektroniku, krakovi su aerodinamički profilisani i nose
-    potisne elise iza motora. Dva aluminijumska kvadratna profila 10×10×1 mm prolaze kroz trup i
-    nose sva četiri motora — štampana plastika ne prenosi glavno opterećenje.</p>
+  <p>Kompaktan tail-sitter velike brzine, oblika metka, koji poleće vertikalno sa šine, prevrne se
+    u horizontalni let i leti <b>na krilu</b>: trup nosi bateriju i elektroniku, četiri
+    aerodinamički profilisana kraka nose potisne elise iza motora, a krilo raspona 500 mm sa
+    elevonima nosi težinu u krstarenju.</p>
+  <p><b>Sve nosi štampana plastika.</b> Aluminijumskih cevi više nema: profilisan krak tetive 42 mm
+    ima presek čiji je moment inercije ~20 000 mm⁴ naspram 492 mm⁴ kvadratne cevi 10×10×1 — dubina
+    profila pobeđuje modul materijala. Zato su sva četiri kraka sada <b>u istoj ravni</b>,
+    identična i zamenljiva sa dva vijka.</p>
   <div class="note">
     <b>Namena i granice.</b> Ovo je civilni trkački/istraživački dron: nosivost je kamera i telemetrija.
     Projekat <b>ne</b> sadrži bojevu glavu, upaljač, eksploziv, traženje i praćenje cilja, ni automatsko
@@ -190,15 +200,17 @@
 
   <h3>Kako je sklopljeno</h3>
   <div class="cards">
-    <div class="card"><h4>Glavčina (centar)</h4><p>Nosi obe Al cevi na dve visine (±8 / −6 mm),
-      FC/ESC stek 30,5 mm i oba dela trupa. Štampa se iz ASA, 35 % ispune.</p></div>
+    <div class="card"><h4>Glavčina (centar)</h4><p>Četiri ležišta za čepove krakova <b>u istoj
+      ravni</b>, FC/ESC stek 30,5 mm i oba dela trupa. Više nema kanala za cevi, pa je niža i
+      simetrična: potisak sva četiri motora leži u jednoj ravni.</p></div>
     <div class="card"><h4>Trup, dva dela</h4><p>Tanke cevi zida 1,4 mm spajaju se preko „čepova”
       i tri radijalna M3 vijka u mesingane umetke. Gornji deo: elektronika i VTX. Donji: baterija.</p></div>
     <div class="card"><h4>Krakovi</h4><p>Simetričan profil t/c 32 %, oštra izlazna ivica, korensko
-      zaobljenje uz trup. Spolja nema nijedne stepenice: glavčina i suknja repa su u ravni sa
-      trupom.</p></div>
-    <div class="card"><h4>Nos</h4><p>Tangentna ogiva sa kosom pločom za kameru (25° ili 40°),
-      ležištem GPS-a pod 45° i otvorom za SMA antenu. Unutra je konus 45° — štampa bez podrške.</p></div>
+      zaobljenje uz trup, šupalj sa 7 rebara. Čep ulazi u glavčinu i drže ga <b>2× M3 odozdo</b> —
+      posle udarca menja se samo krak. Štampa se <b>na izlaznoj ivici, bez podrške</b>.</p></div>
+    <div class="card"><h4>Nos</h4><p>Tangentna ogiva sa kosom pločom za kameru (25° ili 40°) i
+      ležištem <b>keramičkog GNSS patcha pod 50°</b> — ugao koji deli zenit u lebdenju i zenit u
+      krstanju. Otvora za SMA nema: antene su unutra.</p></div>
     <div class="card"><h4>Rep sa bajonetom</h4><p>Okret od 25° i zub koji „upada” — menjanje
       baterije bez alata. Levak vodi bateriju, a kroz otvor izlazi vazduh za hlađenje.</p></div>
     <div class="card"><h4>Stabilizatori (4 peraja)</h4><p>Raspon 140 mm, debljina 2,6 mm, štampaju se
@@ -206,6 +218,12 @@
       centar pritiska unazad. Detalji u odeljku <i>Sistem</i>.</p></div>
     <div class="card"><h4>Repna ploča sa konektorima</h4><p>Na dnu: ugradni XT60 za napajanje i
       punjenje i JST-XH gnezdo za balans — dron se puni zatvoren, bez vađenja baterije.</p></div>
+    <div class="card"><h4>Krilo i elevoni</h4><p>Raspon 500, tetiva 90 mm, ravan trbuh (celokupna
+      debljina na jednoj strani) — <b>štampa se ravnom stranom na ploči, bez podrške</b>. Kroz trup
+      prolazi štampana ramenjača, elevoni su na šarkama od filamenta 1,75 mm.</p></div>
+    <div class="card"><h4>Antene — sve unutra</h4><p>5,8 GHz cloverleaf namotan od žice 0,8 mm na
+      <b>štampanom kalupu</b>, dve flat PCB antene 2,4 GHz zalepljene na ležišta na 60° i 300°.
+      Otpor antena: <b>0,450 N → 0,000 N</b>.</p></div>
     <div class="card"><h4>Klizači za šinu</h4><p>Na trupu dva klizača za šinu (2020 ili DIN) —
       isti M3 umetak, pa dron ide na obe rampe. Zadnje ivice stabilizatora su ujedno i stajni trap.</p></div>
   </div>
@@ -226,8 +244,20 @@
     grejača komore. Zato: vrata i poklopac zatvoreni celo vreme, ploča 100–110 °C, pre štampe grejati
     15 min da se komora zasiti toplotom, hlađenje 0–20 % (prvi sloj 0 %), brim 5 mm na sve delove preko
     80 mm i štampač dalje od promaje. Veliki delovi su <code>rep</code> sa stabilizatorima (101×101 mm),
-    <code>glavcina</code> i <code>sablon_busenje</code> (203 mm). ASA je UV-postojana i izdrži vrelinu
+    <code>glavcina</code> i <code>krilo</code> (2× 255 mm). ASA je UV-postojana i izdrži vrelinu
     u autu; PLA ne koristiti.</div>
+
+  <h3>Dve orijentacije koje su bile prava odluka</h3>
+  <div class="cards">
+    <div class="card"><h4>Krak stoji na izlaznoj ivici</h4><p>Izlazna ivica profila je pomerena
+      <b>tačno u motorsku ravan</b>, pa krak leži na ploči svojom zadnjom ivicom: prvi sloj
+      ~700 mm², sve ostale površine su skoro vertikalni zidovi. <b>Nula podrške</b>, a slojevi idu
+      popreko na savijanje.</p></div>
+    <div class="card"><h4>Krilo ima ravan trbuh</h4><p>Presek nosi celu debljinu na jednoj strani
+      (kao „flat-bottom” profili za modele), pa ravna strana leže na ploči. Zato je
+      <b>blister servoa izdvojen u poseban deo</b> (<code>kapak_servo</code>) — da ta strana
+      ostane ravna.</p></div>
+  </div>
 
   <h3>Setovanje po materijalima</h3>
   <div class="scroll"><table>
@@ -239,79 +269,71 @@
     </tbody>
   </table></div>
 
-  <h3>Šablon za bušenje cevi</h3>
-  <p>Deo <code>sablon_busenje.stl</code> navuče se na Al cev 10×10×1 i daje tri rupe ⌀3,2 mm:
-    jednu na sredini (centralni M3 koji steže obe cevi u glavčini) i dve na ±46 mm (M3×16 koji drži
-    krak za cev). Buši se sporo, metalnim burgijom 3,2 mm, cev stegnuta u stegi.</p>
+  <h3>Kalupi za namotavanje antena</h3>
+  <p>Dva mala dela, <code>kalup_antene_58</code> i <code>kalup_antene_24</code>, nisu deo drona —
+    na njima se <b>namota</b> antena od bakarne žice 0,8 mm (0,5 mm²). Trn je ⌀16,45 mm za
+    5,8 GHz, odnosno ⌀39,8 mm za 2,4 GHz (obim petlje = λ), sa tri kraka pod 120°, žlebovima za
+    žicu i rupom ⌀2,2 mm za koaks. Štampaju se iz ASA, 100 % ispune, sloj 0,16 mm.</p>
 </section>
 
 <!-- ======================= KOMPONENTE ======================= -->
 <section id="sec-komponente" class="wrap" hidden>
   <h2>Komponente</h2>
-  <p id="bomNote" class="sub">Provereno 7. 12. 2026. Puna lista sa linkovima i cenama je u
+  <p id="bomNote" class="sub">Ograničeno na <b>KupujemProdajem, elektromodul.rs, elektroleum.rs i
+    malina314.com</b>, kako je traženo. Provereno 7. 12. 2026. Puna lista je u
     <code>strelica-dron/README.md</code>.</p>
 
-  <h3>Sajtovi koje si pomenuo</h3>
+  <h3>Stanje četiri izvora koja si tražio</h3>
   <div class="scroll"><table>
-    <thead><tr><th>Sajt</th><th>Stanje</th></tr></thead>
+    <thead><tr><th>Izvor</th><th>Stanje</th><th>Šta pokriva</th></tr></thead>
     <tbody>
-      <tr><td class="n">elektromodel.rs / elektromodil.rs</td><td><b>ne postoje</b> — nema DNS zapisa ni na jednoj varijanti imena</td></tr>
-      <tr><td class="n">elektroleum.rs</td><td><b>postoji</b>, ali je blokirao pristup iz ove sesije (Cloudflare). Ima kategoriju „elektronske komponente, moduli i učila" — <b>otvori ga ručno iz Srbije</b>, nisam mogao da vidim nijedan artikal</td></tr>
-      <tr><td class="n">kamel.rs, mcelektronik.com, modelarstvo.rs</td><td>ne postoje</td></tr>
-      <tr><td class="n">comet.rs</td><td>radi; „DIN-Rail" kod njih su redne kleme, ne šina</td></tr>
-      <tr><td class="n">mikroprinc.com</td><td><b>radi</b> — XT60, XT30, JST, silikonski kabl</td></tr>
-      <tr><td class="n">droncentar.rs (Novi Sad)</td><td>navodi FPV kategorije ali bez ijednog proizvoda; webshop „u izradi". <b>Jedini srpski trag za FPV delove — treba ih pozvati</b></td></tr>
+      <tr><td class="n">elektromodul.rs</td><td><b>radi, provereno</b></td><td>konektori, u.FL/IPEX kablovi i antene, GNSS moduli, servo, bakarna traka, umetci M4+, buck</td></tr>
+      <tr><td class="n">malina314.com</td><td><b>radi, provereno</b></td><td>Waveshare / Raspberry Pi — GNSS moduli (L76K, LC76G, LC29H)</td></tr>
+      <tr><td class="n">KupujemProdajem</td><td>radi za oglase; pretraga je JavaScript</td><td><b>jedini izvor FPV pogona u Srbiji</b> — motori, ESC, FC, VTX, kamera, ELRS, elise, LiPo</td></tr>
+      <tr><td class="n">elektroleum.rs</td><td><b>HTTP 403 — Cloudflare</b></td><td>nije mogao da se proveri odavde; <b>otvori ga ručno iz pregledača</b> — asortiman je sličan elektromodul-u</td></tr>
+      <tr><td class="n">elektromodil.rs</td><td>ne postoji (DNS ne odgovara)</td><td>—</td></tr>
     </tbody>
   </table></div>
-  <div class="note"><b>U Srbiji ne postoji specijalizovana FPV prodavnica.</b> Motori, ESC, FC,
-    elise, 6S baterije, VTX i ELRS idu iz EU (drone-fpv-racer.com, fpv24.com, tme.eu/rs) ili sa
-    KupujemProdajem. Odlično su pokriveni: <b>punjači, filament, 2020 profil i T-matice, mesingani
-    umeci, vijci, XT60/XT30</b>. Jedan prodavac na KP (Beograd/Zvezdara) rasprodaje FPV opremu u
-    kompletima — motori 20 €, FC/ESC 15 €, kamera+VTX 35 € — i vredi ga pitati šta tačno ima.</div>
+  <div class="note"><b>Pošteno o cenama.</b> Cene sa elektromodul-a i malina314 su pročitane sa sajta
+    7. 12. 2026. i stoje u tabeli. Za KP su dati <b>linkovi pretrage i opsezi</b>, ne cene — oglasi se
+    menjaju iz dana u dan i cena od pre nedelju dana bila bi laž. Sa elektroleum-a nije uzeta
+    nijedna cena jer sajt nije odgovorio.</div>
 
-  <h3>Tri ispravke iz nabavke</h3>
-  <ul>
-    <li><b>14 AWG = 2,5 mm².</b> Mikroprinc ima najviše 1,5 mm² (≈16 AWG) — za 6S/60 A glavni vod
-      nije dovoljno. Komplet kablova iz EU, ili udvoji 1,5 mm².</li>
-    <li><b>Balans konektor za 6S je JST-XH 7-pin</b> (6 ćelija + zajednička), ne 6-pin.
-      Mikroprinc ima do 4-pin; 7-pin (XHP-7) je na TME.</li>
-    <li><b>Ugradni panel XT60 se ne prodaje</b> ni u Srbiji ni u EU FPV prodavnicama. Zato je otvor
-      u repnoj ploči napravljen po meri <b>običnog XT60 ženskog</b> (16,4 × 8,6 mm): utisne se
-      iznutra i zalije epoksidom.</li>
-  </ul>
+  <h3>Umetci: M3 ili M4?</h3>
+  <p>Model koristi <b>M3</b> (<code>INS_D = 4.0</code>). Elektromodul ima samo M4 i više, pa M3 umetke
+    traži na KP. Ako ih ne nađeš, u <code>strelica.py</code> promeni <code>INS_D</code> na 5,6 i
+    <code>INS_L</code> na 7,0 — sve rupe prate same. Motori ipak traže M3, ali ti vijci dolaze sa motorima.</p>
 
   <h3>Pogon — i zašto ne A2212</h3>
   <div class="note red"><b>A2212 / 2450 KV nije dobar izbor za ovaj dron.</b>
     To je motor klase 22×12 mm za avione i „starije” kvadove: oko 55–60 g komad (naš račun je 32 g),
     osovina 3,17 mm sa adapterom (ne M5 navoj za 5″ elise), raspored vijaka 16×19 mm (naš nosač je 16×16),
-    i napravljen je za elise 8–10″ na 2–3S. Na 4S bi na 5″ elisi išao ka 36 000 o/min — izvan svog radnog
-    opsega, sa realnom šansom da se zvono i ležajevi raspadnu. Sa 5″ elisom na 3S daje samo ~350–450 g
-    potiska po motoru → potisak/masa ≈ 1,6, a za ovakav let treba ≥ 5.</div>
-  <p><b>KV koji si naveo je u pravu — samo klasa motora nije.</b> 2450 KV je upravo tipičan KV za 5″ na 4S.
-    Traži motor <b>2306/2207 velikog KV</b>, ne A2212:</p>
-  <div class="scroll"><table>
-    <thead><tr><th>Varijanta</th><th>Motor (4 kom)</th><th>Baterija</th><th>Elisa</th><th>Potisak/kom</th><th>P/M</th><th>Komentar</th></tr></thead>
-    <tbody>
-      <tr><td><b>A — preporuka</b></td><td>2207, 1950–2050 KV</td><td class="n">6S 1300–1500</td><td class="n">5×4,8×3 / 51466</td><td class="n">~1500 g</td><td class="n">~6,3</td><td>najbolji odnos brzine i autonomije</td></tr>
-      <tr><td>B — 4S</td><td>2306/2207, 2400–2500 KV</td><td class="n">4S 1500–1800</td><td class="n">5×4,3×3</td><td class="n">~1250 g</td><td class="n">~5,4</td><td>jeftinije, lakša baterija, manji domet</td></tr>
-      <tr><td>C — maksimum</td><td>2806,5, 1300–1500 KV</td><td class="n">6S 1800</td><td class="n">5×5×3 ili 6″</td><td class="n">~1900 g</td><td class="n">~6,5</td><td>+60 g mase, traži ESC 60 A</td></tr>
-    </tbody>
-  </table></div>
-  <p class="k">Potisak je proizvođačev podatak za statički potisak na nivou mora; u letu opada.
-    Nosač motora je 16×16 mm M3 — ako baš hoćeš da probaš motore koje imaš, u CAD-u promeni
-    <code>MOT_PAT</code> na <code>(16, 19)</code> i štampaj krakove ponovo.</p>
-
-  <h3>Realna brzina</h3>
-  <p>Brzina ovakvog drona je ograničena korakom elise, ne potiskom. Elisa 5×4,8″ na 6S 2050 KV
-    vrti ~27 000 o/min → teorijska brzina koraka ≈ 55 m/s (198 km/h), a u praksi se dobija 70–80 %
-    toga: <b>140–165 km/h</b> u horizontalnom letu, uz kratke šprintove u obrušavanju i više.
-    Za 300 km/h treba elisa mnogo većeg koraka, 8S i drugačiji trup — to nije isti dron.</p>
+    i napravljen je za elise 8–10″ na 2–3S. Sa 5″ elisom na 3S daje samo ~350–450 g potiska po motoru
+    → potisak/masa ≈ 1,3, a za ovakav let treba ≥ 5.</div>
+  <p><b>KV koji si naveo je u pravu — samo klasa motora nije.</b> Traži <b>2207</b> velikog KV:
+    4× 2207 1950–2150 KV na 6S, elise 5×4,8 za let i 5×6,5 za sprint.</p>
 
   <h3>Spisak komponenti</h3>
   <div class="scroll"><table>
     <thead><tr><th>Grupa</th><th>Komponenta</th><th>Predlog, cena i izvor</th><th>Kom</th><th>Masa</th></tr></thead>
     <tbody id="tbBom"></tbody>
   </table></div>
+
+  <h3>Gruba cena</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Grupa</th><th>din</th></tr></thead>
+    <tbody>
+      <tr><td>FPV pogon (4 motora, ESC, FC, VTX, kamera, ELRS, elise)</td><td class="n">28.000 – 48.000</td></tr>
+      <tr><td>2× LiPo 6S 1300 100C</td><td class="n">12.000 – 22.000</td></tr>
+      <tr><td>GNSS (modul + keramička antena + pigtail + bakarna traka)</td><td class="n">3.400</td></tr>
+      <tr><td>Konektori, PCB antene, buck, servo, umetci, žica, vijci</td><td class="n">4.500 – 6.500</td></tr>
+      <tr><td>ASA siva 1 kg</td><td class="n">2.500 – 3.500</td></tr>
+      <tr><td>Rampa (profil 2020, M8/M6, T-matice)</td><td class="n">2.500 – 4.000</td></tr>
+      <tr><td>Alat za umetke (jednom)</td><td class="n">800 – 1.400</td></tr>
+      <tr><td><b>ukupno</b></td><td class="n"><b>≈ 54.000 – 88.000</b></td></tr>
+    </tbody>
+  </table></div>
+  <p class="k">Bez alata i bez druge baterije, donja granica je oko 45.000 din.</p>
 
   <h3>Baterija — šta staje</h3>
   <p>Ležište u trupu prima paket do <b>45×38 mm</b> poprečno (dijagonala ≤ 64 mm) i do <b>95 mm</b>
@@ -324,13 +346,13 @@
   <h2>Lansirna rampa</h2>
   <p>Dron stoji na repu, dva klizača na trupu vode ga po šini, a graničnik na šini nosi težinu do
     poletanja. Ugao se bira sa 0 / 45 / 60 / 75 / 90° — vijak M6 kroz jednu od pet rupa u zglobu.
-    Po puštanju gasa dron pređe ~700 mm šine i napušta je na ~8–9 m/s (pri potisku/masa ≈ 6).</p>
+    Po puštanju gasa dron pređe ~700 mm šine i napušta je na ~7–8 m/s (potisak/masa ≈ 5,7 sa krilom).</p>
 
   <div class="specs">
     <div class="spec"><span>šina</span><b>2020 <em>· 800 mm</em></b></div>
     <div class="spec"><span>osnova</span><b>600+400 <em>mm, T</em></b></div>
     <div class="spec"><span>uglovi</span><b>0–90 <em>°</em></b></div>
-    <div class="spec"><span>elise iznad tla (60°)</span><b>236 <em>mm</em></b></div>
+    <div class="spec"><span>elise iznad tla (60°)</span><b>254 <em>mm</em></b></div>
     <div class="spec"><span>zazor elise–rampa</span><b>10,4 <em>mm</em></b></div>
     <div class="spec"><span>masa rampe</span><b>~1,6 <em>kg</em></b></div>
   </div>
@@ -366,8 +388,137 @@
       <tr><td>Kape profila</td><td class="n">3× štampane</td><td>usica za šator-klin (ankerisanje)</td></tr>
     </tbody>
   </table></div>
+  <div class="note"><b>Krila i rampa.</b> Model je proveren na sva četiri ugla (45/60/75/90°) sa
+    krilom — <b>nijednog dodira</b>. Krilo je na −30 do −120 mm od glavčine, a šina ide uz trup na
+    strani +X, pa prolazi ispod krila. Na 60° su elise 254 mm iznad tla, zazor do rampe 10,4 mm.</div>
   <div class="note"><b>Pre svakog lansiranja:</b> rampa ankerisana (klinovi ili 2 kg tereta na T),
-    graničnik zategnut, ugao zaključan vijkom, elise slobodne, nos u pravcu bez prepreka 50 m.</div>
+    graničnik zategnut, ugao zaključan vijkom, elise slobodne, <b>elevoni centrirani</b>, nos u
+    pravcu bez prepreka 50 m.</div>
+</section>
+
+<!-- ======================= KRILA I BRZINA ======================= -->
+<section id="sec-krila" class="wrap" hidden>
+  <h2>Krila umesto stabilizatora — šta dobijamo, šta gubimo</h2>
+  <p>Tražio si da se razmisli o krilima. Odgovor je: <b>vredi, i to mnogo</b> — ali ne tako što
+    se stabilizatori skinu, nego tako što se krilo <b>doda</b>. Zato postoje dve varijante iz istog
+    CAD-a: <code>WING = True</code> daje <b>Strelicu-K</b> (sa krilom), <code>WING = False</code>
+    daje <b>Strelicu-Q</b> (čist kvadrokopter).</p>
+
+  <div class="scroll"><table>
+    <thead><tr><th></th><th>Strelica-Q (bez krila)</th><th>Strelica-K (sa krilom)</th></tr></thead>
+    <tbody>
+      <tr><td>poletna masa</td><td class="n">870 g</td><td class="n">1045 g</td></tr>
+      <tr><td>štampano</td><td class="n">420 g</td><td class="n">531 g</td></tr>
+      <tr><td>napadni ugao u krstarenju</td><td class="n">~30°</td><td class="n"><b>~1°</b></td></tr>
+      <tr><td>otpor na 162 km/h</td><td class="n">6,78 N</td><td class="n"><b>4,22 N</b> (−38 %)</td></tr>
+      <tr><td>procena max (5×4,8)</td><td class="n">148 km/h</td><td class="n"><b>238 km/h</b></td></tr>
+      <tr><td>procena max (5×6,5)</td><td class="n">148 km/h</td><td class="n"><b>319 km/h</b></td></tr>
+      <tr><td>autonomija u krstanju</td><td class="n">~3,5 min</td><td class="n"><b>18–22 min</b></td></tr>
+      <tr><td>EU klasa od 2027.</td><td class="n"><b>C1</b> (&lt; 900 g)</td><td class="n">preko 900 g → A3</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>Zašto je dobitak toliki.</b> Kvadrokopter bez krila mora da se <i>nagne</i> da
+    bi išao napred — trup leti pod ~30° u odnosu na struju, i tada glavni član otpora nije trenje
+    nego <b>poprečni otpor</b> vitkog tela, koji zavisi od bočne površine (733 cm²), ne od glatkoće
+    obrisa. Krilo nosi težinu, pa trup ostaje <b>duž struje</b>. Krilo doduše <i>dodaje</i> 0,90 N
+    parazitnog otpora, ali ukida kaznu od 30° napadnog ugla — neto −2,56 N.</div>
+
+  <h3>Krilo — brojke</h3>
+  <div class="specs">
+    <div class="spec"><span>raspon</span><b>500 <em>mm</em></b></div>
+    <div class="spec"><span>tetiva</span><b>90 <em>mm</em></b></div>
+    <div class="spec"><span>površina</span><b>4,50 <em>dm²</em></b></div>
+    <div class="spec"><span>vitkost</span><b>5,56</b></div>
+    <div class="spec"><span>opterećenje</span><b>232 <em>g/dm²</em></b></div>
+    <div class="spec"><span>prevlačenje</span><b>68 <em>km/h</em></b></div>
+    <div class="spec"><span>najbolja finesa</span><b>7,0</b></div>
+    <div class="spec"><span>rezerva stabilnosti</span><b>21 <em>% tetive</em></b></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h4>Presek: ravan trbuh</h4><p>12 % debljine, celokupna debljina na jednoj
+      strani. Nije najbolji profil — ali je jedini koji se štampa <b>bez ijedne podrške</b> i daje
+      uzgon na nultom uglu postavljanja.</p></div>
+    <div class="card"><h4>Ramenjača kroz trup</h4><p>Štampana greda 7×11 mm prolazi kroz donji
+      trup <b>14 mm iznad baterije</b> i nosi oba krila. Četiri M3 iz trbuha; krila se skidaju za
+      transport.</p></div>
+    <div class="card"><h4>Elevoni</h4><p>26 % tetive, raspon 118–246 mm po strani, šarke od
+      <b>filamenta 1,75 mm</b> na tri stanice. Dva MG90S u trbuhu, svaki pod svojim kapkom.</p></div>
+    <div class="card"><h4>Zazor do elisa</h4><p>Diskovi su na (±81, ±81) mm sa r = 63,5 — najbliža
+      tačka je 17,8 mm od ose. Krilo ima <b>8,2 mm</b> na −X i <b>14,0 mm</b> na +X strani.
+      Elise veće od 5″ ne idu.</p></div>
+    <div class="card"><h4>Peraja ostaju</h4><p>Ona su stajni trap, i daju propinjanju i skretanju
+      repni krak koji krilo nema. Koštaju svega <b>0,147 N</b> od 4,22 N — nema razloga da se
+      skidaju.</p></div>
+    <div class="card"><h4>Šta se gubi</h4><p>+175 g mase, +2 servoa i tačke kvara, raspon 500 mm
+      za transport, i <b>prelazak preko 900 g</b> — po EU pravilima od 2027. to je A3, ne C1.
+      Lebdenje je takođe osetljivije na bočni vetar.</p></div>
+  </div>
+
+  <h2>Brzina — šta je realno i šta treba za 300 km/h</h2>
+  <p>Brzina ovakvog drona je ograničena sa <b>dve strane</b>: snagom (otpor raste sa kvadratom
+    brzine) i <b>korakom elise</b> (elisa ne može da gura vazduh brže nego što ga „zavrće”).
+    Manja od dve granice je stvarna.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Granica</th><th>5×4,8</th><th>5×6,5</th><th>Odakle</th></tr></thead>
+    <tbody>
+      <tr><td>granica snage</td><td class="n">319 km/h</td><td class="n">319 km/h</td><td>6S × 28 A × η (ESC 0,95 · motor 0,82 · elisa 0,70) = 1858 W na vratilima</td></tr>
+      <tr><td>granica koraka</td><td class="n"><b>238 km/h</b></td><td class="n">323 km/h</td><td>38 340 o/min × korak × 0,85 proklizavanja</td></tr>
+      <tr><td><b>procena max</b></td><td class="n"><b>238 km/h</b></td><td class="n"><b>319 km/h</b></td><td>manja od dve</td></tr>
+      <tr><td>Mah na vrhu elise</td><td class="n">0,70</td><td class="n">0,70</td><td>granica je 0,80 → 40 904 o/min</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="note"><b>300 km/h: da, ali kao šprint od 35–40 s.</b> Na 300 km/h (83,3 m/s) otpor je
+    <b>12,9 N</b>, što traži <b>1558 W</b> na vratilima, <b>2000 W</b> iz baterije i
+    <b>≈ 94 A sa 6S</b>. Na paketu 1300 mAh to je oko <b>70 C</b> — moguće, ali paket se prazni za
+    ~50 s, a motori 2207 na 94 A idu preko svog trajnog režima. Zato: elisa <b>5×6,5</b>, pun gas
+    u ravnom letu, i realno <b>30–40 sekundi</b> na toj brzini. U obrušavanju i više.</div>
+  <p class="k">Metod: osni otpor po budžetu komponenti (Hoerner/Raymer), indukovani po Oswaldu
+    (e = 0,85), elisa po koraku i Mahu na vrhu. Prvi red veličine — ne zamena za merenje.</p>
+
+  <h3>Šta bi trebalo promeniti za 300 km/h stabilno</h3>
+  <ul>
+    <li><b>Elisa 5×6,5 ili 6×6</b> — bez većeg koraka 238 km/h je zid, koliko god snage dodao.</li>
+    <li><b>LiPo 100 C ili više.</b> 1300 mAh × 70 C = 91 A. Paket od 50 C bi pao u naponu pre nego
+      što dron dođe do brzine.</li>
+    <li><b>ESC 55–60 A trajno</b>, ne 45 A.</li>
+    <li><b>Obavezno bidirekcioni DShot i RPM filter.</b> Prva svojstvena frekvencija štampanog
+      kraka je 410–460 Hz, a motorski red na 35 000 o/min je 583 Hz — blizu je, i bez RPM filtra
+      bi se to čulo i u gasu i u videu.</li>
+  </ul>
+
+  <h2>Antene — sve unutra, nula otpora</h2>
+  <p>Pitao si za namotavanje antene od žice 0,5 mm² na štampanom kalupu, ili flat PCB antene
+    zalepljene na šasiju. <b>Odgovor je: oboje, svaka za svoj opseg.</b></p>
+  <div class="cards">
+    <div class="card"><h4>5,8 GHz: namotana od žice</h4><p>Cloverleaf = tri petlje obima λ = 51,7 mm.
+      Kalup <code>kalup_antene_58</code> ima trn ⌀16,45 mm (λ/π) i tri kraka pod 120°. Žica 0,8 mm
+      (0,5 mm²) je <b>idealna</b>: dubina prodiranja bakra na 5,8 GHz je 0,86 µm, pa struja ionako
+      teče po površini — debljina ne smeta, a krutost drži oblik.</p></div>
+    <div class="card"><h4>Postavljena unutra, osom po X</h4><p>Cloverleaf ima nule duž svoje ose.
+      Postavljena osom po X, nule gledaju <b>gore i dole</b> u krstanju — tamo gde pilota nema.
+      ASA je providna za RF (ε<sub>r</sub> ≈ 3,1, gubitak ~0,3 dB kroz zid 1,4 mm).</p></div>
+    <div class="card"><h4>2,4 GHz: flat PCB</h4><p>Za ELRS je PCB antena bolja od namotane — jeftina
+      (130 din), tanka i već prilagođena na 50 Ω. Dve, na ležištima pod <b>60°</b> i <b>300°</b>
+      (120° jedna od druge), daju pravi „true diversity”.</p></div>
+    <div class="card"><h4>Rezultat</h4><p>Otpor antena: <b>0,450 N → 0,085 N → 0,000 N</b>. U trupu
+      nema nijedne SMA rupe. Nema ni antene koja se lomi pri sletanju na rep.</p></div>
+  </div>
+  <div class="note"><b>Kalup 2,4 GHz postoji, ali ga verovatno nećeš koristiti.</b>
+    <code>kalup_antene_24</code> ima trn ⌀39,8 mm — takva antena je ⌀56 mm i ne staje u trup ⌀72 bez
+    savijanja. Ima smisla za <b>zemaljsku stranu</b> (daljinski), ne za dron.</div>
+
+  <h3>GNSS — keramički patch u nosu</h3>
+  <p>Iz KP oglasa 137256486: aktivna keramička antena 28×28×7,2 mm sa u.FL, 360 din. Ležište u nosu
+    je napravljeno <b>po njenim merama</b> i nagnuto <b>50°</b> — to je polovina između zenita u
+    lebdenju (+Z, duž trupa) i zenita u krstanju (−X, normalno na trup), pa je u obe faze leta
+    najviše 25° od optimuma, što je oko 1 dB gubitka.</p>
+  <div class="note"><b>Pošteno o masi (ground plane).</b> Prodavac navodi pojačanje &gt;3 dBic
+    <b>na masi 7×7 cm</b>. Toliko ne staje u trup ⌀72 mm. U model je ušla masa
+    <b>42×42 mm</b> od samolepljive bakarne trake — to je oko <b>1,5 dB</b> manje pojačanja i nešto
+    lošiji odnos prema odbijenim signalima. Za navigaciju i povratak kući je sasvim dovoljno; za
+    RTK centimetarsku tačnost nije.</div>
 </section>
 
 <!-- ======================= SISTEM ======================= -->
@@ -415,10 +566,18 @@
     <span class="arrow">·</span>
     <span class="node">kamera</span><span class="arrow">→</span>
     <span class="node">VTX 5,8 GHz (OSD preko FC)</span><span class="arrow">→</span>
-    <span class="node">SMA antena (−X)</span>
+    <span class="node">cloverleaf <b>u trupu</b> (−X)</span>
   </div>
-  <p>Kablovi motora idu kanalom u kraku (ispod Al cevi), ulaze u trup kroz otvor u glavčini i
-    izlaze na ESC. Kanal je 8×10 mm — dovoljno za 3 žice 20 AWG po motoru.</p>
+  <div class="flow">
+    <span class="node sig">2× flat PCB 2,4 GHz (60° / 300°)</span><span class="arrow">→</span>
+    <span class="node sig">ELRS „true diversity”</span>
+    <span class="arrow">·</span>
+    <span class="node">buck 5 V</span><span class="arrow">→</span>
+    <span class="node">2× servo MG90S (elevoni)</span>
+  </div>
+  <p>Kablovi motora idu kanalom u kraku (3,6 × 10 mm, izlaz na 94–100 mm od ose), ulaze u trup kroz
+    otvor u glavčini i izlaze na ESC — dovoljno za 3 žice 20 AWG po motoru. Kablovi servoa idu
+    žlebom u ramenjači.</p>
 
   <h3>Hlađenje</h3>
   <p>Vazduh ulazi kroz 4 proreza 16×3,5 mm na +X strani gornjeg trupa (nadpritisak u letu), prolazi
@@ -483,9 +642,12 @@
       vukao mrtvu zonu ⌀73. Sada 11,3° na 55 mm: strujanje ostaje priljubljeno, baza je ⌀50.</p></div>
     <div class="card"><h4>Glavčina i kapa gondole</h4><p>Glavčina je bila prsten ⌀75 na trupu ⌀72 —
       sad je u ravni. Kapa gondole je bila vitkosti 0,38 (skoro polulopta), sada 0,94.</p></div>
-    <div class="card"><h4>Antena i klizači</h4><p>Rupa za SMA nagnuta 55° unazad, pa antena leži niz
-      trup umesto poprečno: −0,37 N iz jedne izmene. Stopa klizača: ⌀14 → elipsa 14×34 u pravcu
-      leta.</p></div>
+    <div class="card"><h4>Antena i klizači</h4><p>Prvo je rupa za SMA nagnuta 55° unazad (−0,37 N),
+      a potom je <b>cela antena preseljena u trup</b> i preostalih 0,085 N otišlo je na nulu.
+      Stopa klizača: ⌀14 → elipsa 14×34 u pravcu leta.</p></div>
+    <div class="card"><h4>Krakovi u istoj ravni</h4><p>Dok su kroz trup išle dve ukrštene Al cevi,
+      morale su da se mimoiđu — zato su krakovi bili na +8 i −6 mm po Z. Bez cevi su <b>sva četiri
+      u istoj ravni</b>: isti deo ×4, simetrično propinjanje i valjanje, niža glavčina.</p></div>
   </div>
 
   <h3>Stabilizatori — šta rade i šta ne rade</h3>
@@ -506,43 +668,71 @@
     <b>neutralno do blago pozitivno</b>: peraja ubijaju nasumično okretanje u brzom letu i obaranju,
     a stabilnost drži žiroskop. Produženi rep iz aerodinamičke prerade dao je i tih +0,07 kalibra. Ako hoćeš nešto više, u <code>strelica.py</code> promeni <code>FIN_R_TIP</code>
     na 80 ili 90 — brojke su u tabeli, ostalo se preračuna samo.</div>
-  <div class="note"><b>Ovo nisu krila.</b> Peraja ne prave uzgon i ne produžavaju dolet. Ako hoćeš
-    pravi let na krilu (tail-sitter avion koji poleće vertikalno pa se prevrne u horizontalni let),
-    to je druga letelica: dva krila raspona ~700 mm, elevoni, dva servo-a i INAV/ArduPilot umesto
-    Betaflight-a. Može se uraditi na istoj glavčini i istim cevima — reci ako hoćeš i tu varijantu.</div>
+  <div class="note"><b>Ovo nisu krila — ali krila sada postoje.</b> Peraja ne prave uzgon i ne
+    produžavaju dolet; ona su stajni trap i repni krak. Pravi let na krilu je <b>urađen</b>:
+    krilo raspona 500 mm sa elevonima i dva servoa, ArduPlane QuadPlane umesto Betaflight-a.
+    Sve je u tabu <i>Krila i brzina</i>.</div>
 
   <h3>Masa i težište</h3>
   <p>Procena mase je iz modela: zapremina ljuske (4 perimetra) + ispuna, po materijalu, plus katalog
-    masa kupovnih delova. Težište ispada <b>164 mm od dna repa</b>, tj. nešto ispod
-    sredine — za tail-sitter koji poleće pravo to je u redu, a u letu se ponaša kao normalan kvad.
-    Detaljna tabela je u <code>izvestaj.json</code>.</p>
-  <div class="note">Poletna masa <b>~872 g</b> sa 6S 1300 mAh — ispod 900 g, dakle u klasi C1 po EU
-    pravilima koja u Srbiji važe od 1. 3. 2027. Sa 4S 1500 mAh je još oko 35 g manje.</div>
+    masa kupovnih delova. Težište ispada <b>163 mm od dna repa</b>. Detaljna tabela je u
+    <code>izvestaj.json</code>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Varijanta</th><th>Štampano</th><th>Poletna masa</th><th>EU klasa od 2027.</th></tr></thead>
+    <tbody>
+      <tr><td><b>Strelica-K</b> (sa krilom)</td><td class="n">531 g</td><td class="n">1045 g</td><td>preko 900 g → <b>A3</b></td></tr>
+      <tr><td>Strelica-Q (bez krila)</td><td class="n">420 g</td><td class="n">870 g</td><td>ispod 900 g → <b>C1</b></td></tr>
+    </tbody>
+  </table></div>
+  <div class="note"><b>Pošteno o klasi.</b> Sa krilom dron prelazi 900 g i po EU pravilima koja u
+    Srbiji važe od 1. 3. 2027. <b>ne može u C1</b> — ostaje A3 (dalje od ljudi, 150 m od naselja).
+    Ko hoće C1, štampa Strelicu-Q (<code>WING = False</code>). Po važećem Pravilniku 1/2020 oba su
+    <b>klasa 2</b> (500 g – 5 kg).</div>
 </section>
 
 <!-- ======================= MONTAŽA ======================= -->
 <section id="sec-montaza" class="wrap" hidden>
   <h2>Montaža</h2>
+  <p>Nema cevi, nema bušenja, nema šablona. Sve je štampano i sve se spaja vijcima u mesingane
+    umetke. Redosled je važan na dva mesta: <b>umetci idu pre svega ostalog</b>, a
+    <b>ramenjača ulazi u trup pre nego što se trup zatvori</b>.</p>
   <ol>
-    <li><b>Umetci.</b> Lemilicom na 230 °C utisni M3 mesingane umetke (⌀4,0 mm rupe): 4 u glavčinu
-      za stek, 6 u spojeve trupa, 1 za klizač A, 1 za klizač B, 2 u rep za ploču konektora.
-      Pritisni vertikalno, bez uvrtanja. Umetak u ASA ide lakše nego u PETG — ne gurati preduboko.</li>
-    <li><b>Cevi.</b> Izbuši dve Al cevi 200 mm po šablonu. Provuci ih kroz glavčinu (cev A u kanal
-      na +8 mm, cev B na −6 mm), poravnaj i stegni centralnim M3×40 sa nylock navrtkom.</li>
-    <li><b>Krakovi.</b> Navuci svaki krak na kraj cevi do glavčine i pričvrsti M3×16 kroz cev
-      (glava u upustu, navrtka u šestougaonom ležištu). Motore pričvrsti M3×8 kroz nosač
-      — vijci se dohvataju kroz rupe u gondoli odvijačem.</li>
-    <li><b>Elektronika.</b> ESC na stek stubiće (gumeni prsteni), kondenzator na ulazu ESC-a,
-      FC iznad sa strelicom ka +X, VTX na vrh. Kamera u ležište nosa, 2× M2 bočno.</li>
-    <li><b>Repna ploča.</b> Zalemi ugradni XT60 paralelno na vod baterije i JST-XH na balans vod,
-      pa ploču pričvrsti sa 2× M3×10 iz dna.</li>
-    <li><b>Zatvaranje.</b> Gornji trup na glavčinu (3× M3×10), nos na gornji trup (3× M3×10),
-      donji trup na glavčinu (3× M3×10). Rep se stavlja bajonetom: nasloni, okreni 25° do upadanja zuba.</li>
-    <li><b>Klizači.</b> klizač A i B sa M3×12 u trup (varijanta 2020 ili DIN). Nogu nema —
-      stabilizatori na repu su ujedno i stajni trap, pa se ništa ne montira.</li>
+    <li><b>Umetci — 31 M3.</b> Lemilica na 220 °C, rupe ⌀4,0 mm, dubina 6 mm:
+      <b>11</b> u glavčinu (4 za stek, 3+3 za spojeve trupa, 1 za klizač A), <b>2 po kraku</b> (8),
+      <b>3</b> u nos, <b>2</b> u gornji trup (nosač antene), <b>1</b> u donji trup (klizač B),
+      <b>2</b> u rep (ploča konektora) i <b>4</b> u ramenjaču. Umetke u krak utisni <i>pre</i>
+      svega — posle je unutrašnjost čepa nedostupna.</li>
+    <li><b>Krakovi.</b> Čep ulazi u ležište glavčine <i>sa strane</i>, zazor 0,15 mm po površini —
+      ide prstima. Odozdo kroz glavčinu <b>2× M3×12</b> (glava u upustu ⌀6,6) u umetke u čepu,
+      ~1,2 Nm. Motori: <b>4× M3×8</b> odozdo, vijci se dohvataju kroz otvore u dnu gondole.</li>
+    <li><b>Nos.</b> Bakarna traka <b>42×42 mm</b> na ravan džep (masa za GNSS), patch 28×28 mm na
+      nju pod 50°, u.FL kabl kroz prolaz ⌀8 mm. Kamera u ležište, <b>2× M2×8</b> bočno.</li>
+    <li><b>Antene.</b> Namotaj cloverleaf na <code>kalup_antene_58</code> (žica 0,8 mm, tri petlje
+      po 51,7 mm), zalemi na RG178, nosač <b>2× M3×8</b> na −X stranu gornjeg trupa. Dve flat PCB
+      antene 2,4 GHz zalepi na ležišta 14×46 mm na 60° i 300° i poveži na oba u.FL ulaza ELRS-a.</li>
+    <li><b>Elektronika.</b> ESC na stubiće steka (gumeni prsteni), kondenzator 1000 µF direktno na
+      ulaz ESC-a, FC iznad <b>strelicom ka +X</b>, VTX na vrh. GNSS modul na palubu nosa.</li>
+    <li><b>Ramenjača i krila</b> (samo Strelica-K). Ramenjača kroz tunel u donjem trupu —
+      <b>pre zatvaranja trupa i pre baterije</b>. Krilo na ramenjaču (sedlo prati ⌀72 mm),
+      <b>2× M3×16</b> sa trbuha na 48 i 78 mm od ose. Servo u prolazni džep (y = 104 mm), kabl kroz
+      žleb u ramenjači, <code>kapak_servo</code> preko njega sa <b>2× M2,5×8</b>.</li>
+    <li><b>Elevoni.</b> Uklopi ušice u proreze krila i provuci <b>šipku od filamenta 1,75 mm,
+      ~150 mm</b>, kroz sve tri stanice šarke; krajeve zagrej i spljoska. Potisna šipka od servoa do
+      roga (y = 134 mm); centriraj elevon na 0° pre nego što stegneš rog.</li>
+    <li><b>Rep i zatvaranje.</b> Ugradni XT60 paralelno na vod baterije, JST-XH na balans vod,
+      ploča <b>2× M3×10</b> iz dna. Gornji trup na glavčinu (3× M3×10), nos na gornji trup
+      (3× M3×10), donji trup na glavčinu (3× M3×10). Rep ide bajonetom: nasloni i okreni 25°.</li>
+    <li><b>Klizači.</b> <b>M3×12</b> u trup — <code>klizac_A/B</code> za 2020 ili
+      <code>klizac_din_A/B</code> za DIN TS35. Nogu nema: stabilizatori na repu su stajni trap.</li>
   </ol>
+  <div class="note"><b>Krak je potrošni deo.</b> 34 g i ~2 h štampe. Drži jedan rezervni: posle
+    udarca se menja samo krak, sa dva vijka, za pet minuta. To je i glavna cena izbacivanja
+    aluminijuma — plastika manje prašta udarac, ali se zato menja bez alata.</div>
 
-  <h2>Podešavanje (Betaflight)</h2>
+  <h2>Podešavanje</h2>
+  <p>Strelica-K ide na <b>ArduPlane QuadPlane</b> (frame class 7 „Tailsitter”,
+    <code>Q_TAILSIT_ENABLE = 1</code>, <code>Q_TAILSIT_MOTMX = 15</code>) — on zna prelaz iz
+    lebdenja u let na krilu. Strelica-Q može i na Betaflight. Dalje je Betaflight deo:</p>
   <div class="scroll"><table>
     <thead><tr><th>Stavka</th><th>Vrednost</th><th>Zašto</th></tr></thead>
     <tbody>
@@ -587,12 +777,12 @@
   <h2>Pravila za letenje u Srbiji</h2>
   <ul>
     <li><b>Do 28. 2. 2027.</b> važi Pravilnik o bespilotnim vazduhoplovima (Sl. glasnik RS 1/2020).
-      Dron od ~950 g je klasa 2 (500 g – 5 kg): obavezan upis u evidenciju CAD-a (Direktorat civilnog
-      vazduhoplovstva), osiguranje i odobrenje leta za većinu scenarija.</li>
+      <b>Obe varijante</b> (870 g i 1045 g) su klasa 2 (500 g – 5 kg): obavezan upis u evidenciju
+      CAD-a (Direktorat civilnog vazduhoplovstva), osiguranje i odobrenje leta za većinu scenarija.</li>
     <li><b>Od 1. 3. 2027.</b> primenjuju se pravila usklađena sa EU (2019/947): registracija operatora,
-      online obuka i ispit A1/A3, oznaka operatora na dronu. Ispod 900 g i uz C1 oznaku ide lakša
-      potkategorija; ovaj dron bez prepravki spada u A3 — minimum 150 m od stambenih, poslovnih i
-      industrijskih zona, bez ljudi u blizini.</li>
+      online obuka i ispit A1/A3, oznaka operatora na dronu. <b>Strelica-K (1045 g) prelazi prag od
+      900 g</b> i ne može u C1 — spada u A3: minimum 150 m od stambenih, poslovnih i industrijskih
+      zona, bez ljudi u blizini. <b>Strelica-Q (870 g)</b> ostaje ispod praga.</li>
     <li><b>Visina</b> do 120 m od tla, u vidnom polju, dalje od aerodroma (kontrolisane zone zahtevaju
       odobrenje), nikad nad skupom ljudi.</li>
     <li><b>RATEL:</b> video predajnik 5,8 GHz je dozvoljen do 25 mW EIRP; 2,4 GHz do 10 mW (do 100 mW
@@ -606,10 +796,14 @@
   <ul>
     <li><code>strelica-dron/cad/strelica.py</code> — parametarski model, sve mere na jednom mestu.
       Pokreni <code>python strelica.py</code> za STL i STEP, <code>--check</code> za provere.</li>
-    <li><code>strelica-dron/stl/</code> — gotovi STL-ovi, već okrenuti za štampu.</li>
+    <li><code>strelica-dron/stl/</code> — <b>25 gotovih STL-ova</b>, već okrenutih za štampu
+      (uključujući kalupe za namotavanje antena).</li>
     <li><code>strelica-dron/step/</code> — STEP po delu + sklopovi (dron, dron na rampi 60°).</li>
-    <li><code>strelica-dron/izvestaj.json</code> — mase, težište, sudari, zazori, provera štampača.</li>
-    <li><code>strelica-dron/README.md</code> — spisak komponenti sa linkovima i cenama, montaža, pravila.</li>
+    <li><code>strelica-dron/izvestaj.json</code> — mase, težište, sudari, zazori, provera štampača,
+      budžet otpora, procena brzine za obe varijante, neutralna tačka i rezerva stabilnosti.</li>
+    <li><code>strelica-dron/README.md</code> — BOM sa linkovima i cenama (4 izvora), montaža,
+      antene, krila, brzina, pravila.</li>
+    <li><code>strelica-dron/slike/</code> — renderi (izo, bok, nos, rep, presek, krilo, trbuh, rampa).</li>
   </ul>
 </section>
 
@@ -628,17 +822,22 @@
 <script>
 /* ---------- tabele ---------- */
 const PARTS=[
- ["glavcina","1","ASA","35 %","donji čep na ploči, brim","64 g"],
- ["trup_gornji","1","ASA","22 %","uspravno, cev","25 g"],
- ["trup_donji","1","ASA","22 %","uspravno, cev","38 g"],
- ["nos_kamera25 <span class='k'>ili</span> nos_kamera40","1","ASA","20 %","osnovom na ploči","44 g"],
+ ["glavcina","1","ASA","25 %","donjim vencem na ploči, brim","79 g"],
+ ["trup_gornji","1","ASA","22 %","uspravno, cev","27 g"],
+ ["trup_donji","1","ASA","22 %","uspravno, cev","44 g"],
+ ["nos_kamera25 <span class='k'>ili</span> nos_kamera40","1","ASA","20 %","osnovom na ploči","46 g"],
  ["rep <span class='k'>+ 4 stabilizatora</span>","1","ASA","20 %","suknjom na ploči, brim 5 mm","69 g"],
- ["krak","4","ASA","30 %","motorskom ravni na ploči","4× 31 g"],
+ ["krak","4","ASA","30 %","<b>na izlaznoj ivici</b> — bez podrške","4× 34 g"],
+ ["krilo <span class='k'>L + D (ogledalo)</span>","2","ASA","15 %","<b>ravnim trbuhom na ploči</b>","2× 41 g"],
+ ["elevon <span class='k'>L + D</span>","2","ASA","20 %","ravnom stranom na ploči","2× 8 g"],
+ ["kapak_servo <span class='k'>L + D</span>","2","ASA","25 %","prirubnicom na ploči","2× 4 g"],
+ ["ramenjaca","1","ASA","60 %","ležeći (slojevi duž savijanja)","14 g"],
+ ["nosac_antene","1","ASA","40 %","ravno","2 g"],
  ["ploca_konektora","1","ASA","60 %","ravno, cep nagore","3 g"],
  ["kapica_porta","1","TPU 95A <span class='k'>ili ASA</span>","40 %","ravno","2 g"],
  ["klizac_A / klizac_B","1+1","ASA","100 %","glavom na ploči","3 g"],
  ["klizac_din_A / klizac_din_B","1+1","ASA","100 %","na boku","8 g"],
- ["sablon_busenje","1","ASA","15 %","ravno, brim","—"],
+ ["kalup_antene_58 / _24","1+1","ASA","100 %","osnovom na ploči","—"],
  ["rampa_zglob","1","ASA","40 %","ravno","—"],
  ["rampa_stopa","1","ASA","40 %","bokom na ploči","—"],
  ["rampa_granicnik","1","ASA","40 %","sedlom uspravno","—"],
@@ -646,31 +845,36 @@ const PARTS=[
  ["rampa_kapa_profila","3","ASA","25 %","ravno","—"]
 ];
 const BOM=[
- ["pogon","Motor 2207 1950–2150 KV (6S)","DeepSpace Pulsar 2207 2150KV — 18,62 € (drone-fpv-racer) ili Axisflying AE2207 1960KV — 18,90 € (fpv24)","4","128 g"],
- ["pogon","Elisa 5″ trokraka","HQProp ETHIX P3 5.1×3×3 — 2,99 € set","4+4 rez.","17 g"],
- ["pogon","4-u-1 ESC 55 A, 6S, 30×30","Flywoo GOKU G55M AM32 — 45,90 €","1","—"],
- ["upravljanje","Poletni kontroler 30,5×30,5","AxisFlying ECO F405 8S sa baro — 39,90 €; ili Aikon F405+60A stack 71,90 € (FC+ESC)","1","24 g"],
- ["upravljanje","Prijemnik ELRS 2,4 GHz","RadioMaster XR2 Nano — 11,90 €","1","1,5 g"],
- ["upravljanje","GPS M10 sa kompasom","Mad StarNav-M10 K12+ — 15,90 €","1","8 g"],
- ["napajanje","Baterija 6S 1300–1500","CNHL Black Series 1500 130C — 33,06 €; u Srbiji SUNPADOW 1300 — 60 € (Kruševac)","1–3","210 g"],
- ["napajanje","Kondenzator 1000 µF / 35 V","low-ESR, na ulazu ESC-a","1","4 g"],
- ["napajanje","XT60 ženski za repnu ploču","Mikroprinc par M+F — 156 RSD","1 par","8 g"],
- ["napajanje","JST-XH 7-pin (balans 6S)","TME: XHP-7 kućište ili B7B-XH-A header","1","3 g"],
- ["napajanje","Kabl 14 AWG + XT60 par","ETHIX Quad-Builder Cable Set — 17,90 € (u Srbiji nema 2,5 mm²)","1","22 g"],
- ["FPV","Kamera micro 19 mm","Caddx Ratel 2 Micro — 36,90 €","1","6 g"],
- ["FPV","VTX 5,8 GHz 25 mW","BetaFPV Air VTX — 14,90 € (odgovara RATEL limitu)","1","6 g"],
- ["FPV","Antena 5,8 GHz RHCP SMA","Menace Thrasher — 9,80 €","1","—"],
- ["okov","M3 mesingani umetak 4,0×6","KupujemProdajem — 25 din/kom","25","—"],
- ["okov","M3 vijci 8/10/12/16/40, nylock","set M2/M3 650 din + lokalna šrafovska roba","≈40","16 g"],
- ["okov","Al kvadratna cev 10×10×1","2× 200 mm — Neotehnika NS, telefonom 021/47-21-764","2","39 g"],
- ["rampa","Profil 2020","800 + 600 + 400 mm — KP Užice, 1.180 din/kom","3","—"],
- ["rampa","M5 T-matica + vijak","KP Beograd — 15–25 din/kom","12","—"],
- ["rampa","DIN šina TS35 (alternativa)","TME 35×7,5 ~1,64 $/m; u Srbiji elektro-veleprodaje po ponudi","1 m","—"],
+ ["pogon","Motor 2207 1950–2150 KV (6S)","KP, 2.500–4.500 din/kom — <a href='https://www.kupujemprodajem.com/pretraga?keywords=2207%20motor'>pretraga 2207</a>","4","128 g"],
+ ["pogon","Elisa 5×4,8 (let) i 5×6,5 (sprint)","KP, 400–900 din/set — <a href='https://www.kupujemprodajem.com/pretraga?keywords=elise%205%20inca%20fpv'>elise 5″</a>","8+8","17 g"],
+ ["pogon","4-u-1 ESC 45–50 A, 30,5×30,5, AM32/BLHeli_32","KP, 5.000–9.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=4in1%20esc%20fpv'>4in1 ESC</a>","1","—"],
+ ["upravljanje","Kontroler leta F405/F722, 30,5×30,5","KP, 4.000–8.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=flight%20controller%20f405'>FC F405</a>","1","24 g"],
+ ["upravljanje","ELRS 2,4 GHz prijemnik, „true diversity” (2× u.FL)","KP, 1.500–3.500 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=elrs%20prijemnik'>ELRS</a>","1","1,5 g"],
+ ["upravljanje","Servo MG90S metalni 9 g (elevoni)","<b>elektromodul 600 din/kom</b> — <a href='https://elektromodul.rs/mg90s-metalni-servo-za-samoizgradnju/'>MG90S</a>","2","26 g"],
+ ["upravljanje","Potisne šipke 1,2 mm + klevis","KP, 300–700 din","1 set","—"],
+ ["navigacija","GNSS modul Neo-M8N (UBX), backup baterija","<b>elektromodul 2.000 din</b> — <a href='https://elektromodul.rs/neo-m8n-gps-modul-za-mikrokontrolere/'>Neo-M8N</a>; alternativa Waveshare L76K 1.690 din (malina314, samo NMEA)","1","8 g"],
+ ["navigacija","<b>Keramička aktivna GNSS antena</b> 28×28×7,2, u.FL, 3–5 V","<b>KP 360 din</b> — <a href='https://www.kupujemprodajem.com/elektronika-i-komponente/moduli-za-samoizgradnju/keramicka-gps-antena/oglas/137256486'>oglas 137256486</a> — <i>po njoj je napravljeno ležište u nosu</i>","1","14 g"],
+ ["navigacija","Pigtail SMA → u.FL/IPEX RG178","<b>elektromodul 220 din</b> — <a href='https://elektromodul.rs/sma-na-ufl-ipex-rg178-pigtail-kabal-cena-srbija/'>SMA-uFL</a>","1","—"],
+ ["navigacija","Samolepljiva bakarna traka 20 mm × 10 m (masa pod patch)","<b>elektromodul 820 din</b> — <a href='https://elektromodul.rs/samolepljiva-bakarna-traka-za-emi-zastitu-20mmx10m/'>bakarna traka</a>","1","—"],
+ ["FPV","Kamera micro analogna 19×19","KP, 2.000–4.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=fpv%20kamera%20micro'>fpv kamera</a>","1","6 g"],
+ ["FPV","VTX 5,8 GHz 20×20, do 25 mW (RATEL)","KP, 2.500–5.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=vtx%205.8%20fpv'>VTX 5.8</a>","1","6 g"],
+ ["FPV","<b>Antena 5,8 GHz — namotana od žice</b>","žica 0,5 mm² (0,8 mm) na štampanom kalupu + u.FL pigtail RG178 <b>300 din</b> (elektromodul)","1","5 g"],
+ ["FPV","Flat PCB antena 2,4 GHz 4 dBi sa IPEX (ELRS diverziti)","<b>elektromodul 130 din/kom</b> — <a href='https://elektromodul.rs/2-4ghz-4dbi-wifi-interna-antena-pcb-ipx-ipex/'>PCB 4 dBi</a>","2","3 g"],
+ ["napajanje","Baterija 6S 1300 mAh, <b>100 C ili više</b>","KP, 6.000–11.000 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=lipo%206s%201300'>6S 1300</a>","2","210 g"],
+ ["napajanje","Kondenzator 1000 µF / 35 V low-ESR","na ulazu ESC-a","1","4 g"],
+ ["napajanje","<b>Ugradni XT60</b> (Amass XT60H + XT60E)","<b>elektromodul 350 din</b> — <a href='https://elektromodul.rs/amass-xt60hxt60e-originalni-konektor-ugradni/'>XT60E</a>","1","8 g"],
+ ["napajanje","XT60 par muški/ženski","<b>elektromodul 140 din</b> — <a href='https://elektromodul.rs/xt-60-musko-zenski-konektor-cena-srbija/'>XT60 par</a>","2","—"],
+ ["napajanje","JST XH2.54 <b>7-pin</b> sa kablom (balans 6S)","<b>elektromodul 73 din</b> — <a href='https://elektromodul.rs/7-pin-muski-konektor-jst-xh2-54-cena-srbija/'>XH 7-pin</a>","1","3 g"],
+ ["napajanje","Buck 5 V (servo i kamera)","<b>elektromodul 160 din</b> — <a href='https://elektromodul.rs/aj38-mini-dc-dc-buck-step-down-5v-30v-na-5-v/'>AJ38</a>","1","—"],
+ ["napajanje","Žica silikonska 20 AWG i 14 AWG","KP, 300–900 din","1+1","22 g"],
+ ["okov","M3 mesingani umetci 4,0×6 (50–100 kom)","KP, 600–1.200 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=mesingani%20umetci%20m3'>umetci M3</a>","31","—"],
+ ["okov","Vijci M3 8/10/12/16 + M2,5×8 + M2×8","KP komplet, 800–1.500 din","≈45","22 g"],
+ ["okov","Alat za utiskivanje umetaka (ili vrhovi za lemilicu)","<b>elektromodul 1.400 / 800 din</b>","1","—"],
+ ["rampa","Profil 2020, 800 mm + T-matice M6","KP, 1.200–2.500 din — <a href='https://www.kupujemprodajem.com/pretraga?keywords=aluminijumski%20profil%202020'>profil 2020</a>","1","—"],
+ ["rampa","DIN šina TS35 (alternativa)","elektro-veleprodaje; isti klizači","1 m","—"],
  ["rampa","M8×60 + nylock, M6×60 + krilna","osa zgloba i blokada ugla","1+1","—"],
- ["zemlja","Balans punjač 6S","ToolKit M6D V3 — 8.500 din (BG); iMax B6 — 2.890 din; HOTA T6 — 39,90 €","1","—"],
- ["zemlja","Daljinski ELRS 2,4 GHz","RadioMaster T8L — 6.500 din (BG)","1","—"],
- ["materijal","ASA siva 1 kg","Nature3D ASA — za ceo dron i rampu","1","—"],
- ["materijal","TPU 95A <span class='k'>(opciono)</span>","PolyFlex TPU95 0,75 kg — 3.800 RSD (filamenti.rs) — samo kapica porta","0,05","—"],
+ ["zemlja","Balans punjač 6S + daljinski ELRS","KP; punjač 3.000–9.000, daljinski 6.000–12.000 din","1+1","—"],
+ ["materijal","<b>ASA siva, Nature3D, 1 kg</b>","KP, 2.500–3.500 din — treba ~0,9 kg za ceo dron i rampu","1–2","—"],
 ];
 const fill=(id,rows,cls)=>{document.getElementById(id).innerHTML=rows.map(r=>
   "<tr>"+r.map((c,i)=>"<td"+(i>=cls?" class='n'":"")+">"+c+"</td>").join("")+"</tr>").join("");};
@@ -701,19 +905,23 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const SCENES=[
-  {id:'dron',    file:'/_blob/876b4039f8243c240451a9d9af60eb44', alt:'dron.glb',    label:'dron',      ground:false},
-  {id:'rampa60', file:'/_blob/e8a2af16c20cf1eb269f0e85b180d3f3', alt:'rampa60.glb', label:'rampa 60°', ground:true},
-  {id:'rampa90', file:'/_blob/6b6014a46e015bc05667be923535b1b3', alt:'rampa90.glb', label:'rampa 90°', ground:true}
+  {id:'dron',    file:'/_blob/fed5ee30b25ba79e87bc06cc8e02da30', alt:'dron.glb',    label:'dron',      ground:false},
+  {id:'rampa60', file:'/_blob/21476847f21780d7e8baa3c4cecfb4ad', alt:'rampa60.glb', label:'rampa 60°', ground:true},
+  {id:'rampa90', file:'/_blob/8d6f15f0fd02b8daf1be1f090a2d12db', alt:'rampa90.glb', label:'rampa 90°', ground:true}
 ];
 const NOTES={
-  glavcina:'glavčina — nosi cevi, stek i trup',
-  trup_gornji:'gornji trup — elektronika', trup_donji:'donji trup — baterija',
-  nos:'nos sa ležištem kamere i GPS-a', rep:'rep — bajonet, levak, izlaz vazduha',
-  krak:'krak sa gondolom motora',  klizac:'klizač za šinu',
+  glavcina:'glavčina — 4 ležišta krakova u istoj ravni, stek i trup',
+  trup_gornji:'gornji trup — elektronika i antene', trup_donji:'donji trup — baterija i ramenjača',
+  nos:'nos — kamera i keramički GNSS patch pod 50°', rep:'rep — bajonet, levak, izlaz vazduha',
+  krak:'krak — čep + 2× M3, štampa se na izlaznoj ivici',  klizac:'klizač za šinu',
+  krilo:'krilo — raspon 500, tetiva 90, ravan trbuh', elevon:'elevon — 26 % tetive, šarka od filamenta',
+  kapak_servo:'kapak servoa (poseban deo da trbuh ostane ravan)',
+  ramenjaca:'ramenjača — štampana greda kroz trup', nosac_antene:'nosač antene 5,8 GHz (unutra)',
   ploca_konektora:'repna ploča — XT60 + balans gnezdo',
   xt60_ugradni:'ugradni XT60 (napajanje i punjenje)', gnezdo_balans_xh:'JST-XH balans gnezdo',
-  cev:'Al cev 10×10×1 mm', motor:'motor 2207', elisa:'elisa 5″ (potisna)',
-  baterija:'LiPo 6S', stek:'FC + ESC + VTX stek', kamera:'FPV kamera', gps:'GPS modul',
+  antena:'cloverleaf 5,8 GHz od žice 0,8 mm', motor:'motor 2207 1950–2150 KV',
+  elisa:'elisa 5″ (potisna)', servo:'servo MG90S (elevon)',
+  baterija:'LiPo 6S 1300', stek:'FC + ESC + VTX stek', kamera:'FPV kamera', gps:'GNSS modul',
   sina:'šina 2020 × 800 mm', profil:'profil osnove 2020', rampa_zglob:'zglob rampe (0–90°)',
   rampa_stopa:'stopa šine', rampa_granicnik:'graničnik repa', kapa:'kapa profila'
 };
