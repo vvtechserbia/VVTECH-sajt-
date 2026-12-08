@@ -1,7 +1,7 @@
 {
- "masa_stampano_g": 530.9,
- "masa_ukupno_g": 1045.4,
- "teziste_z_mm": -46.1,
+ "masa_stampano_g": 543.2,
+ "masa_ukupno_g": 1104.9,
+ "teziste_z_mm": -41.5,
  "stavke": [
   [
    "glavcina",
@@ -69,6 +69,11 @@
    2.4
   ],
   [
+   "nosac_fc",
+   "ASA",
+   12.2
+  ],
+  [
    "krilo_L",
    "ASA",
    41.3
@@ -104,6 +109,26 @@
    14.4
   ],
   [
+   "Pixhawk 6C Mini",
+   "kupovno",
+   39.2
+  ],
+  [
+   "4-u-1 ESC 45 A (6S)",
+   "kupovno",
+   13.0
+  ],
+  [
+   "naponski modul (power module)",
+   "kupovno",
+   15.0
+  ],
+  [
+   "pena + vezice za kontroler",
+   "kupovno",
+   4.0
+  ],
+  [
    "motori 4 x 2207 (~32 g)",
    "kupovno",
    128.0
@@ -112,11 +137,6 @@
    "elise 4 x 5 inca",
    "kupovno",
    17.0
-  ],
-  [
-   "FC + ESC stek 30.5 mm",
-   "kupovno",
-   24.0
   ],
   [
    "VTX analogni 20x20",
@@ -197,14 +217,14 @@
   "bez_stabilizatora": {
    "bocna_povrsina_cm2": 733.4,
    "centar_pritiska_z_mm": -54.5,
-   "rezerva_stabilnosti_mm": 8.4,
-   "rezerva_kalibara": 0.12
+   "rezerva_stabilnosti_mm": 13.0,
+   "rezerva_kalibara": 0.18
   },
   "sa_stabilizatorima": {
    "bocna_povrsina_cm2": 794.7,
    "centar_pritiska_z_mm": -64.3,
-   "rezerva_stabilnosti_mm": 18.2,
-   "rezerva_kalibara": 0.25
+   "rezerva_stabilnosti_mm": 22.8,
+   "rezerva_kalibara": 0.32
   },
   "napomena": "procena po bocnoj projekciji pri malim napadnim uglovima; rezerva > 0 znaci da je centar pritiska iza teziste (ka repu)"
  },
@@ -214,13 +234,13 @@
   "povrsina_repa_u_ravni_propinjanja_dm2": 0.43,
   "krak_repa_mm": 121.5,
   "neutralna_tacka_z_mm": -65.2,
-  "teziste_z_mm": -46.1,
-  "rezerva_stabilnosti_mm": 19.1,
-  "rezerva_u_procentima_tetive": 21.2,
+  "teziste_z_mm": -41.5,
+  "rezerva_stabilnosti_mm": 23.7,
+  "rezerva_u_procentima_tetive": 26.3,
   "napomena": "rezerva 5-15 % tetive je zdrava; rezerva < 0 znaci nestabilan avion u krstarenju"
  },
  "ucinak": {
-  "masa_g": 1045.4,
+  "masa_g": 1104.9,
   "konfiguracija": "sa krilom (Strelica-K)",
   "snaga_na_vratilima_W": 1858,
   "obrti_elektricni_rpm": 38340,
@@ -228,12 +248,12 @@
   "granica_snage_km_h": 319.4,
   "granica_koraka_km_h": 238.4,
   "procena_max_km_h": 238.4,
-  "otpor_na_max_N": 8.54,
-  "napadni_ugao_na_max_deg": 0.9,
+  "otpor_na_max_N": 8.55,
+  "napadni_ugao_na_max_deg": 1.0,
   "za_300_km_h": {
    "potreban_otpor_N": 12.93,
    "potrebna_snaga_na_vratilima_W": 1558,
-   "potrebna_snaga_iz_baterije_W": 2000,
+   "potrebna_snaga_iz_baterije_W": 2001,
    "potrebna_struja_6S_A": 93.9,
    "potreban_korak_inca": 6.04,
    "obrti_koji_bi_bili_potrebni_rpm": 48247
@@ -242,15 +262,15 @@
   "krilo": {
    "povrsina_dm2": 4.5,
    "vitkost": 5.56,
-   "opterecenje_g_dm2": 232.3,
-   "cl_na_max": 0.085,
-   "brzina_prevlacenja_km_h": 67.8,
+   "opterecenje_g_dm2": 245.5,
+   "cl_na_max": 0.09,
+   "brzina_prevlacenja_km_h": 69.7,
    "najbolja_finesa": 7.02,
-   "brzina_najbolje_finese_km_h": 67.6
+   "brzina_najbolje_finese_km_h": 69.5
   }
  },
  "ucinak_5x6.5": {
-  "masa_g": 1045.4,
+  "masa_g": 1104.9,
   "konfiguracija": "sa krilom (Strelica-K)",
   "snaga_na_vratilima_W": 1858,
   "obrti_elektricni_rpm": 38340,
@@ -259,11 +279,11 @@
   "granica_koraka_km_h": 322.8,
   "procena_max_km_h": 319.4,
   "otpor_na_max_N": 14.48,
-  "napadni_ugao_na_max_deg": 0.5,
+  "napadni_ugao_na_max_deg": 0.6,
   "za_300_km_h": {
    "potreban_otpor_N": 12.93,
    "potrebna_snaga_na_vratilima_W": 1558,
-   "potrebna_snaga_iz_baterije_W": 2000,
+   "potrebna_snaga_iz_baterije_W": 2001,
    "potrebna_struja_6S_A": 93.9,
    "potreban_korak_inca": 6.04,
    "obrti_koji_bi_bili_potrebni_rpm": 35629
@@ -272,11 +292,11 @@
   "krilo": {
    "povrsina_dm2": 4.5,
    "vitkost": 5.56,
-   "opterecenje_g_dm2": 232.3,
-   "cl_na_max": 0.047,
-   "brzina_prevlacenja_km_h": 67.8,
+   "opterecenje_g_dm2": 245.5,
+   "cl_na_max": 0.05,
+   "brzina_prevlacenja_km_h": 69.7,
    "najbolja_finesa": 7.02,
-   "brzina_najbolje_finese_km_h": 67.6
+   "brzina_najbolje_finese_km_h": 69.5
   }
  },
  "aerodinamika": {
@@ -471,21 +491,21 @@
   }
  },
  "ucinak_bez_krila": {
-  "masa_g": 870.4,
+  "masa_g": 929.9,
   "konfiguracija": "bez krila (Strelica-Q)",
   "snaga_na_vratilima_W": 1858,
   "obrti_elektricni_rpm": 38340,
   "obrti_granica_vrha_rpm": 40904,
-  "granica_snage_km_h": 148.0,
+  "granica_snage_km_h": 149.2,
   "granica_koraka_km_h": 238.4,
-  "procena_max_km_h": 148.0,
-  "otpor_na_max_N": 28.23,
-  "napadni_ugao_na_max_deg": 73.2,
+  "procena_max_km_h": 149.2,
+  "otpor_na_max_N": 28.03,
+  "napadni_ugao_na_max_deg": 71.7,
   "za_300_km_h": {
-   "potreban_otpor_N": 131.1,
-   "potrebna_snaga_na_vratilima_W": 17571,
-   "potrebna_snaga_iz_baterije_W": 22555,
-   "potrebna_struja_6S_A": 1058.9,
+   "potreban_otpor_N": 130.99,
+   "potrebna_snaga_na_vratilima_W": 17554,
+   "potrebna_snaga_iz_baterije_W": 22534,
+   "potrebna_struja_6S_A": 1057.9,
    "potreban_korak_inca": 6.04,
    "obrti_koji_bi_bili_potrebni_rpm": 48247
   },
@@ -636,6 +656,15 @@
     9.4,
     40.0,
     22.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nosac_fc": {
+   "mere_mm": [
+    45.0,
+    47.0,
+    62.3
    ],
    "staje": true,
    "nacin": "ravno"

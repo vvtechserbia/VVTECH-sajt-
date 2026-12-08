@@ -98,6 +98,7 @@ USB_ANG, USB_Z = 270.0, 38.0      # otvor za USB kontrolera leta (prilagodi svom
 VENT_Z = 47.0
 ANT_Z = 66.0              # osa unutrasnje antene 5.8 GHz (na -X)
 SMA_Z = ANT_Z             # zadrzano ime za budzet otpora (antena je unutra)
+ANT_X = -9.0              # pomeraj trolisne antene po X (da ne dira kontroler leta)
 
 LS_Z0 = -145.0            # donji kraj donjeg dela trupa
 BAND_H, BAND_W = 14.0, 4.9        # ojacani pojas za bajonet (nosi i lezaj suknje)
@@ -129,6 +130,23 @@ FIN_R_IN = 24.0           # unutrasnji kraj izlazne ivice
 # je dole), raspon duz +-Y. Krilo prolazi izmedju diskova elisa: diskovi su
 # centrirani na 45 st., pa im je najmanje |x| = 81.3 - 63.5 = 17.8 mm.
 WING = True               # False = samo stabilizatori (varijanta "Strelica-Q")
+
+# --- kontroler leta --------------------------------------------------------
+# "pixhawk" : Pixhawk 6C Mini na stampanom nosacu; ploca stoji normalno na osu X,
+#             strelica gleda u +Z (nos), "dole" ploce u +X (trbuh) -> to je
+#             orijentacija za let kao avion, koju ArduPlane trazi kod tailsitter-a.
+#             Potrebno za Strelica-K: krilo + QuadPlane (Q_TAILSIT_ENABLE = 1).
+# "stack"   : klasican Betaflight/INAV stek 30.5 x 30.5 u XY ravni (Strelica-Q).
+FC = "pixhawk" if WING else "stack"
+PIX_L, PIX_W, PIX_H = 53.3, 39.0, 16.2    # Pixhawk 6C Mini: duz Z, duz Y, duz X [mm]
+PIX_M = 39.2              # masa ploce [g]
+PIX_Z0 = 26.0             # donja ivica ploce (strana sa USB/SD gleda u -Z)
+PIX_X1 = 19.5             # povrsina nosaca na koju naleze pena ispod ploce
+PAD_T = 3.0               # antivibraciona pena ispod kontrolera
+SLED_T = 2.6              # debljina ploce nosaca
+ESC4 = (30.5, 6.6, 13.0)  # 4-u-1 ESC: strana, debljina sa delovima, masa [g]
+ESC_Z0 = 28.0             # donja ivica ESC ploce (ESC stoji na +X strani nosaca)
+VTX_Z0 = 62.0             # donja ivica VTX-a na +X strani nosaca
 WING_B = 500.0            # ukupan raspon
 WING_C = 90.0             # tetiva (pravougaono krilo)
 WING_LE = -38.0           # napadna ivica u z drona
@@ -999,7 +1017,7 @@ def ant_model(lam=ANT58_LAM, petals=JIG_PETALS):
     """Trolisna antena od zice: samo za sklop i proveru (osa duz X)."""
     d = lam / math.pi
     rc = d / 2.0 * math.sin(math.radians(45.0))      # listovi se preklapaju
-    a = cyl_z(1.1, -26.0, 0.0)
+    a = cyl_z(1.1, -(R - WALL - 2.0) - ANT_X, 0.0)
     for k in range(petals):
         th = 360.0 * k / petals
         loop = ring_z(d / 2 + 0.4, d / 2 - 0.4, -0.4, 0.4)
@@ -1025,6 +1043,92 @@ def prop_model():
 
 def prop_disc():
     return cyl_z(PROP_D / 2, -PROP_T, 0)
+
+
+def fc_sled():
+    """Nosac kontrolera leta u gornjem delu trupa (stampa se stojeci na stopi).
+
+    Stopa u obliku H se pritegne na ista 4 umetka M3 30.5 x 30.5 u glavcini na
+    kojima je stajao stek. Uspravna ploca ima dva lica: na -X je lezaj
+    kontrolera (pena + bocni obod), na +X stoje 4-u-1 ESC i VTX, tacno pred
+    usisom vazduha na z = 47. Ploca kontrolera tako lezi normalno na osu X,
+    tj. u polozaju za let kao avion, kako ArduPlane trazi kod tailsitter-a.
+    Ni kontroler ni ESC se ne pritezu kruto: drze ih pena i vezice kroz
+    kanale u ploci, jer raspored rupa nije isti na svim izvedbama ploca.
+    """
+    ri = R - WALL - 0.8                                 # 33.8
+    t = SLED_T
+    zf0, zf1 = HUB_Z1, HUB_Z1 + 3.0                     # stopa 20 .. 23
+    zd1 = PIX_Z0 + PIX_L + 3.0                          # vrh ploce (~82)
+    wy = PIX_W / 2.0 + 4.0                              # 23.5
+    hs = STACK / 2.0
+    ea = ESC4[0] / 2.0
+
+    # stopa: H preko 4 stubica glavcine (ostalo ostaje slobodno za kablove)
+    s = None
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            d = cyl_z(4.6, zf0, zf1, sx * hs, sy * hs)
+            s = d if s is None else s.union(d)
+    for sy in (-1, 1):
+        s = s.union(box(-hs - 4.6, PIX_X1 + t, sy * hs - 3.0, sy * hs + 3.0, zf0, zf1))
+    s = s.union(box(hs - 3.0, hs + 3.0, -hs, hs, zf0, zf1))
+
+    # uspravna ploca
+    s = s.union(box(PIX_X1, PIX_X1 + t, -wy, wy, zf0, zd1))
+    for sy in (-1, 1):                                  # bocni obod lezaja kontrolera
+        s = s.union(box(PIX_X1 - PAD_T - 1.0, PIX_X1, sy * (wy - 3.5), sy * (wy - 1.0),
+                        zf1, zd1))
+    s = s.union(box(PIX_X1 - PAD_T, PIX_X1, -wy, wy, zf1, PIX_Z0))   # donji granicnik
+
+    # lezaj 4-u-1 ESC na +X licu: donja i gornja usna + dva bocna oslonca
+    for zz in (ESC_Z0 - 2.0, ESC_Z0 + 2 * ea):
+        s = s.union(box(PIX_X1 + t, PIX_X1 + t + 3.0, -ea - 2.0, ea + 2.0, zz, zz + 2.0))
+    for sy in (-1, 1):
+        s = s.union(box(PIX_X1 + t, PIX_X1 + t + 3.0, sy * (ea + 0.4), sy * (ea + 2.0),
+                        ESC_Z0 - 2.0, ESC_Z0 + 2 * ea + 2.0))
+    for sy in (-1, 1):                                  # distanceri za VTX
+        s = s.union(box(PIX_X1 + t, PIX_X1 + t + 2.0, sy * 6.0, sy * 9.0,
+                        VTX_Z0, VTX_Z0 + 20.0))
+
+    # rupe M3 kroz stopu
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            s = s.cut(cyl_z(1.7, zf0 - 1, zf1 + 1, sx * hs, sy * hs))
+    # kanali za vezice (prolaze izvan ivice ploce kontrolera, po oba lica)
+    for zz in (ESC_Z0 + 4.0, ESC_Z0 + 2 * ea - 4.0, PIX_Z0 + PIX_L - 6.0):
+        for sy in (-1, 1):
+            s = s.cut(box(PIX_X1 - 1, PIX_X1 + t + 1, sy * (wy - 3.2), sy * (wy - 0.6),
+                          zz - 2.0, zz + 2.0))
+    # otvori za vazduh iz usisa na +X
+    for k in range(2):
+        s = s.cut(radial_cyl(0, ESC_Z0 + 32.0 + 11.0 * k, 9.0, PIX_X1 - 1, PIX_X1 + t + 1))
+    # sve staje u cev, a ispod z = 31 i u cep glavcine (unutrasnji r = 32)
+    s = s.intersect(cyl_z(31.4, zf0, 31.0).union(cyl_z(ri, 31.0, zd1 + 1)))
+    return s
+
+
+def pixhawk_model():
+    """Pixhawk 6C Mini + pena: samo za sklop i proveru."""
+    x1 = PIX_X1 - PAD_T
+    p = box(x1 - PIX_H, x1, -PIX_W / 2, PIX_W / 2, PIX_Z0, PIX_Z0 + PIX_L)
+    p = p.union(box(x1, PIX_X1, -PIX_W / 2 + 4, PIX_W / 2 - 4, PIX_Z0 + 4,
+                    PIX_Z0 + PIX_L - 4))
+    return p
+
+
+def esc4_model():
+    """4-u-1 ESC uspravno na +X licu nosaca (1 mm pene ispod)."""
+    a = ESC4[0] / 2.0
+    x0 = PIX_X1 + SLED_T + 1.0
+    s = box(x0, x0 + 1.6, -a, a, ESC_Z0, ESC_Z0 + 2 * a)
+    return s.union(box(x0 + 1.6, x0 + ESC4[1], -a + 3, a - 3,
+                       ESC_Z0 + 3, ESC_Z0 + 2 * a - 3))
+
+
+def vtx20_model():
+    x0 = PIX_X1 + SLED_T + 2.0
+    return box(x0, x0 + 6.0, -10.0, 10.0, VTX_Z0, VTX_Z0 + 20.0)
 
 
 def stack_model():
@@ -1095,6 +1199,7 @@ def build_parts():
         "klizac_din_A": din_shoe(HUB_R),
         "klizac_din_B": din_shoe(R),
         "nosac_antene": ant_mount(),
+        "nosac_fc": fc_sled() if FC != "stack" else None,
         "kalup_antene_58": ant_jig(ANT58_LAM),
         "kalup_antene_24": ant_jig(ANT24_LAM),
         "rampa_zglob": ramp_hinge(),
@@ -1103,6 +1208,8 @@ def build_parts():
         "rampa_granicnik_din": din_stop(),
         "rampa_kapa_profila": ramp_endcap(),
     }
+    if parts["nosac_fc"] is None:
+        del parts["nosac_fc"]
     if WING:
         parts["krilo"] = wing_half()
         parts["elevon"] = elevon()
@@ -1133,6 +1240,8 @@ def drone_items(parts, facets, tau=25.0, with_cots=True):
     it.append(("klizac_B", place_button(parts["klizac_B"], R, BTN_B_Z), BLACK, "print"))
     it.append(("ploca_konektora", parts["ploca_konektora"], OLIVE_D, "print"))
     it.append(("nosac_antene", parts["nosac_antene"], OLIVE_D, "print"))
+    if FC != "stack":
+        it.append(("nosac_fc", parts["nosac_fc"], OLIVE_D, "print"))
     if WING:
         for sg, nm in ((1, "L"), (-1, "D")):
             w = parts["krilo"] if sg > 0 else mirror_y(parts["krilo"])
@@ -1151,10 +1260,15 @@ def drone_items(parts, facets, tau=25.0, with_cots=True):
             zp = zm - MOTOR_H - PROP_GAP
             it.append(("elisa_%d" % a, rot_z(prop_model().translate((R_MOT, 0, zp)), a), GREY, "prop"))
         it.append(("baterija", battery_model(), BLUE, "cots"))
-        it.append(("stek", stack_model(), PCB, "cots"))
+        if FC == "stack":
+            it.append(("stek", stack_model(), PCB, "cots"))
+        else:
+            it.append(("pixhawk", pixhawk_model(), PCB, "cots"))
+            it.append(("esc_4u1", esc4_model(), PCB, "cots"))
+            it.append(("vtx", vtx20_model(), PCB, "cots"))
         it.append(("kamera", camera_model(tau, facets[tau]), BLACK, "cots"))
         it.append(("gnss_patch", gps_model(), BLUE, "cots"))
-        it.append(("antena_58", ant_model().translate((-5.0, 0, ANT_Z)), ORANGE, "cots"))
+        it.append(("antena_58", ant_model().translate((ANT_X, 0, ANT_Z)), ORANGE, "cots"))
         for a in (60.0, 300.0):
             it.append(("antena_24_%d" % a, pcb_ant_model(a), PCB, "cots"))
         if WING:
@@ -1258,6 +1372,7 @@ PRINT_SPEC = {
     "klizac_A": ("ASA", 1.07, 1.00, 1),
     "klizac_B": ("ASA", 1.07, 1.00, 1),
     "nosac_antene": ("ASA", 1.07, 0.40, 1),
+    "nosac_fc": ("ASA", 1.07, 0.35, 1),
     "krilo": ("ASA", 1.07, 0.12, 2),
     "elevon": ("ASA", 1.07, 0.30, 2),
     "ramenjaca": ("ASA", 1.07, 1.00, 1),
@@ -1266,11 +1381,15 @@ PRINT_SPEC = {
 SHELL_T = 1.2   # 3 perimetra x 0.4
 
 # kupovni delovi: (masa g, polozaj z u sistemu drona ili None = racuna se)
-COTS = [
+COTS = ([("FC + ESC stek 30.5 mm", 24.0, HUB_Z1 + 10)] if FC == "stack" else [
+    ("Pixhawk 6C Mini", PIX_M, PIX_Z0 + PIX_L / 2),
+    ("4-u-1 ESC 45 A (6S)", ESC4[2], ESC_Z0 + ESC4[0] / 2),
+    ("naponski modul (power module)", 15.0, -32.0),
+    ("pena + vezice za kontroler", 4.0, PIX_Z0 + PIX_L / 2),
+]) + [
     ("motori 4 x 2207 (~32 g)", 128.0, None),
     ("elise 4 x 5 inca", 17.0, None),
-    ("FC + ESC stek 30.5 mm", 24.0, HUB_Z1 + 10),
-    ("VTX analogni 20x20", 6.0, HUB_Z1 + 28),
+    ("VTX analogni 20x20", 6.0, (VTX_Z0 + 10.0) if FC != "stack" else HUB_Z1 + 28),
     ("ELRS prijemnik", 1.5, HUB_Z1 + 35),
     ("kondenzator 35 V 1000 uF", 4.0, HUB_Z1 + 8),
     ("XT60 i kablovi 14AWG", 22.0, -15.0),

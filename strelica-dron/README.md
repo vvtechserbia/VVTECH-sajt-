@@ -7,9 +7,10 @@ komponente se kupuju u Srbiji.
 
 Dve varijante iz istog fajla:
 
-* **Strelica-K** — sa nosećim krilom raspona 500 mm i elevonima (ArduPlane QuadPlane / INAV).
-  ~1045 g, procena **238 km/h** sa elisama 5×4,8 i **319 km/h** sa 5×6,5.
-* **Strelica-Q** — bez krila, samo stabilizatori na repu (Betaflight). ~870 g, ~148 km/h.
+* **Strelica-K** — sa nosećim krilom raspona 500 mm i elevonima, na **Pixhawk 6C Mini**
+  sa ArduPlane QuadPlane. ~1105 g, procena **238 km/h** sa elisama 5×4,8 i **319 km/h** sa 5×6,5.
+* **Strelica-Q** — bez krila, samo stabilizatori na repu, Betaflight stek 30,5 mm.
+  ~870 g, ~148 km/h.
 
 **Interaktivni 3D pregled sa celom dokumentacijom:**
 https://claude.ai/artifact/7Zc3BeLYy3vtdUQZFRBSC4
@@ -44,21 +45,24 @@ proizvođača. To je pravni, a ne tehnički put.
 | Prečnik trupa | 72 mm | 72 mm |
 | Raspon preko elisa | 357 mm | 357 mm |
 | Elise | 5″ (127 mm), potisne, trokrake | isto |
-| Masa štampanih delova | **531 g** (siva ASA) | ~356 g |
-| Poletna masa (6S 1300) | **~1045 g** | ~870 g |
-| Težište | 163 mm od dna repa | 164 mm |
-| Neutralna tačka / rezerva | −65 mm / **21 % tetive** | CP rezerva 0,26 kalibra |
+| Masa štampanih delova | **543 g** (siva ASA) | ~356 g |
+| Poletna masa (6S 1300) | **~1105 g** (sa Pixhawk-om) | ~870 g |
+| Težište | 158 mm od dna repa | 164 mm |
+| Neutralna tačka / rezerva | −65 mm / **26 % tetive** | CP rezerva 0,31 kalibra |
 | Otpor na 162 km/h | **4,22 N** | 6,78 N |
 | Ekvivalentna ravna ploča | 33,9 cm² | 25,2 cm² |
 | **Procena max brzine** | **238 km/h** (5×4,8) / **319 km/h** (5×6,5) | **148 km/h** |
-| Najbolja finesa | 7,1 na 69 km/h | — |
-| Brzina prevlačenja | 68 km/h | — |
-| Autonomija (6S 1300) | ~18–22 min | ~3,5 min |
-| Upravljački softver | ArduPlane QuadPlane / INAV | Betaflight |
+| Najbolja finesa | 7,0 na 70 km/h | — |
+| Brzina prevlačenja | 70 km/h | — |
+| Autonomija (6S 1300) | ~17–21 min | ~3,5 min |
+| Kontroler leta | **Pixhawk 6C Mini** na štampanom nosaču | Betaflight stek 30,5 mm |
+| Upravljački softver | **ArduPlane 4.5+ QuadPlane** (tailsitter) | Betaflight |
+| Opterećenje krila | 246 g/dm² | — |
 | Rampa | 2020 profil 800 mm ili DIN šina TS35, uglovi 0/45/60/75/90° | isto |
 | Materijal za štampu | siva ASA (Nature3D) — svi delovi | isto |
 
-Prekidač je u `cad/strelica.py`: `WING = True` / `WING = False`.
+Prekidači su u `cad/strelica.py`: `WING = True` / `WING = False` za krilo i
+`FC = "pixhawk"` / `FC = "stack"` za kontroler leta.
 
 Provere su programske (`python cad/strelica.py --check`): sudari delova, zazori elisa prema svim
 delovima i prema rampi, visina elisa iznad tla po uglu rampe, staje li svaki deo na ploču
@@ -71,7 +75,7 @@ delovima i prema rampi, visina elisa iznad tla po uglu rampe, staje li svaki deo
 ```
 strelica-dron/
 ├── cad/strelica.py      parametarski model (sve mere na jednom mestu)
-├── stl/                 25 delova, već okrenutih za štampu (uklj. 2 kalupa za antene)
+├── stl/                 26 delova, već okrenutih za štampu (uklj. 2 kalupa za antene)
 ├── step/                STEP po delu + sklopovi — *ne ide u git* (49 MB), pravi ga skripta
 ├── slike/               renderi
 ├── pregled/index.html   interaktivni 3D pregled (isti kao link gore)
@@ -109,6 +113,7 @@ Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču konektora), 4 perimetra, 5 gornj
 | `elevon` | 2 | ASA | 30 % | ravnom stranom na ploči | 2× 8 g |
 | `ramenjaca` | 1 | ASA | 100 % | ležeći (180 mm) | 14 g |
 | `kapak_servo` (blister) | 2 | ASA | 60 % | prirubnicom na ploči | 2× 2 g |
+| `nosac_fc` (nosač Pixhawk-a) | 1 | ASA | 35 % | **stojeći na stopi**, brim | 12 g |
 | `nosac_antene` | 1 | ASA | 40 % | ravno | 2 g |
 | `ploca_konektora` | 1 | ASA | 60 % | ravno, čep nagore | 3 g |
 | `kapica_porta` | 1 | TPU 95A ili ASA | 40 % | ravno | 2 g |
@@ -122,8 +127,9 @@ Dizna 0,4 mm, sloj 0,2 mm (0,16 za nos i ploču konektora), 4 perimetra, 5 gornj
 | `rampa_granicnik_din` | 1 | ASA | 40 % | kandžama na ploči, **sa brim-om** | — |
 | `rampa_kapa_profila` | 3 | ASA | 25 % | ravno | — |
 
-Ukupno **531 g** ASA za celu Strelicu-K (bez delova rampe), oko **356 g** za
-Strelicu-Q (bez krila, elevona, ramenjače, kapaka).
+Ukupno **543 g** ASA za celu Strelicu-K (bez delova rampe), oko **356 g** za
+Strelicu-Q (bez krila, elevona, ramenjače, kapaka — i bez `nosac_fc`, jer
+Strelica-Q ostaje na Betaflight steku).
 
 Za Strelicu-Q se ne štampaju `krilo`, `elevon`, `ramenjaca`, `kapak_servo` —
 `WING = False` u `cad/strelica.py`.
@@ -192,7 +198,8 @@ cenom u dinarima.
 | Alat za utiskivanje umetaka | **da, veb-šop** | elektromodul.rs |
 | ASA siva 1,75 mm, 1 kg | **da, veb-šop** | aldorshop.rs (Spectrum ASA 275 tamno siva), KP |
 | Vijci M2 / M2,5 / M3, profil 2020, T-matice | **da** | šrafovska roba, KP |
-| **Motori 2207, 4-u-1 ESC, FC, VTX, kamera, ELRS, elise 5″, LiPo 6S** | **da — ali ne klikom** | **Dron Centar, Novi Sad** (telefonom / na licu mesta) ili KupujemProdajem |
+| **Motori 2207, 4-u-1 ESC, VTX, kamera, ELRS, elise 5″, LiPo 6S** | **da — ali ne klikom** | **Dron Centar, Novi Sad** (telefonom / na licu mesta) ili KupujemProdajem |
+| **Pixhawk 6C Mini + naponski modul** | **da** | KupujemProdajem (traži fotografiju natpisa — mora *6C Mini*, ne 2.4.8), Dron Centar |
 | Žica 14 AWG (2,5 mm²) za glavni vod | **da** | KP (silikonska), ili 2,5 mm² licnasti iz elektro-radnje |
 
 ### FPV pogon: Dron Centar, Novi Sad
@@ -214,7 +221,7 @@ Kad ih zoveš, traži tačno ovo:
 |---|---|---|
 | Motor | **2207, 1950–2150 KV, 6S**, nosač 16×16 M3 | manji KV ne daje obrtaje, 2306 je slabiji, A2212 ne ulazi u obzir |
 | ESC | **4-u-1, 45–60 A, 30,5×30,5**, BLHeli_32 ili AM32, **bidirekcioni DShot** | bez bidirekcionog DShot-a nema RPM filtra, a on je obavezan |
-| FC | **F405 ili F722, 30,5×30,5**, bar 3 slobodna UART-a | GNSS + ELRS + VTX |
+| Kontroler | Strelica-K: **Pixhawk 6C Mini** (53,3×39×16,2) + naponski modul; Strelica-Q: **F405/F722, 30,5×30,5** | ArduPlane QuadPlane traži Pixhawk klasu; Betaflight steku je dosta F405 |
 | Elise | **5×4,8×3** za let i **5×6,5×3** za sprint | korak je ono što diže krajnju brzinu |
 | VTX | 5,8 GHz, 20×20, **podesiv do 25 mW**, u.FL izlaz | RATEL dozvoljava 25 mW EIRP |
 | Kamera | analogna micro 19×19 | ležište u nosu je po toj meri |
@@ -373,9 +380,10 @@ do gondole → moment ≈ 0,93 Nm, otporni moment preseka ≈ 1500 mm³ →
 oko **40×**, pa opterećenje u letu nije ni blizu granice.
 
 Prva sopstvena frekvencija kraka je procenjena na **410–460 Hz**, a motor na
-35 000 o/min daje osnovnu na ~583 Hz. Razmak nije velik, pa je **obavezan
-bidirekcioni DShot i RPM filter** u Betaflight/INAV. Sa cevima bi prva sopstvena
-bila oko 350 Hz, dakle ni to nije bilo bolje.
+35 000 o/min daje osnovnu na ~583 Hz. Razmak nije velik, pa je **obavezan filter
+vođen obrtajima motora**: na Pixhawk-u harmonijski notch iz ESC telemetrije
+(`INS_HNTCH_MODE = 3`), na Betaflight-u bidirekcioni DShot + RPM filter. Sa
+cevima bi prva sopstvena bila oko 350 Hz, dakle ni to nije bilo bolje.
 
 **Šta se zaista gubi:** otpornost na udarac. Al cev se iskrivi i ispravi, a
 štampani krak se lomi. Zato je krak **zasebni deo koji se menja za 2 vijka** —
@@ -498,8 +506,8 @@ Ostalo:
 
 ### Mane, bez ulepšavanja
 
-1. **Masa prelazi 900 g.** Sa krilom je ~1060 g, pa dron više nije u klasi do
-   900 g (EU C1 / „otvorena kategorija A1"). Vidi odeljak o pravilima.
+1. **Masa prelazi 900 g.** Sa krilom i Pixhawk-om je ~1105 g, pa dron više nije u
+   klasi do 900 g (EU C1 / „otvorena kategorija A1"). Vidi odeljak o pravilima.
 2. **Betaflight ne ume prelaz.** Za tailsitter sa elevonima treba
    **ArduPlane (QuadPlane, frame tailsitter)** ili **INAV**. Betaflight ostaje
    samo za varijantu bez krila.
@@ -517,8 +525,8 @@ Ostalo:
 U `cad/strelica.py` postoji prekidač:
 
 ```python
-WING = True    # Strelica-K: sa krilom, elevoni, ArduPlane/INAV
-WING = False   # Strelica-Q: samo stabilizatori, Betaflight, ~885 g
+WING = True    # Strelica-K: sa krilom, elevoni, Pixhawk + ArduPlane QuadPlane
+WING = False   # Strelica-Q: samo stabilizatori, Betaflight stek, ~870 g
 ```
 
 Oba izvoza rade iz istog fajla.
@@ -859,6 +867,165 @@ umesto Betaflight-a. Glavčina i cevi bi mogle ostati iste; to je zaseban projek
 
 ---
 
+## Kontroler leta — Pixhawk u trupu
+
+**„Pixhawk 6s" nije model koji postoji.** Realne ploče su **Pixhawk 6C**,
+**Pixhawk 6C Mini** i **Pixhawk 6X** (FMU modul + bazna ploča); „6S" se u
+oglasima najčešće odnosi na 6-ćelijsku bateriju ili na stari *Pixhawk 2.4.8*.
+Pre kupovine na KupujemProdajem traži fotografiju natpisa na kućištu i tačan
+model — razlika je 30 mm dužine, a to je ovde razlika između „staje" i „ne staje".
+
+### Koliko mesta zaista ima
+
+Gornji deo trupa ide od **z = 20 mm** (vrh glavčine) do **z = 95 mm** (spoj
+nosa), ali nos ima **unutrašnju pregradu na z = 85…87 mm** — palubu koja nosi
+GNSS i zatvara čep. Dakle korisna dužina je **65 mm**, u cevi unutrašnjeg
+prečnika **69 mm**.
+
+| Ploča | Gabarit | Masa | Staje? |
+|---|---|---|---|
+| **Pixhawk 6C Mini** | 53,3 × 39 × 16,2 mm | 39 g | **da** — ostaje ~6 mm za kablove na vrhu |
+| Pixhawk 6X + mini bazna ploča | 72,8 × 43,4 × 14,2 mm | ~50 g | ne — 73 mm je duže od 65 |
+| Pixhawk 6C | 84,8 × 44 × 12,4 mm | 59 g | ne — trup bi morao da se izduži ~30 mm |
+| Pixhawk 2.4.8 (najčešći na KP) | 81,5 × 50 × 15,5 mm | 38 g | ne — predugačak i preširok |
+
+Model je zato podešen na **Pixhawk 6C Mini**. Prekidač je u `cad/strelica.py`:
+
+```python
+FC = "pixhawk" if WING else "stack"      # "stack" = stari Betaflight stek 30,5 mm
+PIX_L, PIX_W, PIX_H = 53.3, 39.0, 16.2   # duž Z, duž Y, duž X
+```
+
+Ako ipak nabaviš **punu 6C** ili **2.4.8**, u istom fajlu treba `PIX_L = 84.8`,
+`PIX_W = 44.0` i `NOSE_Z0 = 125.0`: trup se izduži na ~404 mm, dobije ~8 g i
+oko 3 % otpora, pa procena brzine pada za ~4 km/h. Radi — ali nije potrebno.
+
+### Zašto ploča stoji *uspravno*, a ne vodoravno kao stek
+
+ArduPlane kod tailsitter-a traži da se **`AHRS_ORIENTATION`, kalibracija
+akcelerometra i Level trim rade za let kao avion** — horizontalni let je
+„normalna" orijentacija tailsitter-a, a visenje na repu je ono što je zarotirano.
+Dakle:
+
+- **X osa ploče (strelica) → +Z drona**, ka nosu;
+- **„dole" ploče → +X drona**, u trbuh (strana kamere, usisa i šine);
+- `AHRS_ORIENTATION = 0` (None), kalibracija akcelerometra sa dronom **položenim
+  vodoravno, trbuhom nadole** — ne sa dronom na rampi.
+
+To znači da ploča **ne** leži u ravni XY kao Betaflight stek, nego **uspravno u
+cevi**, kao list u knjizi, sa normalom duž X. Tako postavljena, ploča 39 mm
+široka i 16 mm visoka sa penom staje bez stiskanja: najdalja tačka je na
+28,5 mm od ose, a unutrašnji zid je na 34,6 mm. **Vodoravno (kao stek) ne bi
+stajala** — poludijagonala ploče 53,3 × 39 je 33 mm, a to je tačno zid čepa glavčine.
+
+### `nosac_fc` — novi štampani deo, dva lica
+
+![Nosač kontrolera na glavčini](slike/dron_kontroler.png)
+
+*Nosač na glavčini: Pixhawk na −X licu (velika ploča desno), 4-u-1 ESC i VTX na
++X licu (dve manje ploče levo), stopa u obliku H na 4 umetka glavčine.*
+
+
+Prvo sam probao očigledno: ESC ostaje ravno na dnu kao do sada, a kontroler
+iznad njega. Ne ide — ravan ESC sa kondenzatorima troši 7 mm, pa od 65 mm
+ostaje 5 mm za ploču dugu 53,3 mm plus kablove. **Zato ESC ide na drugo lice
+nosača**, a kontroler dobija celu dužinu.
+
+Nosač se štampa **stojeći na stopi**, bez podrške:
+
+| Lice | Šta nosi |
+|---|---|
+| **−X (ka nebu u krstarenju)** | pena 3 mm + **Pixhawk 6C Mini**, bočni obod, donji graničnik |
+| **+X (trbuh, strana usisa)** | **4-u-1 ESC** uspravno (z = 28…58) i **VTX 20×20** (z = 62…82) |
+
+- **stopa u obliku H** se pritegne **4× M3×8** na ista 4 umetka M3 30,5 × 30,5 mm
+  u glavčini na kojima je stajao stek — nijedna nova rupa, nijedan novi umetak;
+- stopa je H a ne puna ploča baš zato da **kablovi motora prođu oko nje** u glavčinu;
+- ni kontroler ni ESC se **ne pritežu vijcima**: drže ih pena i **tri vezice**
+  koje prolaze kroz kanale u ploči i obuhvataju oba lica. ArduPilot izričito
+  traži prigušenu vezu, a raspored rupa nije isti na svim izvedbama ploča;
+- **dva otvora ⌀9 mm** kroz ploču (z = 60 i 71 mm) puštaju vazduh iz usisa na +X
+  (z = 47 mm) sa jednog lica na drugo;
+- **ESC i VTX su oba pred usisom** — dva najtoplija dela dobijaju prvi hladan vazduh.
+
+Trolisna antena 5,8 GHz je pomerena **4 mm dublje ka −X** (`ANT_X = -9.0`) da ne
+dira ploču kontrolera. Sve ostalo u trupu je ostalo gde je bilo — nos, rep,
+glavčina, krakovi, krilo, baterija i rampa se **ne menjaju**.
+
+### Šta se promenilo u brojevima
+
+Pixhawk nije „isto, samo druga ploča" — nosi 60 g više i nosi ih **u nosu**:
+
+| | Stek 30,5 mm | **Pixhawk 6C Mini** |
+|---|---|---|
+| kontroler + ESC + napajanje | 24 g (sve u jednom) | 39,2 + 13 + 15 + 4 pene = **71,2 g** |
+| `nosac_fc` (štampan) | — | **12,2 g** |
+| masa štampanih delova | 531 g | **543 g** |
+| **poletna masa** | 1045 g | **1105 g** (+60 g, +5,7 %) |
+| opterećenje krila | 232 g/dm² | **246 g/dm²** |
+| brzina prevlačenja | 68 km/h | **70 km/h** |
+| potisak / masa u lebdenju | 4,6 | **4,3** |
+| težište (z) | −46,1 mm | **−41,5 mm** — 4,6 mm ka nosu |
+| rezerva stabilnosti | 21,2 % tetive | **26,3 % tetive** |
+| procena max (5×4,8 / 5×6,5) | 238 / 319 km/h | **238 / 319 km/h** — nepromenjeno |
+| autonomija u krstarenju | 18–22 min | **17–21 min** |
+
+**Zašto maksimalna brzina nije pala.** Na 238 km/h dron leti na ~1° napadnog ugla i
+koeficijent uzgona krila je 0,09 — indukovani otpor je tada praktično nula, pa 60 g
+više ne menja ništa merljivo. Granica je **korak elise** (5×4,8), a sa 5×6,5
+**snaga**. Masa se vidi na prevlačenju, u lebdenju i u autonomiji, ne na vrhu.
+
+**Rezerva stabilnosti je skočila sa 21 na 26 % tetive**, jer je masa otišla ka nosu.
+To je *stabilnije*, ali i tromije u propinjanju, i elevon mora stalno da nosi malo
+više. Ako hoćeš nazad na ~20 %, u `cad/strelica.py` ide `WING_LE = -32.0` (krilo 6 mm
+ka nosu, pa i neutralna tačka ide za njim) i ponovo `--check`. Nije obavezno —
+26 % je sigurno, samo manje okretno.
+
+### Šta Pixhawk traži, a stek nije tražio
+
+1. **4-u-1 ESC 6S, 45 A** sa **DShot** i **telemetrijom** (BLHeli_32 ili AM32),
+   30,5 × 30,5 mm — isti gabarit kao i do sada.
+2. **Naponski modul** (power module) između baterije i ESC-a, jer Pixhawk ne meri
+   struju sam: *Holybro PM02* (do 120 A) ili *PM06*. Ide u donji trup, uz bateriju.
+3. **GNSS sa kompasom** na UART. Ploča ima interni kompas, ali je 60 mm od vodova
+   koji nose do 90 A, pa interni kompas ovde ne vredi ništa. Keramička aktivna
+   antena u nosu ostaje; modul pod njom treba da ima **QMC5883L ili IST8310**, i
+   `COMPASS_USE = 1` samo za eksterni.
+4. **ELRS prijemnik ide na CRSF preko UART-a** (`SERIALx_PROTOCOL = 23`), ne na SBUS.
+
+### RPM filter kad nema Betaflight-a
+
+Ovaj dron ga **mora** imati: prva sopstvena frekvencija štampanog kraka je
+410–460 Hz, a motor na 35 000 o/min daje 583 Hz. Razmak je mali, i bez filtra
+žiroskop vidi strukturu, ne vazduh. Na ArduPilot-u se to ne radi „RPM filterom"
+nego **harmonijskim notch filtrom koji se hrani iz ESC telemetrije**:
+
+| Parametar | Vrednost |
+|---|---|
+| `INS_HNTCH_ENABLE` | 1 |
+| `INS_HNTCH_MODE` | **3** — ESC telemetrija |
+| `INS_HNTCH_REF` | **1** |
+| `INS_HNTCH_FREQ` | najniža očekivana frekvencija motora (npr. 80–100 Hz) |
+| `INS_HNTCH_BW` | ~40 |
+| `INS_HNTCH_HMNCS` | 3 (prvi i drugi harmonik) |
+| `INS_HNTCH_OPTS` | 2 (po motoru, ako ploča daje sva 4 kanala) |
+| telemetrijska žica ESC-a | na UART, `SERIALx_PROTOCOL = 16`, osvežavanje 10 Hz |
+
+Alternativa je **bidirekcioni DShot** (`SERVO_DSHOT_ESC`, `SERVO_BLH_BDMASK`),
+koji daje osvežavanje na frekvenciji petlje umesto 10 Hz — ali traži slobodne,
+nedeljene DMA kanale na tim izlazima, a to nije na svakoj izvedbi ploče.
+Telemetrijska žica radi uvek i ovde je dovoljna.
+
+### Jedna mera koju moraš da proveriš sa pločom u ruci
+
+Otvor za USB/SD u trupu je parametar, ne pretpostavka: `USB_ANG = 270`,
+`USB_Z = 38`. Kod 6C Mini konektori su na **donjoj (−Z) ivici** ploče, a ploča
+počinje na z = 26 mm — pa kad je ploča pred tobom, izmeri gde tačno pada USB i
+SD čitač i pomeri `USB_Z` i `USB_ANG`. To je jedina mera u projektu koju nisam
+mogao da potvrdim bez te konkretne ploče.
+
+---
+
 ## Elektrika: konektor i punjenje na dnu
 
 Repna ploča na dnu drona nosi dva gnezda, pa se dron **puni i proverava zatvoren**, dok stoji na
@@ -901,7 +1068,7 @@ polako i stani kada je lice umetka u ravni sa zidom. Rupe su ⌀4,0 mm, dubina 6
 
 | Deo | Umetaka | Gde |
 |---|---|---|
-| `glavcina` | 11 | 4 za stek (30,5 mm), 3+3 za spojeve trupa (gore i dole), 1 za klizač A |
+| `glavcina` | 11 | **4 za nosač kontrolera (30,5 mm)**, 3+3 za spojeve trupa (gore i dole), 1 za klizač A |
 | `krak_*` | 2 svaki (8) | u čep kraka, dostupni odozdo kroz glavčinu |
 | `nos` | 3 | spoj nosa sa gornjim trupom |
 | `trup_gornji` | 2 | nosač antene na −X strani |
@@ -948,11 +1115,31 @@ odvijačem kroz otvore u dnu gondole. Žice motora idu kanalom na strani kraka
 
 U trupu nema nijedne SMA rupe — nema ni otpora ni mesta gde antena može da se slomi.
 
-### 5. Elektronika
+### 5. Elektronika (Strelica-K, Pixhawk 6C Mini)
 
-ESC na stubiće steka (gumeni prsteni), kondenzator 1000 µF direktno na ulaz ESC-a,
-FC iznad njega **strelicom ka +X** (trbuh, strana kamere i šine), VTX na vrh.
-GNSS modul na palubu nosa, UART na FC. ELRS prijemnik uz zid, dalje od VTX-a.
+Nosač ulazi prazan i puni se **van trupa**, pa ceo sklop ulazi odjednom.
+
+1. `nosac_fc` na 4 stubića glavčine, **4× M3×8** u umetke, ~1,2 Nm. Ne više — ASA.
+2. Na **+X lice** nosača: **pena 1 mm**, pa **4-u-1 ESC** uspravno u ležaj
+   (z = 28…58 mm), komponentama od ploče. Kondenzator **1000 µF direktno na
+   ulaz ESC-a**, što kraćim nogama.
+3. **VTX 20×20** na distancere iznad ESC-a (z = 62…82 mm), isto na +X licu.
+4. Na **−X lice**: **pena 3 mm**, pa **Pixhawk** —
+   **strelica ploče ka +Z (nos)**, **„dole" ploče ka +X (trbuh)**.
+5. **Tri vezice** kroz kanale u ploči (z ≈ 32, 54 i 73 mm). Svaka obuhvata oba
+   lica: na +X drži ESC ili VTX, na −X kontroler. Zategnuti tek toliko da pena
+   bude blago stisnuta, ne spljoštena.
+6. **Naponski modul** u donji trup, u vod između XT60 i ESC-a; signalni kabl
+   gore do `POWER1` na Pixhawk-u.
+7. **GNSS + kompas** na palubu nosa, UART na `GPS1`; keramička antena na u.FL.
+   ELRS prijemnik uz zid na −Y, na `RC` ulaz, što dalje od VTX-a.
+8. Motorski kablovi idu **oko H-stope** nosača, ne kroz nju.
+
+Kablovski snop kroz čep glavčine ide **pre** zatvaranja trupa — posle se ne može
+provući bez skidanja nosača.
+
+Za Strelicu-Q (`FC = "stack"`) ostaje staro: ESC na stubiće glavčine,
+kondenzator na ulaz, FC iznad njega **strelicom ka +X**, VTX na vrh.
 
 ### 6. Ramenjača i krila (samo Strelica-K)
 
@@ -1040,8 +1227,13 @@ varijantu sa krilom treba:
 
 | Stavka | Vrednost |
 |---|---|
+| Ploča | **Pixhawk 6C Mini**, uspravno u trupu, strelica ka nosu |
 | Softver | **ArduPlane 4.5+**, `Q_FRAME_CLASS = 10` (Tailsitter) |
 | Tip | `Q_TAILSIT_ENABLE = 1`, vektorisan potisak isključen (nema nagibnih motora) |
+| Orijentacija | `AHRS_ORIENTATION = 0` (None) — **kalibracija i Level trim se rade u položaju za horizontalni let**, dron vodoravno, trbuhom nadole |
+| Mikser motora | `Q_TAILSIT_MOTMX = 15` (sva 4 motora rade i u avionskom režimu) |
+| Pomoć krila u letu | `Q_ASSIST_SPEED = 19` m/s, `Q_ASSIST_ANGLE = 30` |
+| Filter vibracija | `INS_HNTCH_MODE = 3`, `INS_HNTCH_REF = 1` — vidi odeljak „Kontroler leta" |
 | Elevoni | `SERVO1_FUNCTION = 77` (elevon levo), `SERVO2_FUNCTION = 78` (elevon desno) |
 | Prelaz | `Q_TAILSIT_ANGLE = 45`, `Q_TRANSITION_MS = 3000` |
 | Brzina krstarenja | `TRIM_ARSPD_CM = 1900` (68 km/h, najbolja finesa) |
@@ -1072,13 +1264,16 @@ tri ušice u krilu i četiri u elevonu.
 Za autonomni let po tačkama ide INAV ili ArduPilot na istom hardveru; tada telemetrija preko
 MAVLink-a radi i sa VVTECH zemaljskom stanicom.
 
-> **Obavezno u oba slučaja:** bidirekcioni DShot i **RPM filter**. Bez Al cevi
-> je prva sopstvena frekvencija kraka 410–460 Hz, a motor na 35 000 o/min daje
-> 583 Hz — razmak nije velik, pa bez RPM filtera žiroskop vidi strukturu.
+> **Obavezno u oba slučaja:** filter vođen obrtajima motora. Bez Al cevi je prva
+> sopstvena frekvencija kraka 410–460 Hz, a motor na 35 000 o/min daje 583 Hz —
+> razmak nije velik, pa bez filtra žiroskop vidi strukturu, ne vazduh.
+> Na Betaflight-u je to bidirekcioni DShot + RPM filter; na Pixhawk-u
+> `INS_HNTCH_MODE = 3` iz ESC telemetrije (tabela u odeljku „Kontroler leta").
 
 ### Prvi let
 
-1. Bez elisa: smer motora, kalibracija žiroskopa, domet ELRS-a, OSD, GPS fix.
+1. Bez elisa: smer motora, kalibracija akcelerometra **u vodoravnom položaju**,
+   kalibracija kompasa (dalje od betona i automobila), domet ELRS-a, OSD, GPS fix.
 2. Sa elisama, dron vezan: 20 % gasa, slušaj vibracije.
 3. Rampa 60°, lebdenje 2 m / 10 s, sletanje na stabilizatore, proveri temperaturu motora.
 4. Rampa 75–90°, prolaz pravo gore 50 m, pa horizontalni let i krug.
@@ -1121,6 +1316,11 @@ Sve mere su parametri na vrhu `cad/strelica.py`:
 | `R_MOT` | dijagonala (rastojanje motora od ose) |
 | `PROP_D` | prečnik elise (za provere zazora) |
 | `MOT_PAT` | raspored vijaka motora |
+| `FC` | `"pixhawk"` (Pixhawk 6C Mini na nosaču) ili `"stack"` (Betaflight stek 30,5 mm) |
+| `PIX_L`, `PIX_W`, `PIX_H` | gabarit ploče kontrolera (za drugu ploču promeni samo ovo) |
+| `PIX_Z0`, `PIX_X1`, `PAD_T` | visina, dubina ležaja i debljina antivibracione pene |
+| `ESC_Z0`, `VTX_Z0` | visina 4-u-1 ESC-a i VTX-a na nosaču |
+| `ANT_X` | koliko je trolisna antena 5,8 GHz pomerena ka −X |
 | `CAM_TAUS` | uglovi nagiba kamere (štampaju se dve varijante nosa) |
 | `BATT`, `BATT_Z0` | gabarit i položaj baterije |
 | `ARM_ANG` | uglovi krakova (sva četiri u istoj ravni) |
