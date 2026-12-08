@@ -914,8 +914,9 @@ Dakle:
 
 To znači da ploča **ne** leži u ravni XY kao Betaflight stek, nego **uspravno u
 cevi**, kao list u knjizi, sa normalom duž X. Tako postavljena, ploča 39 mm
-široka i 16 mm visoka sa penom staje bez stiskanja: najdalja tačka je na
-28,5 mm od ose, a unutrašnji zid je na 34,6 mm. **Vodoravno (kao stek) ne bi
+široka i 16 mm visoka sa penom staje bez stiskanja: najdalji ugao ploče je na
+**25,5 mm** od ose, najdalji ugao nosača na **32,3 mm**, a unutrašnji zid je na
+**34,6 mm**. **Vodoravno (kao stek) ne bi
 stajala** — poludijagonala ploče 53,3 × 39 je 33 mm, a to je tačno zid čepa glavčine.
 
 ### `nosac_fc` — novi štampani deo, dva lica
@@ -947,6 +948,11 @@ Nosač se štampa **stojeći na stopi**, bez podrške:
 - **dva otvora ⌀9 mm** kroz ploču (z = 60 i 71 mm) puštaju vazduh iz usisa na +X
   (z = 47 mm) sa jednog lica na drugo;
 - **ESC i VTX su oba pred usisom** — dva najtoplija dela dobijaju prvi hladan vazduh.
+
+![Nosač sa strane](slike/dron_kontroler_bok.png)
+
+*Isti nosač sa strane: desno kontroler preko cele visine, levo ESC (dole) i VTX
+(gore), a pri dnu stopa u obliku H sa dve od četiri rupe M3.*
 
 Trolisna antena 5,8 GHz je pomerena **4 mm dublje ka −X** (`ANT_X = -9.0`) da ne
 dira ploču kontrolera. Sve ostalo u trupu je ostalo gde je bilo — nos, rep,
