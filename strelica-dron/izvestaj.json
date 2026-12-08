@@ -1,0 +1,840 @@
+{
+ "masa_stampano_g": 543.2,
+ "masa_ukupno_g": 1104.9,
+ "teziste_z_mm": -41.5,
+ "stavke": [
+  [
+   "glavcina",
+   "ASA",
+   78.7
+  ],
+  [
+   "trup_gornji",
+   "ASA",
+   26.8
+  ],
+  [
+   "trup_donji",
+   "ASA",
+   43.6
+  ],
+  [
+   "rep",
+   "ASA",
+   68.6
+  ],
+  [
+   "nos",
+   "ASA",
+   45.9
+  ],
+  [
+   "krak_45",
+   "ASA",
+   33.9
+  ],
+  [
+   "krak_135",
+   "ASA",
+   33.9
+  ],
+  [
+   "krak_225",
+   "ASA",
+   33.9
+  ],
+  [
+   "krak_315",
+   "ASA",
+   33.9
+  ],
+  [
+   "klizac_A",
+   "ASA",
+   3.0
+  ],
+  [
+   "klizac_B",
+   "ASA",
+   3.0
+  ],
+  [
+   "ploca_konektora",
+   "ASA",
+   3.3
+  ],
+  [
+   "nosac_antene",
+   "ASA",
+   2.4
+  ],
+  [
+   "nosac_fc",
+   "ASA",
+   12.2
+  ],
+  [
+   "krilo_L",
+   "ASA",
+   41.3
+  ],
+  [
+   "elevon_L",
+   "ASA",
+   7.8
+  ],
+  [
+   "kapak_servo_L",
+   "ASA",
+   3.8
+  ],
+  [
+   "krilo_D",
+   "ASA",
+   41.3
+  ],
+  [
+   "elevon_D",
+   "ASA",
+   7.8
+  ],
+  [
+   "kapak_servo_D",
+   "ASA",
+   3.8
+  ],
+  [
+   "ramenjaca",
+   "ASA",
+   14.4
+  ],
+  [
+   "Pixhawk 6C Mini",
+   "kupovno",
+   39.2
+  ],
+  [
+   "4-u-1 ESC 45 A (6S)",
+   "kupovno",
+   13.0
+  ],
+  [
+   "naponski modul (power module)",
+   "kupovno",
+   15.0
+  ],
+  [
+   "pena + vezice za kontroler",
+   "kupovno",
+   4.0
+  ],
+  [
+   "motori 4 x 2207 (~32 g)",
+   "kupovno",
+   128.0
+  ],
+  [
+   "elise 4 x 5 inca",
+   "kupovno",
+   17.0
+  ],
+  [
+   "VTX analogni 20x20",
+   "kupovno",
+   6.0
+  ],
+  [
+   "ELRS prijemnik",
+   "kupovno",
+   1.5
+  ],
+  [
+   "kondenzator 35 V 1000 uF",
+   "kupovno",
+   4.0
+  ],
+  [
+   "XT60 i kablovi 14AWG",
+   "kupovno",
+   22.0
+  ],
+  [
+   "ugradni XT60 + XH gnezdo + 2 kabla",
+   "kupovno",
+   14.0
+  ],
+  [
+   "kamera micro analogna",
+   "kupovno",
+   6.0
+  ],
+  [
+   "GNSS modul (u.FL)",
+   "kupovno",
+   8.0
+  ],
+  [
+   "keramicki aktivni GNSS patch + masa",
+   "kupovno",
+   14.0
+  ],
+  [
+   "antena 5.8 GHz od zice + RG178",
+   "kupovno",
+   5.0
+  ],
+  [
+   "2 x flat PCB antena 2.4 GHz",
+   "kupovno",
+   3.0
+  ],
+  [
+   "zavrtnji, umetci, navrtke",
+   "kupovno",
+   22.0
+  ],
+  [
+   "baterija 6S 1300 mAh",
+   "kupovno",
+   210.0
+  ],
+  [
+   "pena za bateriju",
+   "kupovno",
+   4.0
+  ],
+  [
+   "2 x servo 9 g + sipke i rogovi",
+   "kupovno",
+   26.0
+  ]
+ ],
+ "ravan_kamere_c_mm": {
+  "25.0": 40.2,
+  "40.0": 36.1
+ },
+ "stabilnost": {
+  "bez_stabilizatora": {
+   "bocna_povrsina_cm2": 733.4,
+   "centar_pritiska_z_mm": -54.5,
+   "rezerva_stabilnosti_mm": 13.0,
+   "rezerva_kalibara": 0.18
+  },
+  "sa_stabilizatorima": {
+   "bocna_povrsina_cm2": 794.7,
+   "centar_pritiska_z_mm": -64.3,
+   "rezerva_stabilnosti_mm": 22.8,
+   "rezerva_kalibara": 0.32
+  },
+  "napomena": "procena po bocnoj projekciji pri malim napadnim uglovima; rezerva > 0 znaci da je centar pritiska iza teziste (ka repu)"
+ },
+ "neutralna_tacka": {
+  "centar_uzgona_krila_z_mm": -60.5,
+  "nagib_uzgona_krila_1_rad": 4.62,
+  "povrsina_repa_u_ravni_propinjanja_dm2": 0.43,
+  "krak_repa_mm": 121.5,
+  "neutralna_tacka_z_mm": -65.2,
+  "teziste_z_mm": -41.5,
+  "rezerva_stabilnosti_mm": 23.7,
+  "rezerva_u_procentima_tetive": 26.3,
+  "napomena": "rezerva 5-15 % tetive je zdrava; rezerva < 0 znaci nestabilan avion u krstarenju"
+ },
+ "ucinak": {
+  "masa_g": 1104.9,
+  "konfiguracija": "sa krilom (Strelica-K)",
+  "snaga_na_vratilima_W": 1858,
+  "obrti_elektricni_rpm": 38340,
+  "obrti_granica_vrha_rpm": 40904,
+  "granica_snage_km_h": 319.4,
+  "granica_koraka_km_h": 238.4,
+  "procena_max_km_h": 238.4,
+  "otpor_na_max_N": 8.55,
+  "napadni_ugao_na_max_deg": 1.0,
+  "za_300_km_h": {
+   "potreban_otpor_N": 12.93,
+   "potrebna_snaga_na_vratilima_W": 1558,
+   "potrebna_snaga_iz_baterije_W": 2001,
+   "potrebna_struja_6S_A": 93.9,
+   "potreban_korak_inca": 6.04,
+   "obrti_koji_bi_bili_potrebni_rpm": 48247
+  },
+  "napomena": "procena prvog reda: osni otpor po budzetu komponenti, indukovani po Osvaldu, elisa po koraku i Mahu na vrhu; efikasnosti ESC 0.95 / motor 0.82 / elisa 0.70",
+  "krilo": {
+   "povrsina_dm2": 4.5,
+   "vitkost": 5.56,
+   "opterecenje_g_dm2": 245.5,
+   "cl_na_max": 0.09,
+   "brzina_prevlacenja_km_h": 69.7,
+   "najbolja_finesa": 7.02,
+   "brzina_najbolje_finese_km_h": 69.5
+  }
+ },
+ "ucinak_5x6.5": {
+  "masa_g": 1104.9,
+  "konfiguracija": "sa krilom (Strelica-K)",
+  "snaga_na_vratilima_W": 1858,
+  "obrti_elektricni_rpm": 38340,
+  "obrti_granica_vrha_rpm": 40904,
+  "granica_snage_km_h": 319.4,
+  "granica_koraka_km_h": 322.8,
+  "procena_max_km_h": 319.4,
+  "otpor_na_max_N": 14.48,
+  "napadni_ugao_na_max_deg": 0.6,
+  "za_300_km_h": {
+   "potreban_otpor_N": 12.93,
+   "potrebna_snaga_na_vratilima_W": 1558,
+   "potrebna_snaga_iz_baterije_W": 2001,
+   "potrebna_struja_6S_A": 93.9,
+   "potreban_korak_inca": 6.04,
+   "obrti_koji_bi_bili_potrebni_rpm": 35629
+  },
+  "napomena": "procena prvog reda: osni otpor po budzetu komponenti, indukovani po Osvaldu, elisa po koraku i Mahu na vrhu; efikasnosti ESC 0.95 / motor 0.82 / elisa 0.70",
+  "krilo": {
+   "povrsina_dm2": 4.5,
+   "vitkost": 5.56,
+   "opterecenje_g_dm2": 245.5,
+   "cl_na_max": 0.05,
+   "brzina_prevlacenja_km_h": 69.7,
+   "najbolja_finesa": 7.02,
+   "brzina_najbolje_finese_km_h": 69.5
+  }
+ },
+ "aerodinamika": {
+  "osno_0_deg": {
+   "brzina_m_s": 45.0,
+   "brzina_km_h": 162.0,
+   "napadni_ugao_deg": 0.0,
+   "trup": {
+    "duzina_mm": 365.0,
+    "vitkost": 5.07,
+    "okvazena_povrsina_cm2": 771.7,
+    "stepenice_cm2": 0.0,
+    "precnik_dna_mm": 50.0,
+    "odvajanje_na_z_mm": null,
+    "ugao_suzenja_repa_deg": 11.3
+   },
+   "komponente_N": [
+    [
+     "krilo - trenje, oblik i spoj",
+     0.898,
+     21.4
+    ],
+    [
+     "trup - trenje i oblik",
+     0.617,
+     14.7
+    ],
+    [
+     "motori i glavcine elisa",
+     0.611,
+     14.5
+    ],
+    [
+     "krakovi - trenje i oblik",
+     0.548,
+     13.1
+    ],
+    [
+     "trup - dno (baza)",
+     0.269,
+     6.4
+    ],
+    [
+     "gondole - trenje i oblik",
+     0.204,
+     4.8
+    ],
+    [
+     "blisteri servo",
+     0.192,
+     4.6
+    ],
+    [
+     "gondole - tupa kapa",
+     0.158,
+     3.8
+    ],
+    [
+     "stabilizatori",
+     0.147,
+     3.5
+    ],
+    [
+     "gondole - dno oko motora",
+     0.122,
+     2.9
+    ],
+    [
+     "klizaci za sinu",
+     0.103,
+     2.4
+    ],
+    [
+     "krakovi - tupa izlazna ivica",
+     0.057,
+     1.4
+    ],
+    [
+     "trup - stepenice",
+     0.0,
+     0.0
+    ],
+    [
+     "antene (unutra)",
+     0.0,
+     0.0
+    ]
+   ],
+   "ostalo_N": 0.275,
+   "otpor_osni_N": 4.2,
+   "otpor_poprecni_N": 0.0,
+   "otpor_ukupno_N": 4.2,
+   "ekvivalentna_ploca_cm2": 33.86,
+   "napomena": "procena zbirom komponenti pri 162 km/h; osni deo je trenje+oblik+baza, poprecni je otpor vitkog tela pri napadnom uglu"
+  },
+  "manevar_8_deg": {
+   "brzina_m_s": 45.0,
+   "brzina_km_h": 162.0,
+   "napadni_ugao_deg": 8.0,
+   "trup": {
+    "duzina_mm": 365.0,
+    "vitkost": 5.07,
+    "okvazena_povrsina_cm2": 771.7,
+    "stepenice_cm2": 0.0,
+    "precnik_dna_mm": 50.0,
+    "odvajanje_na_z_mm": null,
+    "ugao_suzenja_repa_deg": 11.3
+   },
+   "komponente_N": [
+    [
+     "krilo - trenje, oblik i spoj",
+     0.898,
+     21.4
+    ],
+    [
+     "trup - trenje i oblik",
+     0.617,
+     14.7
+    ],
+    [
+     "motori i glavcine elisa",
+     0.611,
+     14.5
+    ],
+    [
+     "krakovi - trenje i oblik",
+     0.548,
+     13.1
+    ],
+    [
+     "trup - dno (baza)",
+     0.269,
+     6.4
+    ],
+    [
+     "gondole - trenje i oblik",
+     0.204,
+     4.8
+    ],
+    [
+     "blisteri servo",
+     0.192,
+     4.6
+    ],
+    [
+     "gondole - tupa kapa",
+     0.158,
+     3.8
+    ],
+    [
+     "stabilizatori",
+     0.147,
+     3.5
+    ],
+    [
+     "gondole - dno oko motora",
+     0.122,
+     2.9
+    ],
+    [
+     "klizaci za sinu",
+     0.103,
+     2.4
+    ],
+    [
+     "krakovi - tupa izlazna ivica",
+     0.057,
+     1.4
+    ],
+    [
+     "trup - stepenice",
+     0.0,
+     0.0
+    ],
+    [
+     "antene (unutra)",
+     0.0,
+     0.0
+    ]
+   ],
+   "ostalo_N": 0.275,
+   "otpor_osni_N": 4.2,
+   "otpor_poprecni_N": 1.67,
+   "otpor_ukupno_N": 5.75,
+   "ekvivalentna_ploca_cm2": 33.86,
+   "napomena": "procena zbirom komponenti pri 162 km/h; osni deo je trenje+oblik+baza, poprecni je otpor vitkog tela pri napadnom uglu"
+  },
+  "uporedjenje_162_km_h": {
+   "sa_krilom_N": 4.22,
+   "bez_krila_N": 6.78,
+   "napomena": "bez krila trup mora da se nakloni ~30 st. da bi nosio, pa poprecni otpor nosi vecinu; sa krilom trup leti na ~1 st."
+  }
+ },
+ "ucinak_bez_krila": {
+  "masa_g": 929.9,
+  "konfiguracija": "bez krila (Strelica-Q)",
+  "snaga_na_vratilima_W": 1858,
+  "obrti_elektricni_rpm": 38340,
+  "obrti_granica_vrha_rpm": 40904,
+  "granica_snage_km_h": 149.2,
+  "granica_koraka_km_h": 238.4,
+  "procena_max_km_h": 149.2,
+  "otpor_na_max_N": 28.03,
+  "napadni_ugao_na_max_deg": 71.7,
+  "za_300_km_h": {
+   "potreban_otpor_N": 130.99,
+   "potrebna_snaga_na_vratilima_W": 17554,
+   "potrebna_snaga_iz_baterije_W": 22534,
+   "potrebna_struja_6S_A": 1057.9,
+   "potreban_korak_inca": 6.04,
+   "obrti_koji_bi_bili_potrebni_rpm": 48247
+  },
+  "napomena": "procena prvog reda: osni otpor po budzetu komponenti, indukovani po Osvaldu, elisa po koraku i Mahu na vrhu; efikasnosti ESC 0.95 / motor 0.82 / elisa 0.70"
+ },
+ "sudari_dron": [
+  [
+   "krilo_L",
+   "elevon_L",
+   1.9
+  ],
+  [
+   "krilo_D",
+   "elevon_D",
+   1.9
+  ]
+ ],
+ "zazor_elisa_mm": {
+  "disk_45": 14.0,
+  "disk_135": 8.2,
+  "disk_225": 8.2,
+  "disk_315": 14.0
+ },
+ "rampa": {
+  "45": {
+   "elise_iznad_tla_mm": 194.7,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  },
+  "60": {
+   "elise_iznad_tla_mm": 254.1,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  },
+  "75": {
+   "elise_iznad_tla_mm": 301.6,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  },
+  "90": {
+   "elise_iznad_tla_mm": 334.0,
+   "zazor_elisa_rampa_mm": 10.4,
+   "sudari": []
+  }
+ },
+ "stampac": {
+  "glavcina": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    70.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "trup_gornji": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    75.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "trup_donji": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    115.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rep": {
+   "mere_mm": [
+    100.8,
+    100.8,
+    78.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "krak": {
+   "mere_mm": [
+    116.7,
+    32.0,
+    51.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_A": {
+   "mere_mm": [
+    14.0,
+    34.0,
+    12.1
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_B": {
+   "mere_mm": [
+    14.0,
+    34.0,
+    12.1
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "ploca_konektora": {
+   "mere_mm": [
+    26.0,
+    44.0,
+    5.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "kapica_porta": {
+   "mere_mm": [
+    23.4,
+    24.6,
+    5.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_din_A": {
+   "mere_mm": [
+    12.9,
+    42.4,
+    22.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "klizac_din_B": {
+   "mere_mm": [
+    12.9,
+    42.4,
+    22.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nosac_antene": {
+   "mere_mm": [
+    9.4,
+    40.0,
+    22.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nosac_fc": {
+   "mere_mm": [
+    45.0,
+    47.0,
+    62.3
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "kalup_antene_58": {
+   "mere_mm": [
+    45.5,
+    45.5,
+    6.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "kalup_antene_24": {
+   "mere_mm": [
+    95.7,
+    95.7,
+    6.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_zglob": {
+   "mere_mm": [
+    90.0,
+    70.0,
+    74.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_stopa": {
+   "mere_mm": [
+    120.0,
+    30.0,
+    32.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_granicnik": {
+   "mere_mm": [
+    42.0,
+    32.0,
+    30.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_granicnik_din": {
+   "mere_mm": [
+    18.0,
+    42.4,
+    28.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "rampa_kapa_profila": {
+   "mere_mm": [
+    45.0,
+    26.0,
+    23.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "krilo": {
+   "mere_mm": [
+    10.8,
+    215.3,
+    90.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "elevon": {
+   "mere_mm": [
+    9.5,
+    129.8,
+    22.8
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "ramenjaca": {
+   "mere_mm": [
+    7.0,
+    180.0,
+    11.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "kapak_servo": {
+   "mere_mm": [
+    7.3,
+    44.2,
+    47.8
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nos_kamera25": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    66.3
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  },
+  "nos_kamera40": {
+   "mere_mm": [
+    72.0,
+    72.0,
+    71.0
+   ],
+   "staje": true,
+   "nacin": "ravno"
+  }
+ },
+ "dodiri": [
+  [
+   45,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   45,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   60,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   60,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   75,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   75,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   90,
+   "klizac_A",
+   "sina_2020x800",
+   2.8
+  ],
+  [
+   90,
+   "klizac_B",
+   "sina_2020x800",
+   2.8
+  ]
+ ]
+}
